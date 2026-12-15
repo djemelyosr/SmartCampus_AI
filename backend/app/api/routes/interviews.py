@@ -1,0 +1,250 @@
+"""Interview preparation for the interviewer (and academic heads, limited to their institution)."""
+
+from datetime import datetime, timezone
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.agents.orientation import LABELS
+from app.api.deps import require_roles
+from app.db.session import get_db
+from app.models.models import Appointment, AuditLog, Conversation, Document, Message, PreRegistration, PreRegStatus, Program, Qcm, Role, User
+from app.services import qcm as qcm_service
+from app.services.audit import log
+
+router = APIRouter(prefix="/interviews", tags=["interviews"])
+TEAM = (Role.interviewer, Role.iit_head, Role.isb_head)
+
+
+def _scope(user: User) -> str | None:
+    return {Role.iit_head: "IIT", Role.isb_head: "ISB"}.get(user.role)
+
+
+def _qcm_result(db: Session, pre_id: int) -> dict | None:
+    q = db.scalars(select(Qcm).where(Qcm.pre_registration_id == pre_id)).first()
+    if not q or q.score is None:
+        return None
+    return qcm_service.score({int(k): v for k, v in (q.answers or {}).items()}, q.questions)
+
+
+def _aware(dt: datetime | None) -> str | None:
+    return (dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)).isoformat() if dt else None
+
+
+def _appointment(db: Session, pre_id: int) -> dict | None:
+    rows = db.scalars(select(Appointment).where(Appointment.pre_registration_id == pre_id, Appointment.status.in_(("proposed", "confirmed")))
+                      .order_by(Appointment.id)).all()
+    a = next((r for r in rows if r.status == "confirmed"), rows[0] if rows else None)
+    if not a:
+        return None
+    who = db.get(User, a.interviewer_id) if a.interviewer_id else None
+    return {"id": a.id, "scheduled_at": _aware(a.scheduled_at), "status": a.status, "mode": a.mode or "Visioconférence",
+            "interviewer": (who.full_name or who.email) if who else None}
+
+
+STAGE = {
+    "draft": "Pré-inscription reçue", "submitted": "Pré-inscription reçue", "qcm_pending": "QCM en cours",
+    "interview_scheduled": "Entretien planifié", "validated": "Orientation validée", "enrolled": "Inscrit", "abandoned": "Abandon",
+}
+
+
+def _stage(db: Session, pre: PreRegistration, res: dict | None, appt: dict | None) -> tuple[str, str]:
+    """Human label of where the file stands, and a tone for the badge (ok | warn | '')."""
+    if pre.decision == "validated":
+        return "Orientation validée", "ok"
+    if pre.decision == "adjusted":
+        return "Orientation à ajuster", "warn"
+    if any(not r.get("fulfilled_at") for r in (pre.requested_documents or [])):
+        return "Pièce manquante", "warn"
+    if pre.interview_outcome:
+        return "Compte rendu transmis", "ok"
+    if appt:
+        return ("Entretien confirmé", "ok") if appt["status"] == "confirmed" else ("Entretien proposé", "")
+    if res:
+        return "QCM terminé", ""
+    return STAGE.get(pre.status.value, pre.status.value), ""
+
+
+def _item(db: Session, pre: PreRegistration, user: User, prog: Program) -> dict:
+    res = _qcm_result(db, pre.id)
+    appt = _appointment(db, pre.id)
+    stage, tone = _stage(db, pre, res, appt)
+    return {
+        "id": pre.id, "reference": f"SC-{pre.created_at.year if pre.created_at else 2026}-{pre.id:04d}",
+        "name": user.full_name or user.email, "program": prog.name, "institution": prog.institution.value, "level": prog.level.value,
+        "status": pre.status.value, "stage": stage, "tone": tone, "created_at": _aware(pre.created_at),
+        "qcm": {"good": res["good"], "total": res["total"]} if res else None, "appointment": appt, "decision": pre.decision,
+    }
+
+
+@router.get("/candidates")
+def candidates(user: User = Depends(require_roles(*TEAM)), db: Session = Depends(get_db)):
+    scope, out = _scope(user), []
+    for pre in db.scalars(select(PreRegistration).order_by(PreRegistration.id.desc())).all():
+        prog, cand = db.get(Program, pre.program_id), db.get(User, pre.user_id)
+        if prog and cand and (scope is None or prog.institution.value == scope):
+            out.append(_item(db, pre, cand, prog))
+    return out
+
+
+def _summary(name: str, profile: dict, prof_row) -> str:
+    lab = lambda keys: ", ".join(LABELS.get(k, k) for k in keys)  # noqa: E731
+    parts = [f"{name.split()[0] if name else 'Le candidat'}"]
+    if profile.get("subjects"):
+        parts.append(f"aime {lab(profile['subjects'])}")
+    if profile.get("interests"):
+        parts.append(f"s’intéresse à {lab(profile['interests'])}")
+    if profile.get("tracks"):
+        parts.append(f"envisage {lab(profile['tracks'])}")
+    if profile.get("style"):
+        parts.append(f"préfère une approche : {lab(profile['style'])}")
+    level = (prof_row.school_level if prof_row else None) or profile.get("level")
+    if level:
+        parts.append(f"niveau déclaré : {level}")
+    return (", ".join(parts) + ".") if len(parts) > 1 else "Peu d’informations recueillies dans la conversation : explorer le profil à l’oral."
+
+
+@router.get("/candidates/{pre_id}")
+def candidate(pre_id: int, user: User = Depends(require_roles(*TEAM)), db: Session = Depends(get_db)):
+    pre = db.get(PreRegistration, pre_id)
+    prog = db.get(Program, pre.program_id) if pre else None
+    cand = db.get(User, pre.user_id) if pre else None
+    if not pre or not prog or not cand or (_scope(user) and prog.institution.value != _scope(user)):
+        raise HTTPException(404, "Dossier introuvable")
+    conv = db.scalars(select(Conversation).where(Conversation.user_id == cand.id).order_by(Conversation.id.desc())).first()
+    profile = ((conv.state or {}).get("profile") if conv else None) or {}
+    row = cand.profile
+    res = _qcm_result(db, pre.id)
+    shortlist = [p.name for p in (db.get(Program, i) for i in profile.get("shortlist", [])) if p]
+    return {
+        **_item(db, pre, cand, prog),
+        "language": conv.language if conv else None,
+        "summary": _summary(cand.full_name or "", profile, row),
+        "school_level": row.school_level if row else None,
+        "career_goal": row.career_goal if row else None,
+        "recommendation": {"chosen": prog.name, "shortlist": shortlist, "validated_by_human": False},
+        "qcm_result": res,
+        "points": qcm_service.interview_points(res, row, prog.name),
+        "disclaimer": "Synthèse IA à relire · Aucune décision d’admission : validation humaine obligatoire.",
+        "qcm_finished_at": _qcm_finished_at(db, pre.id),
+        "phone": row.phone if row else None,
+        "favorite_subjects": list(row.favorite_subjects or []) if row else [],
+        "interests": list(row.interests or []) if row else [],
+        "constraints": dict(row.constraints or {}) if row else {},
+        "documents": [{"id": d.id, "kind": d.kind, "filename": d.filename, "status": d.status, "size": d.size, "created_at": _aware(d.created_at)}
+                      for d in db.scalars(select(Document).where(Document.user_id == cand.id).order_by(Document.id.desc())).all()],
+        "requested_documents": list(pre.requested_documents or []),
+        "interview": {"prep": pre.interview_prep, "report": pre.interview_report, "outcome": pre.interview_outcome,
+                      "outcome_note": pre.interview_outcome_note, "reported_at": _aware(pre.interview_reported_at),
+                      "reported_by": _who(db, pre.interview_reported_by_id)},
+        "decision_detail": {"decision": pre.decision, "note": pre.decision_note, "at": _aware(pre.decided_at), "by": _who(db, pre.decided_by_id)},
+        "conversation": [{"role": m.role, "content": m.content, "at": _aware(m.created_at)}
+                         for m in (db.scalars(select(Message).where(Message.conversation_id == conv.id).order_by(Message.id.desc()).limit(30)).all()[::-1] if conv else [])],
+        "history": [{"at": _aware(e.at), "summary": e.summary, "actor": e.actor_label, "action": e.action}
+                    for e in db.scalars(select(AuditLog).where(AuditLog.pre_registration_id == pre.id).order_by(AuditLog.at)).all()],
+    }
+
+
+def _who(db: Session, user_id: int | None) -> str | None:
+    u = db.get(User, user_id) if user_id else None
+    return (u.full_name or u.email) if u else None
+
+
+def _qcm_finished_at(db: Session, pre_id: int) -> str | None:
+    q = db.scalars(select(Qcm).where(Qcm.pre_registration_id == pre_id)).first()
+    return _aware(q.finished_at) if q and q.finished_at else None
+
+
+def _load(db: Session, pre_id: int, user: User) -> tuple[PreRegistration, Program, User]:
+    pre = db.get(PreRegistration, pre_id)
+    prog = db.get(Program, pre.program_id) if pre else None
+    cand = db.get(User, pre.user_id) if pre else None
+    if not pre or not prog or not cand or (_scope(user) and prog.institution.value != _scope(user)):
+        raise HTTPException(404, "Dossier introuvable")
+    return pre, prog, cand
+
+
+class NotesIn(BaseModel):
+    prep: str | None = Field(None, max_length=5000)
+    report: str | None = Field(None, max_length=10000)
+
+
+@router.put("/candidates/{pre_id}/notes")
+def save_notes(pre_id: int, body: NotesIn, user: User = Depends(require_roles(*TEAM)), db: Session = Depends(get_db)):
+    """Internal interview notes (preparation, report). Visible to the authorised team only."""
+    pre, prog, cand = _load(db, pre_id, user)
+    if "prep" in body.model_fields_set:
+        pre.interview_prep = body.prep
+    if "report" in body.model_fields_set:
+        pre.interview_report = body.report
+    log(db, user, "interview_notes", f"Notes d’entretien enregistrées · {cand.full_name or cand.email}", institution=prog.institution.value, pre_id=pre.id)
+    db.commit()
+    return {"prep": pre.interview_prep, "report": pre.interview_report}
+
+
+OUTCOMES = {"favorable": "Avis favorable à l’étude", "other_orientation": "Autre orientation proposée", "document_requested": "Pièce complémentaire demandée"}
+
+
+class OutcomeIn(BaseModel):
+    outcome: str = Field(pattern="^(favorable|other_orientation|document_requested)$")
+    note: str | None = Field(None, max_length=2000)
+    reviewed: bool = False  # "J’ai relu le compte rendu et vérifié la suite proposée."
+
+
+@router.post("/candidates/{pre_id}/outcome")
+def submit_outcome(pre_id: int, body: OutcomeIn, user: User = Depends(require_roles(Role.interviewer)), db: Session = Depends(get_db)):
+    """The interviewer sends the report and the proposed follow-up. Never an admission decision."""
+    pre, prog, cand = _load(db, pre_id, user)
+    if not body.reviewed:
+        raise HTTPException(400, "Relisez le compte rendu et cochez la confirmation avant de le transmettre")
+    if not (pre.interview_report or "").strip():
+        raise HTTPException(409, "Enregistrez d’abord le compte rendu de l’entretien")
+    if body.outcome != "favorable" and not (body.note or "").strip():
+        raise HTTPException(422, "Ajoutez un motif pour cette suite")
+    pre.interview_outcome, pre.interview_outcome_note = body.outcome, body.note
+    pre.interview_reported_at, pre.interview_reported_by_id = datetime.now(timezone.utc), user.id
+    log(db, user, "interview_outcome", f"Compte rendu transmis · {OUTCOMES[body.outcome]} · {cand.full_name or cand.email}",
+        institution=prog.institution.value, pre_id=pre.id, outcome=body.outcome)
+    db.commit()
+    return candidate(pre_id, user, db)
+
+
+class DocRequestIn(BaseModel):
+    kind: str = Field(pattern="^(Relevé de notes|Pièce d’identité|Attestation de réussite|Autre document)$")
+    note: str | None = Field(None, max_length=300)
+
+
+@router.post("/candidates/{pre_id}/document-requests", status_code=201)
+def request_document(pre_id: int, body: DocRequestIn, user: User = Depends(require_roles(*TEAM)), db: Session = Depends(get_db)):
+    """Ask the candidate for a document; it shows in their space and is fulfilled by their next upload of that kind."""
+    pre, prog, cand = _load(db, pre_id, user)
+    if any(r.get("kind") == body.kind and not r.get("fulfilled_at") for r in (pre.requested_documents or [])):
+        raise HTTPException(409, "Cette pièce est déjà demandée")
+    pre.requested_documents = [*(pre.requested_documents or []), {"kind": body.kind, "note": body.note, "at": datetime.now(timezone.utc).isoformat(),
+                                                                  "by": user.full_name or user.email, "fulfilled_at": None}]
+    log(db, user, "document_requested", f"Pièce demandée · {body.kind} · {cand.full_name or cand.email}", institution=prog.institution.value, pre_id=pre.id)
+    db.commit()
+    return pre.requested_documents
+
+
+class DecisionIn(BaseModel):
+    decision: str = Field(pattern="^(validated|adjusted)$")
+    note: str | None = Field(None, max_length=2000)
+
+
+@router.post("/candidates/{pre_id}/decision")
+def decide(pre_id: int, body: DecisionIn, user: User = Depends(require_roles(Role.iit_head, Role.isb_head)), db: Session = Depends(get_db)):
+    """The academic head validates (or asks to adjust) the orientation. It is not an admission."""
+    pre, prog, cand = _load(db, pre_id, user)
+    if body.decision == "adjusted" and not (body.note or "").strip():
+        raise HTTPException(422, "Expliquez l’ajustement demandé")
+    pre.decision, pre.decision_note = body.decision, body.note
+    pre.decided_at, pre.decided_by_id = datetime.now(timezone.utc), user.id
+    if body.decision == "validated":
+        pre.status = PreRegStatus.validated
+    label = "Orientation validée" if body.decision == "validated" else "Orientation à ajuster"
+    log(db, user, f"orientation_{body.decision}", f"{label} · {cand.full_name or cand.email} · {prog.name}", institution=prog.institution.value, pre_id=pre.id)
+    db.commit()
+    return candidate(pre_id, user, db)

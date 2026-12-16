@@ -378,6 +378,7 @@ html[dir="rtl"] .cnav .who .lbl { align-items: flex-start; }
 .chip2.btn { cursor: pointer; font-family: inherit; border: 1px solid transparent; }
 .chip2.btn.line { background: #fff; border-color: var(--line); }
 .cur { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+.jstep.cur { flex-direction: row; gap: 8px; border-top: 0; padding-top: 0; }
 .subj-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
 .subj { display: grid; grid-template-columns: minmax(180px, 1fr) 56px 64px 56px 64px; gap: 8px; align-items: center; padding: 9px 12px; font-size: 13.5px; color: var(--ink2); border-top: 1px solid var(--line); min-width: 440px; }
 .subj:first-child { border-top: 0; }

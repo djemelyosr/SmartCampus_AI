@@ -98,11 +98,15 @@ export default function QcmResultats() {
           </div>
           <div className="panel">
             <h2>Préparons votre entretien</h2>
-            <div><span className="chip2 hl">Prochaine étape · Rendez-vous</span></div>
+            <div><span className="chip2 hl">Prochaine étape · Entretien IA</span></div>
             <p className="p-body" style={{ fontSize: 14, color: "var(--ink2)" }}>Un temps pour parler de vos envies, de vos acquis et de vos questions sur le parcours.</p>
             <hr className="hr" />
             <div className="p-body" style={{ color: "var(--ink2)", fontSize: 14 }}>• Un exemple de projet qui vous inspire<br />• Votre relevé de notes, si disponible<br />• Vos questions sur {f.name || "la formation"}<br />• Votre budget et votre mobilité</div>
-            <div><Link className="b pri" style={{ borderRadius: 9 }} to="/espace/entretien/reserver">Choisir mon rendez-vous <img src={calendarDays} alt="" style={{ filter: "invert(1)" }} /></Link></div>
+            <p className="p-body" style={{ fontSize: 14, color: "var(--ink2)" }}>Conseillé : répondez d’abord par écrit aux 6 questions de l’assistant (environ 15 minutes). Le conseiller lira vos réponses avant le rendez-vous.</p>
+            <div className="rowb" style={{ justifyContent: "flex-start" }}>
+              <Link className="b pri" style={{ borderRadius: 9 }} to="/espace/entretien-ia">Passer mon entretien IA</Link>
+              <Link className="b" style={{ borderRadius: 9 }} to="/espace/entretien/reserver">Choisir mon rendez-vous <img src={calendarDays} alt="" /></Link>
+            </div>
             <p className="small" style={{ color: "var(--muted3)", fontSize: 12.5 }}>Le créneau sera confirmé après votre réservation.</p>
           </div>
           <div className="panel">

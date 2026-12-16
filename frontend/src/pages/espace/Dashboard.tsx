@@ -21,7 +21,8 @@ const NEXT: Record<number, [string, string, string]> = {
   1: ["Parlons de vos envies", "Racontez à l’assistant vos matières préférées et vos projets : il vous propose des formations de l’IIT et de l’ISB, sans choisir à votre place.", "chat"],
   2: ["Comparez vos pistes", "L’assistant vous a proposé des formations. Comparez-les, puis envoyez votre pré-inscription quand vous êtes prêt.", "/comparaison"],
   4: ["Passez votre QCM", "Un court QCM prépare l’échange avec le conseiller. Il ne décide pas de l’admission.", "/espace/qcm"],
-  5: ["Votre entretien", "Réservez ou consultez votre entretien d’orientation avec un conseiller.", "/espace/entretien"],
+  5: ["Votre entretien IA", "Répondez par écrit à 6 questions posées par l’assistant (environ 15 minutes, vous pouvez reprendre plus tard). Il prépare votre rendez-vous.", "/espace/entretien-ia"],
+  6: ["Votre entretien", "Réservez ou consultez votre entretien d’orientation avec un conseiller.", "/espace/entretien"],
 };
 
 export default function Dashboard() {

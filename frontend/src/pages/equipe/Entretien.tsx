@@ -104,6 +104,31 @@ export default function Entretien() {
           </div>
 
           <div className="panel" style={{ gap: 12 }}>
+            <div className="rowb"><h2>Entretien IA</h2>
+              <span className={`chip2 ${d.ai_interview?.status === "completed" ? "ok" : "hl line"}`}>
+                {!d.ai_interview ? "Pas encore passé" : d.ai_interview.status === "completed" ? `Terminé · ${d.ai_interview.total} questions` : `En cours · ${d.ai_interview.answered} / ${d.ai_interview.total}`}
+              </span></div>
+            {!d.ai_interview
+              ? <p className="p-muted" style={{ fontSize: 12.5 }}>Le candidat n’a pas encore passé l’entretien écrit avec l’assistant (étape conseillée après le QCM).</p>
+              : <>
+                  {d.ai_interview.items.filter((it) => it.exchanges.length).map((it) => (
+                    <div key={it.position} style={{ display: "flex", flexDirection: "column", gap: 4, borderTop: "1px solid var(--line)", paddingTop: 10 }}>
+                      <div className="rowb"><b style={{ fontSize: 13, color: "var(--ink2)" }}>{it.position}. {it.question}</b>
+                        <span className="small" style={{ fontSize: 11 }}>{it.difficulty} · {it.category.replace("_", " ")}{it.source === "ia" ? " · proposée par l’IA" : ""}</span></div>
+                      {it.exchanges.map((x, j) => (
+                        <div key={j} style={{ paddingLeft: x.kind === "relance" ? 16 : 0 }}>
+                          {x.kind === "relance" && <small className="small" style={{ fontSize: 11 }}>Relance{x.followup_by === "llm" ? " de Gemma" : " automatique"} : {x.question}</small>}
+                          <p className="p-body" style={{ margin: 0, fontSize: 13, color: "var(--ink2)", whiteSpace: "pre-wrap" }}>« {x.answer} »</p>
+                        </div>
+                      ))}
+                      <small className="small" style={{ fontSize: 11, color: "var(--muted3)" }}>Attendu : {it.reference_answer}</small>
+                    </div>
+                  ))}
+                  <p className="small" style={{ fontSize: 11 }}>{d.ai_interview.note}</p>
+                </>}
+          </div>
+
+          <div className="panel" style={{ gap: 12 }}>
             <h2>Recommandation et avis académique</h2>
             <div><span className="chip2" style={d.decision_detail.decision === "validated" ? { background: "#e3f4ea", color: "#1b6b3a" } : { background: "#fff4de", color: "#8d6417", border: "1px solid #f3c85b" }}>
               {d.decision_detail.decision === "validated" ? `Orientation validée par ${d.decision_detail.by}` : d.decision_detail.decision === "adjusted" ? "Orientation à ajuster" : "Validation humaine en attente"}</span></div>

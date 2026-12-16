@@ -144,6 +144,23 @@ export interface InterviewItem {
   qcm: { good: number; total: number } | null;
   appointment: { id: number; scheduled_at: string; status: string; mode: string; interviewer: string | null } | null;
 }
+// ---- Interactive interview led by the agent (SA-79) -------------------------------------------------------------------
+export interface AiInterviewStep { position: number; kind: "question" | "relance"; text: string; category: string; difficulty: string }
+export interface AiInterviewView {
+  id: number; status: "in_progress" | "completed"; total: number; answered: number;
+  program: { id: number; name: string; institution: string } | null;
+  current: AiInterviewStep | null; started_at: string | null; completed_at: string | null;
+  history: { position: number; kind: "question" | "relance"; question: string; answer: string; at: string | null }[];
+}
+export interface AiInterviewProgress {
+  eligible: boolean; reason: string | null; interview: AiInterviewView | null;
+  program?: { id: number; name: string; institution: string } | null; questions?: number;
+}
+export interface AiInterviewTeam {
+  id: number; status: string; total: number; answered: number; followups: number; started_at: string | null; completed_at: string | null; note: string;
+  items: { position: number; category: string; difficulty: string; question: string; reference_answer: string; source: string;
+    exchanges: { kind: "question" | "relance"; question: string; answer: string; at: string | null; followup_by: string | null }[] }[];
+}
 export interface InterviewDetail extends InterviewItem {
   language: string | null; summary: string; school_level: string | null; career_goal: string | null;
   recommendation: { chosen: string; shortlist: string[]; validated_by_human: boolean };
@@ -156,6 +173,7 @@ export interface InterviewDetail extends InterviewItem {
   decision_detail: { decision: string | null; note: string | null; at: string | null; by: string | null };
   conversation: { role: string; content: string; at: string | null }[];
   history: { at: string; summary: string; actor: string; action: string }[];
+  ai_interview: AiInterviewTeam | null;
 }
 
 
@@ -256,6 +274,9 @@ export const api = {
   sources: () => request<{ programs: SourceRow[]; as_of: string }>("/admin/sources"),
 
   getQcm: () => request<QcmView>("/qcm/current"),
+  aiInterview: () => request<AiInterviewProgress>("/ai-interview/current"),
+  startAiInterview: () => request<AiInterviewView>("/ai-interview/start", { method: "POST" }),
+  answerAiInterview: (id: number, text: string) => request<AiInterviewView>(`/ai-interview/${id}/answer`, json("POST", { text })),
   saveAnswers: (id: number, answers: Record<number, number>, finish = false) =>
     request<QcmView>(`/qcm/${id}/answers`, json("PUT", { answers, finish })),
   qcmResults: (id: number) => request<QcmResults>(`/qcm/${id}/results`),

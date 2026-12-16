@@ -33,6 +33,7 @@ import Preinscription from "./pages/espace/Preinscription";
 import Documents from "./pages/espace/Documents";
 import QcmEnCours from "./pages/espace/QcmEnCours";
 import QcmResultats from "./pages/espace/QcmResultats";
+import EntretienIA from "./pages/espace/EntretienIA";
 import Rendezvous from "./pages/espace/Rendezvous";
 import Notifications from "./pages/espace/Notifications";
 import Conversations from "./pages/espace/Conversations";
@@ -88,6 +89,7 @@ export default function App() {
             <Route path="documents" element={<Documents />} />
             <Route path="qcm" element={<QcmEnCours />} />
             <Route path="qcm/resultats" element={<QcmResultats />} />
+            <Route path="entretien-ia" element={<EntretienIA />} />
             <Route path="entretien/reserver" element={<Rendezvous confirmed={false} />} />
             <Route path="entretien" element={<Rendezvous confirmed />} />
             <Route path="suivi" element={<Decision />} />

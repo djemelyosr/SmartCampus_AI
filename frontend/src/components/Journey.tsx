@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import chevron from "../assets/chevron-right.svg";
 
-export const JOURNEY = ["Orientation", "Choix du parcours", "Pré-inscription", "QCM personnalisé", "Rendez-vous"];
+export const JOURNEY = ["Orientation", "Choix du parcours", "Pré-inscription", "QCM personnalisé", "Entretien IA", "Rendez-vous"];
 /** Page of each step. Reached and current steps are links; steps still to come are not (the order of the journey is kept). */
-const ROUTES = ["/espace/conversations", "/comparaison", "/espace/preinscription", "/espace/qcm", "/espace/entretien"];
+const ROUTES = ["/espace/conversations", "/comparaison", "/espace/preinscription", "/espace/qcm", "/espace/entretien-ia", "/espace/entretien"];
 
-/** 5-step candidate journey bar (Figma screens 04, 05). `current` is 1-based. */
+/** 6-step candidate journey bar (step 5, the AI interview, comes from SA-79) (Figma screens 04, 05). `current` is 1-based. */
 export default function Journey({ current, chevrons = false }: { current: number; chevrons?: boolean }) {
   return (
     <div className="journey">

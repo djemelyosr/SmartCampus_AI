@@ -32,6 +32,10 @@ function RendezvousView({ confirmed }: { confirmed: boolean }) {
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   const [added, setAdded] = useState(false);
+  const [aiTodo, setAiTodo] = useState(false); // SA-79: the AI interview is advised (not required) before the meeting
+  useEffect(() => {
+    api.aiInterview().then((p) => setAiTodo(p.eligible && p.interview?.status !== "completed")).catch(() => setAiTodo(false));
+  }, []);
 
   useEffect(() => {
     api.myAppointments()
@@ -119,7 +123,14 @@ function RendezvousView({ confirmed }: { confirmed: boolean }) {
           ? <button className="b" onClick={() => window.print()}>Télécharger le récapitulatif <Icon name="upload" size={14} /></button>
           : <Link className="b" to="/espace/qcm/resultats">Revenir à mes résultats <Icon name="right" size={14} /></Link>}
       </div>
-      <Journey current={5} chevrons />
+      <Journey current={6} chevrons />
+      {aiTodo && (
+        <div className="notice" style={{ padding: 16, gap: 14, alignItems: "center" }}>
+          <Icon name="bot" size={18} />
+          <span style={{ flex: 1, color: "var(--ink2)", fontSize: 14 }}><b>Conseillé :</b> passez votre entretien IA avant le rendez-vous. 6 questions écrites, environ 15 minutes ; le conseiller lira vos réponses.</span>
+          <Link className="b" to="/espace/entretien-ia">Passer l’entretien IA <Icon name="right" size={14} /></Link>
+        </div>
+      )}
 
       <div className="notice" style={{ padding: 22, gap: 16, alignItems: "center" }}>
         {confirmed && <span className="avatar" style={{ background: "var(--blue2)", color: "#fff", width: 44, height: 44 }}>✓</span>}

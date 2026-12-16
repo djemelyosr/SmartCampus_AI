@@ -32,8 +32,17 @@ services:
       SMARTCAMPUS_JWT_SECRET_KEY: ${SMARTCAMPUS_JWT_SECRET_KEY:-development-only-change-this-secret-before-deployment}
       SMARTCAMPUS_COOKIE_SECURE: "false"
       SMARTCAMPUS_AUTO_CREATE_TABLES: "false"
+      SMARTCAMPUS_LLM_PROVIDER: ${SMARTCAMPUS_LLM_PROVIDER:-disabled}
+      SMARTCAMPUS_LLM_MODEL: ${SMARTCAMPUS_LLM_MODEL:-}
+      SMARTCAMPUS_LLM_API_KEY: ${SMARTCAMPUS_LLM_API_KEY:-}
+      SMARTCAMPUS_LLM_BASE_URL: ${SMARTCAMPUS_LLM_BASE_URL:-}
+      SMARTCAMPUS_LLM_TIMEOUT_SECONDS: ${SMARTCAMPUS_LLM_TIMEOUT_SECONDS:-60}
+      SMARTCAMPUS_EMBEDDING_MODEL: ${SMARTCAMPUS_EMBEDDING_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
     ports:
       - "${API_PORT:-8000}:8000"
+    volumes:
+      # Persiste les fichiers importés par l'API sur la machine hôte.
+      - ./backend/storage:/app/storage
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
       interval: 10s

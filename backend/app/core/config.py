@@ -51,6 +51,11 @@ class Settings(BaseSettings):
     interview_max_followups: int = 2
     llm_followup_timeout_seconds: float = 45.0
     llm_agent_max_tokens: int = 350  # the agent answers with a short JSON: a reason and one tool
+    # SA-80: evaluation of the interview (workflow, Gemma as the judge). Started in the background when the interview ends.
+    evaluation_auto: bool = True
+    llm_eval_max_tokens: int = 900
+    llm_eval_temperature: float = 0.0  # same answers -> same evaluation (stability)
+    evaluation_log_path: str = "logs/evaluations.log"  # readable history of the evaluations; empty = disabled
 
     @property
     def cors_list(self) -> list[str]:

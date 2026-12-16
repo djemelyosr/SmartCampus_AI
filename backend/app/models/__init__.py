@@ -10,6 +10,7 @@ from app.models.models import (  # noqa: F401
     Document,
     EvaluationCriterion,
     GuestClaim,
+    InterviewEvaluation,
     InterviewQuestion,
     DocumentChunk,
     Message,

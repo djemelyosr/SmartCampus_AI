@@ -1,8 +1,11 @@
 """Interview preparation for the interviewer (and academic heads, limited to their institution)."""
 
+import csv
+import io
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -10,9 +13,10 @@ from sqlalchemy.orm import Session
 from app.agents.orientation import LABELS
 from app.api.deps import require_roles
 from app.db.session import get_db
-from app.models.models import Appointment, AuditLog, Conversation, Document, Message, PreRegistration, PreRegStatus, Program, Qcm, Role, User
+from app.models.models import (AiInterview, Appointment, AuditLog, Conversation, Document, InterviewEvaluation, Message, PreRegistration,
+                               PreRegStatus, Program, Qcm, Role, User)
 from app.services import qcm as qcm_service
-from app.services import ai_interview
+from app.services import ai_evaluation, ai_interview
 from app.services.audit import log
 
 router = APIRouter(prefix="/interviews", tags=["interviews"])
@@ -131,6 +135,7 @@ def candidate(pre_id: int, user: User = Depends(require_roles(*TEAM)), db: Sessi
         "disclaimer": "Synthèse IA à relire · Aucune décision d’admission : validation humaine obligatoire.",
         "qcm_finished_at": _qcm_finished_at(db, pre.id),
         "ai_interview": ai_interview.team_view(db, pre.id),  # SA-79: questions and written answers (no score)
+        "ai_evaluation": ai_evaluation.team_view(db, pre.id),  # SA-80: Gemma's evaluation, validated by the team
         "phone": row.phone if row else None,
         "favorite_subjects": list(row.favorite_subjects or []) if row else [],
         "interests": list(row.interests or []) if row else [],
@@ -250,3 +255,112 @@ def decide(pre_id: int, body: DecisionIn, user: User = Depends(require_roles(Rol
     log(db, user, f"orientation_{body.decision}", f"{label} · {cand.full_name or cand.email} · {prog.name}", institution=prog.institution.value, pre_id=pre.id)
     db.commit()
     return candidate(pre_id, user, db)
+
+
+# --- SA-80: evaluation of the AI interview (Gemma judges, the team validates) ------------------------------------------------
+def _evaluation(db: Session, pre: PreRegistration) -> InterviewEvaluation:
+    ev = db.scalars(select(InterviewEvaluation).where(InterviewEvaluation.pre_registration_id == pre.id)).first()
+    if ev is None:
+        raise HTTPException(404, "Pas encore d’évaluation pour cet entretien")
+    return ev
+
+
+def _evaluation_error(e: ai_evaluation.EvaluationError) -> HTTPException:
+    return HTTPException(e.status, e.message)
+
+
+@router.get("/candidates/{pre_id}/evaluation")
+def evaluation(pre_id: int, user: User = Depends(require_roles(*TEAM)), db: Session = Depends(get_db)):
+    """Gemma's evaluation of the AI interview: levels with their proof, relevance and coverage of each answer, report."""
+    pre, _, _ = _load(db, pre_id, user)
+    return ai_evaluation.view(db, _evaluation(db, pre))
+
+
+@router.post("/candidates/{pre_id}/evaluation", status_code=202)
+def regenerate_evaluation(pre_id: int, tasks: BackgroundTasks, user: User = Depends(require_roles(*TEAM)), db: Session = Depends(get_db)):
+    """(Re)run the evaluation in the background (e.g. Gemma was off at the end of the interview); read it with GET."""
+    pre, prog, cand = _load(db, pre_id, user)
+    itw = db.scalars(select(AiInterview).where(AiInterview.pre_registration_id == pre.id)).first()
+    if itw is None:
+        raise HTTPException(409, "Le candidat n’a pas encore passé l’entretien IA")
+    try:
+        ev = ai_evaluation.prepare(db, itw)
+    except ai_evaluation.EvaluationError as e:
+        raise _evaluation_error(e) from e
+    log(db, user, "ai_evaluation_requested", f"Évaluation IA demandée · {cand.full_name or cand.email}", category="agent",
+        institution=prog.institution.value, pre_id=pre.id)
+    db.commit()
+    tasks.add_task(ai_evaluation.run, db.get_bind(), ev.id)
+    return ai_evaluation.view(db, ev)
+
+
+class LevelIn(BaseModel):
+    criterion: str = Field(min_length=1, max_length=120)
+    level: int | None = Field(None, ge=1, le=4)
+    note: str | None = Field(None, max_length=500)
+
+
+class ValidateIn(BaseModel):
+    criteria: list[LevelIn] = Field(default_factory=list, max_length=20)
+
+
+@router.post("/candidates/{pre_id}/evaluation/validate")
+def validate_evaluation(pre_id: int, body: ValidateIn, user: User = Depends(require_roles(*TEAM)), db: Session = Depends(get_db)):
+    """Human validation: keep or correct each level (a correction needs a short reason). The final score is recomputed."""
+    pre, _, _ = _load(db, pre_id, user)
+    decisions = [c.model_dump(exclude_unset=True) for c in body.criteria]
+    try:
+        ev = ai_evaluation.validate(db, _evaluation(db, pre), user, decisions)
+    except ai_evaluation.EvaluationError as e:
+        raise _evaluation_error(e) from e
+    return ai_evaluation.view(db, ev)
+
+
+def _scoped_evaluations(db: Session, user: User) -> list[tuple[InterviewEvaluation, PreRegistration, Program, User]]:
+    out, scope = [], _scope(user)
+    for ev in db.scalars(select(InterviewEvaluation).order_by(InterviewEvaluation.id)).all():
+        pre, prog = db.get(PreRegistration, ev.pre_registration_id), db.get(Program, ev.program_id)
+        cand = db.get(User, pre.user_id) if pre else None
+        if pre and prog and cand and (scope is None or prog.institution.value == scope):
+            out.append((ev, pre, prog, cand))
+    return out
+
+
+@router.get("/evaluations/metrics")
+def evaluation_metrics(user: User = Depends(require_roles(*TEAM)), db: Session = Depends(get_db)):
+    """Is Gemma a good judge? Hallucination rate, faithfulness of the reports, agreement with the team, stability."""
+    return ai_evaluation.metrics([row[0] for row in _scoped_evaluations(db, user)])
+
+
+@router.get("/evaluations/export.csv")
+def export_evaluations(user: User = Depends(require_roles(*TEAM)), db: Session = Depends(get_db)):
+    """All the evaluations in one table (opens in Excel): one line per candidate."""
+    rows = _scoped_evaluations(db, user)
+    names = list(dict.fromkeys(c["name"] for ev, *_ in rows for c in ev.criteria or []))
+    buf = io.StringIO()
+    w = csv.writer(buf, delimiter=";")
+    w.writerow(["Dossier", "Candidat", "Formation", "Établissement", "Statut", "Évalué le", "Modèle",
+                *[f"{n} (IA)" for n in names], *[f"{n} (conseiller)" for n in names],
+                "Score IA /100", "Score final /100", "Pertinence moyenne", "Couverture moyenne %", "QCM",
+                "Citations inventées", "Citations données", "Fidélité du rapport", "Accord exact", "Accord ±1", "Stabilité",
+                "Validé par", "Validé le"])
+    for ev, pre, prog, cand in rows:
+        crit = {c["name"]: c for c in ev.criteria or []}
+        ans = [a for a in ev.answers or [] if a.get("judged")]
+        m = ev.metrics or {}
+        pert = round(sum(a["pertinence"] for a in ans) / len(ans), 2) if ans else ""
+        covs = [a["coverage"] for a in ans if a.get("coverage") is not None]
+        w.writerow([f"SC-{pre.created_at.year if pre.created_at else 2026}-{pre.id:04d}", cand.full_name or cand.email, prog.name,
+                    prog.institution.value, ev.status, _aware(ev.evaluated_at) or "", ev.llm or "",
+                    *[(crit.get(n) or {}).get("llm_level") or "" for n in names],
+                    *[(crit.get(n) or {}).get("human_level") or "" for n in names],
+                    "" if ev.score_llm is None else ev.score_llm, "" if ev.score_final is None else ev.score_final, pert,
+                    round(sum(covs) / len(covs)) if covs else "", f"{ev.qcm['good']}/{ev.qcm['total']}" if ev.qcm else "",
+                    m.get("invented_quotes", ""), m.get("quotes", ""), "" if m.get("faithfulness") is None else m["faithfulness"],
+                    "" if m.get("agreement_exact") is None else m["agreement_exact"],
+                    "" if m.get("agreement_within_one") is None else m["agreement_within_one"],
+                    "" if m.get("stability") is None else m["stability"], _who(db, ev.validated_by_id) or "", _aware(ev.validated_at) or ""])
+    log(db, user, "ai_evaluations_exported", f"Export des évaluations IA · {len(rows)} ligne(s)", category="agent", institution=_scope(user))
+    db.commit()
+    return Response("\ufeff" + buf.getvalue(), media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": 'attachment; filename="evaluations_entretiens_ia.csv"'})

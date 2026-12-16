@@ -360,3 +360,35 @@ class AiInterviewAnswer(Base, TimestampMixin):
     question_text: Mapped[str] = mapped_column(Text)
     answer: Mapped[str] = mapped_column(Text)
     meta: Mapped[dict] = mapped_column(JSON, default=dict)  # how the follow-up was decided (rule / llm / fallback)
+
+
+class InterviewEvaluation(Base, TimestampMixin):
+    """Evaluation of an AI interview (SA-80), for the team only: Gemma judges (LLM as a judge), the code checks and computes,
+    the interviewer validates or corrects (human validation). Never shown to the candidate, never an admission decision.
+
+    criteria: [{name, weight, levels, questions, llm_level, llm_label, quote, justification, refused, human_level, human_note}]
+    answers : [{position, question, category, pertinence 0..1, coverage %, present, missing, judged}]
+    report  : {strengths: [{text, proof}], to_check: [{text, proof}], source: llm | rule}
+    metrics : quality of the judge (hallucination rate, faithfulness, agreement with the human, stability)
+    history : one entry per run of the evaluation (levels and score), to measure the stability
+    """
+
+    __tablename__ = "interview_evaluations"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    interview_id: Mapped[int] = mapped_column(ForeignKey("ai_interviews.id"), unique=True, index=True)
+    pre_registration_id: Mapped[int] = mapped_column(ForeignKey("pre_registrations.id"), index=True)
+    program_id: Mapped[int] = mapped_column(ForeignKey("programs.id"))
+    status: Mapped[str] = mapped_column(String(16), default="running")  # running | done | pending (Gemma off) | failed
+    error: Mapped[str | None] = mapped_column(String(300))
+    criteria: Mapped[list] = mapped_column(JSON, default=list)
+    answers: Mapped[list] = mapped_column(JSON, default=list)
+    report: Mapped[dict] = mapped_column(JSON, default=dict)
+    qcm: Mapped[dict | None] = mapped_column(JSON)
+    metrics: Mapped[dict] = mapped_column(JSON, default=dict)
+    history: Mapped[list] = mapped_column(JSON, default=list)
+    score_llm: Mapped[int | None] = mapped_column(Integer)  # weighted /100 from Gemma's levels
+    score_final: Mapped[int | None] = mapped_column(Integer)  # weighted /100 from the levels validated by the interviewer
+    llm: Mapped[str | None] = mapped_column(String(120))
+    evaluated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    validated_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    validated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

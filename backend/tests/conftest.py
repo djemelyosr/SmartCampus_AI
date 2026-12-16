@@ -20,6 +20,7 @@ def _isolated_settings(monkeypatch):
 
     monkeypatch.setattr(settings, "llm_enabled", False)
     monkeypatch.setattr(settings, "conversation_log_path", "")  # no log file written by the test suite
+    monkeypatch.setattr(settings, "evaluation_log_path", "")  # SA-80: idem for the evaluations
 
 
 @pytest.fixture()

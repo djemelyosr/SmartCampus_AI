@@ -159,7 +159,8 @@ export interface AiInterviewProgress {
 export interface AiInterviewTeam {
   id: number; status: string; total: number; answered: number; followups: number; started_at: string | null; completed_at: string | null; note: string;
   items: { position: number; category: string; difficulty: string; question: string; reference_answer: string; source: string;
-    exchanges: { kind: "question" | "relance"; question: string; answer: string; at: string | null; followup_by: string | null }[] }[];
+    chosen_by: string | null; reason: string | null;
+    exchanges: { kind: "question" | "relance"; question: string; answer: string; at: string | null; followup_by: string | null; followup_reason: string | null }[] }[];
 }
 export interface InterviewDetail extends InterviewItem {
   language: string | null; summary: string; school_level: string | null; career_goal: string | null;

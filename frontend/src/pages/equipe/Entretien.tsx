@@ -115,9 +115,10 @@ export default function Entretien() {
                     <div key={it.position} style={{ display: "flex", flexDirection: "column", gap: 4, borderTop: "1px solid var(--line)", paddingTop: 10 }}>
                       <div className="rowb"><b style={{ fontSize: 13, color: "var(--ink2)" }}>{it.position}. {it.question}</b>
                         <span className="small" style={{ fontSize: 11 }}>{it.difficulty} · {it.category.replace("_", " ")}{it.source === "ia" ? " · proposée par l’IA" : ""}</span></div>
+                      {it.chosen_by && <small className="small" style={{ fontSize: 11, color: "var(--muted3)" }}>{it.chosen_by === "llm" ? `Choisie par l’agent : ${it.reason ?? ""}` : "Choisie par la règle de secours"}</small>}
                       {it.exchanges.map((x, j) => (
                         <div key={j} style={{ paddingLeft: x.kind === "relance" ? 16 : 0 }}>
-                          {x.kind === "relance" && <small className="small" style={{ fontSize: 11 }}>Relance{x.followup_by === "llm" ? " de Gemma" : " automatique"} : {x.question}</small>}
+                          {x.kind === "relance" && <small className="small" style={{ fontSize: 11 }}>Relance{x.followup_by === "llm" ? ` de l’agent${x.followup_reason ? ` (${x.followup_reason})` : ""}` : " automatique"} : {x.question}</small>}
                           <p className="p-body" style={{ margin: 0, fontSize: 13, color: "var(--ink2)", whiteSpace: "pre-wrap" }}>« {x.answer} »</p>
                         </div>
                       ))}

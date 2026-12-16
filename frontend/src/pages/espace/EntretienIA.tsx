@@ -46,7 +46,7 @@ export default function EntretienIA() {
         <h1 style={{ margin: 0, fontSize: 28, fontWeight: 600, letterSpacing: -0.8, color: "var(--navy)" }}>Votre entretien avec l’assistant</h1>
         <p className="p-muted" style={{ margin: "6px 0 0", fontSize: 14, color: "var(--muted3)" }}>Entretien écrit{prog ? ` · ${prog.name}, ${prog.institution}` : ""}{dossier?.reference ? ` · Dossier ${dossier.reference}` : ""}</p>
       </div>
-      <Journey current={5} chevrons />
+      <Journey current={v?.status === "completed" ? 6 : 5} chevrons />
     </>
   );
 
@@ -79,7 +79,7 @@ export default function EntretienIA() {
                 <li>Comptez environ 15 minutes. Vous pouvez vous arrêter et reprendre plus tard, là où vous en étiez.</li>
                 <li>Une réponse envoyée ne peut plus être modifiée.</li>
               </ul>
-              <div><button className="b pri" style={{ borderRadius: 9 }} disabled={busy} onClick={start}>{busy ? "Préparation…" : "Commencer l’entretien"} <Icon name="right" size={14} /></button></div>
+              <div><button className="b pri" style={{ borderRadius: 9 }} disabled={busy} onClick={start}>{busy ? "L’assistant choisit la première question…" : "Commencer l’entretien"} <Icon name="right" size={14} /></button></div>
             </div>
           </div>
           <div className="r"><Verdict /></div>
@@ -123,7 +123,7 @@ export default function EntretienIA() {
             </label>
             <div className="rowb">
               <span className="small" role="status" style={{ flex: 1 }}>
-                {busy ? "L’assistant lit votre réponse… cela peut prendre jusqu’à une minute." : `${text.length} / ${MAX} caractères`}
+                {busy ? "L’assistant réfléchit à votre réponse… cela peut prendre jusqu’à une minute." : `${text.length} / ${MAX} caractères`}
               </span>
               <button className="b pri" style={{ borderRadius: 9 }} disabled={busy || text.trim().length < 2} onClick={send}>
                 {busy ? "Envoi…" : "Envoyer ma réponse"} <Icon name="right" size={14} />

@@ -323,3 +323,37 @@ class EvaluationCriterion(Base, TimestampMixin):
     levels: Mapped[list] = mapped_column(JSON, default=list)  # what each level means, from the lowest to the highest
     active: Mapped[bool] = mapped_column(default=True)
     created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+
+
+class AiInterview(Base, TimestampMixin):
+    """Interactive interview led by the agent (SA-79): one per pre-registration, after the QCM and before the meeting.
+
+    `questions` is a COPY of the questions chosen in the bank (SA-78) when the interview starts, so a later change of the
+    bank never alters an interview in progress. `current` = index of the question being asked; `followup` = the follow-up
+    question waiting for an answer (None when the main question is asked). No score here: the evaluation is SA-80.
+    """
+
+    __tablename__ = "ai_interviews"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    pre_registration_id: Mapped[int] = mapped_column(ForeignKey("pre_registrations.id"), unique=True, index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    program_id: Mapped[int] = mapped_column(ForeignKey("programs.id"))
+    status: Mapped[str] = mapped_column(String(16), default="in_progress")  # in_progress | completed
+    questions: Mapped[list] = mapped_column(JSON, default=list)
+    current: Mapped[int] = mapped_column(Integer, default=0)
+    followup: Mapped[str | None] = mapped_column(Text)
+    followups_used: Mapped[int] = mapped_column(Integer, default=0)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class AiInterviewAnswer(Base, TimestampMixin):
+    """One answer of the candidate: to a question of the interview (kind "question") or to a follow-up (kind "relance")."""
+
+    __tablename__ = "ai_interview_answers"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    interview_id: Mapped[int] = mapped_column(ForeignKey("ai_interviews.id"), index=True)
+    position: Mapped[int] = mapped_column(Integer)  # index of the question in AiInterview.questions
+    kind: Mapped[str] = mapped_column(String(8), default="question")  # question | relance
+    question_text: Mapped[str] = mapped_column(Text)
+    answer: Mapped[str] = mapped_column(Text)
+    meta: Mapped[dict] = mapped_column(JSON, default=dict)  # how the follow-up was decided (rule / llm / fallback)

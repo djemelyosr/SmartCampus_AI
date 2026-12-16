@@ -45,7 +45,8 @@ def enabled_for(lang: str, action: str) -> bool:
     return settings.llm_enabled and lang in langs and action not in SKIP_ACTIONS
 
 
-def _post(messages: list[dict], *, max_tokens: int | None = None, temperature: float | None = None) -> str:
+def _post(messages: list[dict], *, max_tokens: int | None = None, temperature: float | None = None,
+          timeout: float | None = None) -> str:
     """One chat completion on the OpenAI-compatible endpoint (standard library only)."""
     body = {"model": settings.llm_model, "messages": messages,
             "temperature": settings.llm_temperature if temperature is None else temperature,
@@ -54,7 +55,7 @@ def _post(messages: list[dict], *, max_tokens: int | None = None, temperature: f
     if settings.llm_api_key:
         headers["Authorization"] = f"Bearer {settings.llm_api_key}"
     req = urllib.request.Request(settings.llm_base_url.rstrip("/") + "/chat/completions", json.dumps(body).encode(), headers)
-    with urllib.request.urlopen(req, timeout=settings.llm_timeout_seconds) as resp:  # noqa: S310 (configured endpoint)
+    with urllib.request.urlopen(req, timeout=timeout or settings.llm_timeout_seconds) as resp:  # noqa: S310 (configured endpoint)
         return json.load(resp)["choices"][0]["message"]["content"]
 
 

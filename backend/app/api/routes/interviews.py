@@ -12,6 +12,7 @@ from app.api.deps import require_roles
 from app.db.session import get_db
 from app.models.models import Appointment, AuditLog, Conversation, Document, Message, PreRegistration, PreRegStatus, Program, Qcm, Role, User
 from app.services import qcm as qcm_service
+from app.services import ai_interview
 from app.services.audit import log
 
 router = APIRouter(prefix="/interviews", tags=["interviews"])
@@ -129,6 +130,7 @@ def candidate(pre_id: int, user: User = Depends(require_roles(*TEAM)), db: Sessi
         "points": qcm_service.interview_points(res, row, prog.name),
         "disclaimer": "Synthèse IA à relire · Aucune décision d’admission : validation humaine obligatoire.",
         "qcm_finished_at": _qcm_finished_at(db, pre.id),
+        "ai_interview": ai_interview.team_view(db, pre.id),  # SA-79: questions and written answers (no score)
         "phone": row.phone if row else None,
         "favorite_subjects": list(row.favorite_subjects or []) if row else [],
         "interests": list(row.interests or []) if row else [],

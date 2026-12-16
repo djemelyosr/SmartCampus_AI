@@ -12,7 +12,7 @@ from app.api.deps import current_user
 from app.api.routes.appointments import TUNIS
 from app.db.session import get_db
 from app.agents.orientation import LABELS
-from app.models.models import Appointment, AuditLog, Conversation, Document, Message, PreRegistration, Program, Qcm, User, UserSetting
+from app.models.models import AiInterview, Appointment, AuditLog, Conversation, Document, Message, PreRegistration, Program, Qcm, User, UserSetting
 from app.services import qcm as qcm_service
 from app.services.audit import log
 
@@ -98,6 +98,7 @@ def build(db: Session, user: User) -> dict:
            "answered": len(q.answers or {}) if q else 0, "total": len(q.questions or []) if q else None,
            "good": res["good"] if res else None, "pct": res["pct"] if res else None, "finished_at": _iso(q.finished_at) if q else None}
     appts = db.scalars(select(Appointment).where(Appointment.pre_registration_id == pre.id).order_by(Appointment.id)).all()
+    ai_done = db.scalar(select(AiInterview.id).where(AiInterview.pre_registration_id == pre.id, AiInterview.status == "completed")) is not None
 
     def appt(a: Appointment) -> dict:
         start = _aware(a.scheduled_at)
@@ -127,7 +128,8 @@ def build(db: Session, user: User) -> dict:
         "missing_documents": [r for r in requested if not r.get("fulfilled_at")],
         "follow_up": follow, "history": history, "orientation": orientation,
         "steps": _steps(pre, qcm, appts, follow, profile),
-        "journey": 5 if (confirmed or proposals or qcm["status"] == "done") else 4,
+        # 4 QCM, 5 AI interview (SA-79, advised), 6 meeting: a booked meeting or a finished AI interview leads to step 6
+        "journey": 6 if (confirmed or proposals or ai_done) else 5 if qcm["status"] == "done" else 4,
     }
 
 

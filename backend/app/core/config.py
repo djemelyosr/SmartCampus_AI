@@ -44,12 +44,13 @@ class Settings(BaseSettings):
     # SA-78: interview questions proposed by the LLM (longer answer than a chat reply, a little more creative).
     llm_generation_max_tokens: int = 1500
     llm_generation_temperature: float = 0.5
-    # SA-79: interactive interview. A very short answer gets a ready-made follow-up at once (rule); for the others the LLM
-    # judges whether a follow-up is useful, within this delay (after it, the interview simply goes on).
+    # SA-79: interview agent. After every answer the LLM chooses one tool (next question of the bank, follow-up or end)
+    # within this delay; if it is off, slow or its choice is refused by the guardrails, a rule decides (interview goes on).
     interview_questions: int = 6
     interview_min_words: int = 8
     interview_max_followups: int = 2
     llm_followup_timeout_seconds: float = 45.0
+    llm_agent_max_tokens: int = 350  # the agent answers with a short JSON: a reason and one tool
 
     @property
     def cors_list(self) -> list[str]:

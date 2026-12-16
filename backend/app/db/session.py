@@ -98,6 +98,9 @@ def _migrate(bind: Engine) -> None:
             conn.execute(text(f"CREATE INDEX IF NOT EXISTS ix_{table}_status ON {table} (status)"))
         # SA-78: who wrote an interview question (the team, or the LLM before a head validated it).
         conn.execute(text("ALTER TABLE interview_questions ADD COLUMN IF NOT EXISTS source VARCHAR(8) NOT NULL DEFAULT 'equipe'"))
+        # SA-79 (agent): the bank copied at the start, and the number of main questions planned.
+        conn.execute(text("ALTER TABLE ai_interviews ADD COLUMN IF NOT EXISTS pool JSON NOT NULL DEFAULT '[]'"))
+        conn.execute(text("ALTER TABLE ai_interviews ADD COLUMN IF NOT EXISTS planned INTEGER"))
     # SA-75: one active appointment per slot and interviewer, enforced by the database. Own transaction: an old database that
     # already holds two active appointments on the same slot must not stop the start-up (the API checks keep working).
     try:

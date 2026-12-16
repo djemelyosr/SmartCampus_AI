@@ -328,9 +328,10 @@ class EvaluationCriterion(Base, TimestampMixin):
 class AiInterview(Base, TimestampMixin):
     """Interactive interview led by the agent (SA-79): one per pre-registration, after the QCM and before the meeting.
 
-    `questions` is a COPY of the questions chosen in the bank (SA-78) when the interview starts, so a later change of the
-    bank never alters an interview in progress. `current` = index of the question being asked; `followup` = the follow-up
-    question waiting for an answer (None when the main question is asked). No score here: the evaluation is SA-80.
+    `pool` is a COPY of the bank (SA-78) taken when the interview starts, so a later change of the bank never alters an
+    interview in progress; the agent picks one question of the pool at every turn and appends it to `questions`.
+    `current` = index (in `questions`) of the question being asked; `followup` = the follow-up waiting for an answer
+    (None when the main question is asked). No score here: the evaluation is SA-80.
     """
 
     __tablename__ = "ai_interviews"
@@ -339,7 +340,9 @@ class AiInterview(Base, TimestampMixin):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     program_id: Mapped[int] = mapped_column(ForeignKey("programs.id"))
     status: Mapped[str] = mapped_column(String(16), default="in_progress")  # in_progress | completed
-    questions: Mapped[list] = mapped_column(JSON, default=list)
+    questions: Mapped[list] = mapped_column(JSON, default=list)  # questions asked so far, in order (copies from the bank)
+    pool: Mapped[list] = mapped_column(JSON, default=list)  # the bank copied at the start: the agent chooses from it at every turn
+    planned: Mapped[int | None] = mapped_column(Integer)  # number of main questions of this interview
     current: Mapped[int] = mapped_column(Integer, default=0)
     followup: Mapped[str | None] = mapped_column(Text)
     followups_used: Mapped[int] = mapped_column(Integer, default=0)

@@ -4,6 +4,7 @@ import Icon from "../../components/Icon";
 import { api, ApiError, type InterviewDetail, type InterviewItem } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { fmtDayLong, fmtDayMonth, fmtTime } from "../../lib/dates";
+import EvaluationIA from "./EvaluationIA";
 
 const OUTCOMES: [string, string][] = [["favorable", "Avis favorable à l’étude"], ["other_orientation", "Autre orientation proposée"], ["document_requested", "Pièce complémentaire demandée"]];
 const DOC_KINDS = ["Relevé de notes", "Pièce d’identité", "Attestation de réussite", "Autre document"];
@@ -42,6 +43,10 @@ export default function Entretien() {
     }).catch((e) => { setD(null); setErr(errText(e)); });
   }, []);
   useEffect(() => { if (curId) load(curId); else setD(null); }, [curId, load]);
+  // SA-80: refresh only the evaluation part, without touching the notes being typed
+  const reload = useCallback(() => {
+    if (curId) api.interviewCandidate(curId).then((x) => setD((old) => (old ? { ...old, ai_evaluation: x.ai_evaluation, history: x.history } : x))).catch(() => undefined);
+  }, [curId]);
 
   async function run(fn: () => Promise<unknown>, ok: string) {
     setBusy(true); setMsg(""); setErr("");
@@ -128,6 +133,8 @@ export default function Entretien() {
                   <p className="small" style={{ fontSize: 11 }}>{d.ai_interview.note}</p>
                 </>}
           </div>
+
+          <EvaluationIA preId={d.id} ev={d.ai_evaluation} interviewDone={d.ai_interview?.status === "completed"} onChanged={reload} />
 
           <div className="panel" style={{ gap: 12 }}>
             <h2>Recommandation et avis académique</h2>

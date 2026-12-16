@@ -162,6 +162,25 @@ export interface AiInterviewTeam {
     chosen_by: string | null; reason: string | null;
     exchanges: { kind: "question" | "relance"; question: string; answer: string; at: string | null; followup_by: string | null; followup_reason: string | null }[] }[];
 }
+/** SA-80 - evaluation of the AI interview (team only): Gemma's levels with their proof, the interviewer's validation. */
+export interface EvaluationCriterionView {
+  name: string; description: string; weight: number; levels: string[]; questions: number[];
+  llm_level: number | null; llm_label: string; quote: string; justification: string; refused: string[];
+  human_level: number | null; human_note: string | null; human_label: string | null;
+}
+export interface InterviewEvaluationView {
+  id: number; interview_id: number; status: "running" | "done" | "pending" | "failed"; error: string | null;
+  score_llm: number | null; score_final: number | null; criteria: EvaluationCriterionView[];
+  score_basis?: { criteria: number; llm: number; final: number | null };
+  answers: { position: number; question: string; category: string; pertinence: number | null; coverage: number | null;
+    present: string[]; missing: string[]; judged: boolean;
+    followups?: number; first_answer?: string | null; first_pertinence?: number | null; first_coverage?: number | null }[];
+  report: { strengths?: { text: string; proof: string }[]; to_check?: { text: string; proof: string }[]; source?: "llm" | "rule" };
+  qcm: { good: number; total: number; sections: { section: string; good: number; total: number }[] } | null;
+  metrics: { quotes?: number; invented_quotes?: number; hallucination_rate?: number | null; faithfulness?: number | null;
+    stability?: number | null; agreement_exact?: number | null; agreement_within_one?: number | null; corrected?: number };
+  runs: number; llm: string | null; evaluated_at: string | null; validated_by: string | null; validated_at: string | null; note: string;
+}
 export interface InterviewDetail extends InterviewItem {
   language: string | null; summary: string; school_level: string | null; career_goal: string | null;
   recommendation: { chosen: string; shortlist: string[]; validated_by_human: boolean };
@@ -175,6 +194,7 @@ export interface InterviewDetail extends InterviewItem {
   conversation: { role: string; content: string; at: string | null }[];
   history: { at: string; summary: string; actor: string; action: string }[];
   ai_interview: AiInterviewTeam | null;
+  ai_evaluation: InterviewEvaluationView | null;
 }
 
 
@@ -261,6 +281,20 @@ export const api = {
   submitOutcome: (id: number, body: { outcome: string; note?: string; reviewed: boolean }) => request<InterviewDetail>(`/interviews/candidates/${id}/outcome`, json("POST", body)),
   requestDocument: (id: number, body: { kind: string; note?: string }) => request<DocRequest[]>(`/interviews/candidates/${id}/document-requests`, json("POST", body)),
   decide: (id: number, body: { decision: "validated" | "adjusted"; note?: string }) => request<InterviewDetail>(`/interviews/candidates/${id}/decision`, json("POST", body)),
+  // SA-80: evaluation of the AI interview (Gemma judges, the team validates)
+  regenerateEvaluation: (id: number) => request<InterviewEvaluationView>(`/interviews/candidates/${id}/evaluation`, { method: "POST" }),
+  validateEvaluation: (id: number, body: { criteria: { criterion: string; level: number | null; note: string | null }[] }) =>
+    request<InterviewEvaluationView>(`/interviews/candidates/${id}/evaluation/validate`, json("POST", body)),
+  /** CSV of all the evaluations (needs the Bearer token): fetched, then saved as a file. */
+  exportEvaluations: async (): Promise<void> => {
+    const token = getToken();
+    const res = await fetch("/api/interviews/evaluations/export.csv", { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+    if (!res.ok) throw new ApiError(res.status, "Export indisponible");
+    const url = URL.createObjectURL(await res.blob());
+    const link = document.createElement("a");
+    link.href = url; link.download = "evaluations_entretiens_ia.csv"; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  },
   setDocumentStatus: (id: number, status: string, note?: string) => request<Doc>(`/documents/${id}/status`, json("PUT", { status, note })),
 
   // Admin console

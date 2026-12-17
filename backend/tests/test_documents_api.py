@@ -6,8 +6,9 @@ from sqlalchemy import select
 
 from app.main import create_app
 from app.config import settings
-from app.models import DocumentChunk, DocumentSource, Program, Role, User
+from app.models import DocumentChangeEvent, DocumentChunk, DocumentSource, DocumentSyncRun, Program, Role, User
 from app.chunking import repair_text_encoding, split_text
+from app.synchronization import process_sync_run
 
 
 PASSWORD = "correct-horse-battery"
@@ -73,9 +74,90 @@ def test_document_lifecycle_is_scoped_and_public_only_after_publish() -> None:
         assert published.json()["status"] == "published"
         assert len(client.get("/api/v1/documents").json()) == 1
 
+        changes = client.get(f"/api/v1/documents/{document['id']}/changes", headers=headers)
+        assert changes.status_code == 200
+        assert [event["action"] for event in changes.json()] == ["created", "published"]
+
+        runs = client.get(f"/api/v1/documents/{document['id']}/sync-runs", headers=headers)
+        assert runs.status_code == 200
+        assert len(runs.json()) == 2
+        assert {run["status"] for run in runs.json()} == {"queued"}
+
         updated = client.patch(f"/api/v1/documents/{document['id']}", headers=headers, json={"title": "Catalogue IIT 2026"})
         assert updated.status_code == 200
         assert updated.json()["status"] == "draft"
+
+
+def test_document_changes_are_recorded_for_sync() -> None:
+    with TestClient(create_app("sqlite://", auto_create_tables=True)) as client:
+        token = register_and_token(client, "iit-change-events@example.com")
+        set_role(client, "iit-change-events@example.com", Role.ACADEMIC_IIT)
+        headers = {"Authorization": f"Bearer {token}"}
+        created = client.post(
+            "/api/v1/documents",
+            headers=headers,
+            files={"file": ("catalogue.txt", b"official content", "text/plain")},
+            data={"institution": "IIT", "title": "Catalogue changements", "source_uri": "https://iit.tn/"},
+        )
+        assert created.status_code == 201, created.text
+        document_id = created.json()["id"]
+        assert client.post(f"/api/v1/documents/{document_id}/publish", headers=headers).status_code == 200
+        assert client.patch(
+            f"/api/v1/documents/{document_id}", headers=headers, json={"title": "Catalogue changements 2026"}
+        ).status_code == 200
+        assert client.delete(f"/api/v1/documents/{document_id}", headers=headers).status_code == 200
+
+        db = client.app.state.session_factory()
+        try:
+            events = list(
+                db.scalars(
+                    select(DocumentChangeEvent)
+                    .where(DocumentChangeEvent.document_source_id == UUID(document_id))
+                    .order_by(DocumentChangeEvent.created_at)
+                ).all()
+            )
+            assert [event.action for event in events] == ["created", "published", "updated", "withdrawn"]
+            assert events[0].new_status == "draft"
+            assert events[1].previous_status == "draft"
+            assert events[2].previous_status == "published"
+            assert events[2].new_status == "draft"
+            assert events[3].new_status == "withdrawn"
+        finally:
+            db.close()
+
+
+def test_sync_run_replaces_chunks_without_duplicates(monkeypatch) -> None:
+    with TestClient(create_app("sqlite://", auto_create_tables=True)) as client:
+        token = register_and_token(client, "iit-sync-worker@example.com")
+        set_role(client, "iit-sync-worker@example.com", Role.ACADEMIC_IIT)
+        headers = {"Authorization": f"Bearer {token}"}
+        created = client.post(
+            "/api/v1/documents",
+            headers=headers,
+            files={"file": ("catalogue.txt", b"Titre. Programme officiel IIT. Admission.", "text/plain")},
+            data={"institution": "IIT", "title": "Catalogue synchronisation", "source_uri": "https://iit.tn/"},
+        )
+        document_id = created.json()["id"]
+        client.post(f"/api/v1/documents/{document_id}/publish", headers=headers)
+        monkeypatch.setattr(
+            "app.synchronization.embed_texts",
+            lambda texts: ("test-embedding-model", [[0.6, 0.8] for _ in texts]),
+        )
+        db = client.app.state.session_factory()
+        try:
+            run = db.scalar(
+                select(DocumentSyncRun)
+                .where(DocumentSyncRun.document_source_id == UUID(document_id))
+                .order_by(DocumentSyncRun.started_at.desc())
+            )
+            process_sync_run(db, run.id)
+            first_count = db.query(DocumentChunk).filter(DocumentChunk.document_source_id == UUID(document_id)).count()
+            process_sync_run(db, run.id)
+            second_count = db.query(DocumentChunk).filter(DocumentChunk.document_source_id == UUID(document_id)).count()
+            assert run.status == "succeeded"
+            assert first_count == second_count > 0
+        finally:
+            db.close()
 
 
 def test_candidate_cannot_create_or_modify_documents() -> None:
@@ -168,7 +250,13 @@ def test_vector_search_returns_only_published_documents(monkeypatch) -> None:
                 source_uri="https://iit.tn/", checksum_sha256="b" * 64,
                 content_type="text/plain", status="draft",
             )
-            db.add_all([published, draft])
+            duplicate = DocumentSource(
+                institution="IIT", title="Version publiée précédente", category="catalogue",
+                original_filename="previous.txt", storage_key="previous.txt",
+                source_uri="https://iit.tn/archives", checksum_sha256="c" * 64,
+                content_type="text/plain", status="published",
+            )
+            db.add_all([published, draft, duplicate])
             db.flush()
             db.add_all([
                 DocumentChunk(document_source_id=published.id, chunk_index=0,
@@ -176,6 +264,9 @@ def test_vector_search_returns_only_published_documents(monkeypatch) -> None:
                               embedding_model="test", metadata_json={}),
                 DocumentChunk(document_source_id=draft.id, chunk_index=0,
                               content="Information confidentielle du brouillon.", embedding=[0.99, 0.01],
+                              embedding_model="test", metadata_json={}),
+                DocumentChunk(document_source_id=duplicate.id, chunk_index=0,
+                              content="La   Licence Big Data est publiée.", embedding=[1.0, 0.0],
                               embedding_model="test", metadata_json={}),
             ])
             db.commit()

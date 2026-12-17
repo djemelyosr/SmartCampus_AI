@@ -403,6 +403,31 @@ class DocumentSource(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now)
 
 
+class DocumentChangeEvent(Base):
+    """Immutable journal entry used by the document/vector synchronizer."""
+
+    __tablename__ = "document_change_events"
+    __table_args__ = (
+        CheckConstraint(
+            "action IN ('created', 'updated', 'published', 'withdrawn')",
+            name="ck_document_change_events_action",
+        ),
+        Index("ix_document_change_events_document_created", "document_source_id", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid4)
+    document_source_id: Mapped[UUID] = mapped_column(
+        ForeignKey("document_sources.id", ondelete="CASCADE"), index=True
+    )
+    action: Mapped[str] = mapped_column(String(16))
+    previous_status: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    new_status: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    version: Mapped[int] = mapped_column(Integer)
+    actor_user_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    details: Mapped[dict[str, object]] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+
 class DocumentExtraction(Base):
     __tablename__ = "document_extractions"
     __table_args__ = (

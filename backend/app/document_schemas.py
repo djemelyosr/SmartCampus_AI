@@ -31,3 +31,30 @@ class DocumentUpdate(BaseModel):
     category: str | None = Field(default=None, min_length=1, max_length=80)
     program_id: UUID | None = None
     source_uri: HttpUrl | None = None
+
+
+class DocumentChangeEventRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    document_source_id: UUID
+    action: str
+    previous_status: str | None
+    new_status: str | None
+    version: int
+    actor_user_id: UUID | None
+    details: dict[str, object]
+    created_at: datetime
+
+
+class DocumentSyncRunRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    document_source_id: UUID
+    status: str
+    idempotency_key: str
+    processed_count: int
+    failure_message: str | None
+    started_at: datetime
+    finished_at: datetime | None

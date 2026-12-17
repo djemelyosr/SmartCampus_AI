@@ -275,3 +275,51 @@ Après le démarrage Docker et les migrations :
 ```
 
 Dans Swagger (`http://localhost:8000/docs`), exécuter `GET /api/v1/documents/search` avec `query=Licence Big Data`. Le résultat doit contenir le catalogue publié et ne doit pas contenir le brouillon. Pour créer les vecteurs d'un document importé, exécuter dans l'ordre `POST /api/v1/documents/{id}/extract`, puis `POST /api/v1/documents/{id}/chunks`, puis publier le document avec `POST /api/v1/documents/{id}/publish`.
+
+## SA-47 — Synchroniser PostgreSQL et la base vectorielle
+
+Les métadonnées du document, son extraction et ses passages vectorisés restent liés par `document_source_id`. La synchronisation s'appuie sur un journal d'événements PostgreSQL afin qu'un traitement ultérieur puisse prendre en charge les nouveaux documents et les documents modifiés ou retirés.
+
+## SA-48 — Détecter les changements des documents
+
+La table `document_change_events` enregistre automatiquement les actions `created`, `updated`, `published` et `withdrawn`, avec le statut précédent, le nouveau statut, la version, l'utilisateur responsable, la date et les détails de la modification. Les événements sont écrits dans la même transaction que la modification du document : un événement ne peut donc pas être créé sans la modification correspondante.
+
+Pour vérifier le journal dans Swagger, ouvrir `http://localhost:8000/docs`, exécuter d'abord `POST /api/v1/documents` avec un compte académique, puis exécuter `POST /api/v1/documents/{document_id}/publish`, `PATCH /api/v1/documents/{document_id}` et `DELETE /api/v1/documents/{document_id}`. Enfin, exécuter `GET /api/v1/documents/{document_id}/changes`. La réponse doit afficher successivement les actions réalisées, par exemple `created`, `published`, `updated` et `withdrawn`.
+
+Lorsqu'une version publiée est modifiée, son statut repasse à `draft` et un événement `updated` est enregistré. Lorsqu'une nouvelle version est publiée, l'ancienne version publiée portant le même titre est retirée et reçoit un événement `withdrawn`.
+
+## SA-49 — Automatiser le traitement et l'indexation
+
+Chaque événement crée un élément idempotent dans `document_sync_runs`. Sous PostgreSQL, une tâche d'arrière-plan traite automatiquement la file après la réponse HTTP : un document publié est extrait, découpé, vectorisé puis indexé dans `document_chunks`. Un document en brouillon ou retiré entraîne la suppression de ses passages vectoriels. Les états sont `queued`, `running`, `succeeded`, `failed` et `cancelled`.
+
+Les routes `GET /api/v1/documents/{id}/sync-runs` et `POST /api/v1/documents/{id}/sync-runs/{run_id}/retry` permettent de suivre un traitement et de relancer un échec. La clé d'idempotence est liée à l'événement de changement; une relance supprime d'abord les anciens chunks avant de les recréer, ce qui évite les doublons.
+
+## SA-50 — Gérer les modifications, suppressions et erreurs
+
+Une modification d'un document publié repasse en brouillon et reconstruit son index lors de sa prochaine publication. Un retrait supprime les chunks associés tout en conservant le document et son historique. En cas d'erreur d'extraction, de fichier absent ou d'embedding indisponible, le traitement passe à `failed` avec un message; il peut être relancé depuis Swagger avec la route de retry.
+
+## SA-51 - Recherche documentaire RAG et fiabilite des reponses
+
+La recherche documentaire fournit au futur agent RAG un contexte provenant exclusivement des documents officiels publies. Elle constitue l'etape de verification avant l'appel au LLM : le modele ne doit recevoir que les passages retrouves et leurs metadonnees de provenance. La generation de la reponse avec citations sera completee par SA-54 et SA-55.
+
+## SA-52 - Repondre aux candidats a partir des documents officiels
+
+Pour une question de candidat, le backend utilise `GET /api/v1/documents/search` afin de preparer les passages de contexte. Chaque resultat contient le titre du document, l'institution, l'URL officielle, la categorie, la version, l'index du chunk et le score de similarite. Ces informations permettront d'afficher les sources dans la reponse finale et d'empecher une reponse non justifiee.
+
+## SA-53 - Developper la recherche dans la base vectorielle
+
+La route `GET /api/v1/documents/search` encode la question avec le meme modele multilingue `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384 dimensions), puis calcule la similarite cosinus dans pgvector. Le filtre `document_sources.status = published` est applique avant le classement ; les comptes academiques sont en plus limites a leur institution (IIT ou ISB). Le parametre `min_score` (0,35 par defaut) ecarte les passages trop eloignes.
+
+Le service recupere jusqu'a trois fois le nombre demande de candidats (plafond 60), puis supprime les passages dont le contenu est identique apres normalisation des espaces et de la casse. Le score le plus eleve est conserve ; les passages `draft`, `withdrawn` ou appartenant a un autre etablissement ne sont jamais exposes. Cette deduplication evite de repeter une meme information dans le contexte du LLM.
+
+Dans Swagger (`http://localhost:8000/docs`) :
+
+```text
+GET /api/v1/documents/search
+query=admission en Licence Big Data a l'IIT de Sfax
+institution=IIT
+limit=5
+min_score=0.35
+```
+
+La reponse `results` doit contenir uniquement les passages pertinents et publies, avec `document_id`, `document_title`, `source_uri`, `chunk_index`, `content` et `score`. Si aucun passage ne depasse le seuil, `results` est vide : l'agent devra alors signaler qu'il ne dispose pas d'une source officielle suffisante au lieu d'inventer une reponse.

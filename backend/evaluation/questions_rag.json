@@ -1,0 +1,2056 @@
+{
+ "description": "Jeu de test du RAG SmartCampus (questions en français). reglage : choix des paramètres. controle et validation : mesurés une fois, puis consultés pour corriger. final : écrit avant les dernières corrections, mesuré une seule fois après. Voir docs/evaluation_rag.md.",
+ "annee": "2026-2027",
+ "questions": [
+  {
+   "id": "FORM-01",
+   "jeu": "reglage",
+   "categorie": "formations",
+   "question": "Quelles sont les spécialités de la licence en informatique ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Informatique",
+     "type": "specialites",
+     "contient": [
+      "Big Data et Analyse de données"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "Big Data"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-02",
+   "jeu": "reglage",
+   "categorie": "formations",
+   "question": "Combien d'années dure la formation d'architecture ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Architecture",
+     "type": "presentation",
+     "contient": [
+      "6 an"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "6 an"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-03",
+   "jeu": "controle",
+   "categorie": "formations",
+   "question": "Quels sont les débouchés du génie civil ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Civil",
+     "type": "debouches",
+     "contient": [
+      "Génie des structures"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "Génie des structures"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-04",
+   "jeu": "reglage",
+   "categorie": "formations",
+   "question": "La licence in Business Administration est-elle enseignée en anglais ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence in Business Administration",
+     "type": "presentation",
+     "contient": [
+      "enseignée en anglais"
+     ]
+    },
+    {
+     "etablissement": "ISB",
+     "formation": "Licence in Business Administration",
+     "type": "admission",
+     "contient": [
+      "enseignés en anglais"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "anglais"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-05",
+   "jeu": "reglage",
+   "categorie": "formations",
+   "question": "Y a-t-il une formation sur la cybersécurité ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Informatique",
+     "type": "specialites",
+     "contient": [
+      "cybersécurité"
+     ]
+    },
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Informatique",
+     "type": "specialites",
+     "contient": [
+      "cybersécurité"
+     ]
+    },
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Informatique",
+     "type": "debouches",
+     "contient": [
+      "cybersécurité"
+     ]
+    },
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Informatique",
+     "type": "debouches",
+     "contient": [
+      "cybersécurité"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "sécurité"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-06",
+   "jeu": "controle",
+   "categorie": "formations",
+   "question": "Quels parcours propose la licence nationale en droit ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence Nationale en Droit",
+     "type": "specialites",
+     "contient": [
+      "Droit privé"
+     ]
+    },
+    {
+     "etablissement": "ISB",
+     "formation": "Licence Nationale en Droit",
+     "type": "presentation",
+     "contient": [
+      "Droit privé"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "Droit privé"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-07",
+   "jeu": "reglage",
+   "categorie": "formations",
+   "question": "Que peut-on faire après un mastère en marketing digital ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Mastère en Marketing Digital",
+     "type": "debouches",
+     "contient": [
+      "e-commerce"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "e-commerce"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-08",
+   "jeu": "reglage",
+   "categorie": "formations",
+   "question": "Le génie informatique de l'IIT est-il accrédité ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Informatique",
+     "type": "presentation",
+     "contient": [
+      "ASIIN"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "ASIIN"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-09",
+   "jeu": "controle",
+   "categorie": "formations",
+   "question": "Quelles matières étudie-t-on au premier semestre de la licence en gestion ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence Nationale en Gestion",
+     "type": "programme",
+     "contient": [
+      "Microéconomie"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "Microéconomie"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-10",
+   "jeu": "reglage",
+   "categorie": "formations",
+   "question": "Quelle formation prépare à l'expertise comptable ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Mastère Professionnel en Comptabilité",
+     "type": "presentation",
+     "contient": [
+      "expertise comptable"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "Comptabilité"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-11",
+   "jeu": "reglage",
+   "categorie": "formations",
+   "question": "Quelle est la durée du cycle préparatoire ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Cycle Préparatoire",
+     "type": "presentation",
+     "contient": [
+      "2 an"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "2 an"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-12",
+   "jeu": "controle",
+   "categorie": "formations",
+   "question": "Quelles certifications prépare la licence en Business Intelligence ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence en Business Intelligence",
+     "type": "presentation",
+     "contient": [
+      "PL-300"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "PL-300"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-13",
+   "jeu": "reglage",
+   "categorie": "formations",
+   "question": "Quels métiers après la licence en énergies renouvelables ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Systèmes Électriques Intelligents & Énergies Renouvelables",
+     "type": "debouches",
+     "contient": [
+      "Smart Grids"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "énergies renouvelables"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-14",
+   "jeu": "reglage",
+   "categorie": "formations",
+   "question": "Où peut travailler un ingénieur en génie des procédés ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie des Procédés",
+     "type": "debouches",
+     "contient": [
+      "Industrie alimentaire"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "alimentaire"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-15",
+   "jeu": "controle",
+   "categorie": "formations",
+   "question": "Le mastère Industrie 4.0 parle-t-il d'objets connectés et de réalité virtuelle ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Mastère Industrie 4.0",
+     "type": "presentation",
+     "contient": [
+      "réalité virtuelle"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "réalité virtuelle"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FORM-16",
+   "jeu": "reglage",
+   "categorie": "formations",
+   "question": "Existe-t-il un master en finance avec une mobilité en France ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Mastère Professionnel en Finance d'Entreprise et Ingénierie Financière",
+     "type": "presentation",
+     "contient": [
+      "écoles partenaires en France"
+     ]
+    },
+    {
+     "etablissement": "ISB",
+     "formation": "Master of Science in Finance",
+     "type": "presentation",
+     "contient": [
+      "écoles partenaires en France"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "France"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "PRER-01",
+   "jeu": "reglage",
+   "categorie": "prerequis",
+   "question": "Quel bac faut-il pour entrer en cycle préparatoire ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Cycle Préparatoire",
+     "type": "admission",
+     "contient": [
+      "Baccalauréat mathématiques"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "mathématiques"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "PRER-02",
+   "jeu": "reglage",
+   "categorie": "prerequis",
+   "question": "Puis-je faire la licence en informatique avec un bac économie et gestion ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Informatique",
+     "type": "admission",
+     "contient": [
+      "économie & gestion"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "économie & gestion"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "PRER-03",
+   "jeu": "controle",
+   "categorie": "prerequis",
+   "question": "Quel diplôme est demandé pour le mastère en comptabilité ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Mastère Professionnel en Comptabilité",
+     "type": "admission",
+     "contient": [
+      "Licence en comptabilité"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "Licence en comptabilité"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "PRER-04",
+   "jeu": "reglage",
+   "categorie": "prerequis",
+   "question": "Quels sont les prérequis du MBA ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Master of Business Administration (MBA)",
+     "type": "admission",
+     "contient": [
+      "gestion ou en ingénierie"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "gestion ou en ingénierie"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "PRER-05",
+   "jeu": "reglage",
+   "categorie": "prerequis",
+   "question": "Faut-il un bon niveau d'anglais pour la licence in Business Administration ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence in Business Administration",
+     "type": "admission",
+     "contient": [
+      "anglais"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "anglais"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "PRER-06",
+   "jeu": "controle",
+   "categorie": "prerequis",
+   "question": "Quelles licences donnent accès au génie mécanique ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Mécanique",
+     "type": "admission",
+     "contient": [
+      "électromécanique"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "électromécanique"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "PRER-07",
+   "jeu": "reglage",
+   "categorie": "prerequis",
+   "question": "Un bac lettres permet-il d'étudier le droit à l'ISB ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence Nationale en Droit",
+     "type": "admission",
+     "contient": [
+      "lettres"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "lettres"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "PRER-08",
+   "jeu": "reglage",
+   "categorie": "prerequis",
+   "question": "Quels baccalauréats sont acceptés en licence de mécatronique ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Mécatronique & Systèmes Intelligents",
+     "type": "admission",
+     "contient": [
+      "informatique ou technique"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "technique"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "PRER-09",
+   "jeu": "controle",
+   "categorie": "prerequis",
+   "question": "Faut-il une licence pour s'inscrire au mastère Industrie 4.0 ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Mastère Industrie 4.0",
+     "type": "admission",
+     "contient": [
+      "titulaire d'une licence"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "licence"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "PRER-10",
+   "jeu": "reglage",
+   "categorie": "prerequis",
+   "question": "Quel bac est requis pour la licence en business economics ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence en Sciences Économiques : Business Economics",
+     "type": "admission",
+     "contient": [
+      "sciences expérimentales"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "sciences expérimentales"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "PRER-11",
+   "jeu": "reglage",
+   "categorie": "prerequis",
+   "question": "Faut-il passer par une prépa pour faire génie civil ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Civil",
+     "type": "admission",
+     "contient": [
+      "cycle préparatoire"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "cycle préparatoire"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "PRER-12",
+   "jeu": "controle",
+   "categorie": "prerequis",
+   "question": "Quelles études avant le master de droit des affaires ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Master Professionnel Co-construit en Droit des Affaires",
+     "type": "admission",
+     "contient": [
+      "Licence fondamentale"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "Licence fondamentale"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "ADMI-01",
+   "jeu": "reglage",
+   "categorie": "admissions",
+   "question": "Comment se passe l'admission en génie informatique ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Informatique",
+     "type": "admission",
+     "contient": [
+      "Concours sur dossier"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "Concours sur dossier"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "ADMI-02",
+   "jeu": "reglage",
+   "categorie": "admissions",
+   "question": "Quels documents fournir pour la candidature en architecture ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Architecture",
+     "type": "admission",
+     "contient": [
+      "3 photos"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "3 photos"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "ADMI-03",
+   "jeu": "controle",
+   "categorie": "admissions",
+   "question": "Jusqu'à quand peut-on s'inscrire à la licence en gestion ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence Nationale en Gestion",
+     "type": "admission",
+     "contient": [
+      "15 septembre"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "15 septembre"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "ADMI-04",
+   "jeu": "reglage",
+   "categorie": "admissions",
+   "question": "Quelle est la date limite d'inscription au MBA ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Master of Business Administration (MBA)",
+     "type": "admission",
+     "contient": [
+      "1er octobre"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "1er octobre"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "ADMI-05",
+   "jeu": "reglage",
+   "categorie": "admissions",
+   "question": "Y a-t-il un entretien pour entrer au mastère en comptabilité ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Mastère Professionnel en Comptabilité",
+     "type": "admission",
+     "contient": [
+      "entretien de sélection"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "entretien de sélection"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "ADMI-06",
+   "jeu": "controle",
+   "categorie": "admissions",
+   "question": "Quel dossier préparer pour le mastère en marketing digital ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Mastère en Marketing Digital",
+     "type": "admission",
+     "contient": [
+      "Curriculum vitae"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "Curriculum vitae"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "ADMI-07",
+   "jeu": "reglage",
+   "categorie": "admissions",
+   "question": "Y a-t-il un test d'admission en génie industriel ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Industriel",
+     "type": "admission",
+     "contient": [
+      "test d'admission"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "test d'admission"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "ADMI-08",
+   "jeu": "reglage",
+   "categorie": "admissions",
+   "question": "Qui examine les dossiers des candidats au cycle ingénieur en génie civil ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Civil",
+     "type": "admission",
+     "contient": [
+      "trois enseignants"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "trois enseignants"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "ADMI-09",
+   "jeu": "controle",
+   "categorie": "admissions",
+   "question": "Quelles pièces apporter à l'entretien de génie mécanique ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Mécanique",
+     "type": "admission",
+     "contient": [
+      "copies certifiées"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "copies certifiées"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "ADMI-10",
+   "jeu": "reglage",
+   "categorie": "admissions",
+   "question": "Peut-on entrer directement en deuxième année du master de droit des affaires ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Master Professionnel Co-construit en Droit des Affaires",
+     "type": "admission",
+     "contient": [
+      "Accès en 2e année"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "2e année"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "ADMI-11",
+   "jeu": "reglage",
+   "categorie": "admissions",
+   "question": "Date limite pour la licence en Business Intelligence ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence en Business Intelligence",
+     "type": "admission",
+     "contient": [
+      "15 septembre"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "15 septembre"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "ADMI-12",
+   "jeu": "controle",
+   "categorie": "admissions",
+   "question": "Faut-il passer un entretien pour l'architecture ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Architecture",
+     "type": "admission",
+     "contient": [
+      "responsable du département"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "responsable du département"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "TARI-01",
+   "jeu": "reglage",
+   "categorie": "tarifs",
+   "question": "Combien coûte la licence en informatique ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Informatique",
+     "type": "frais",
+     "contient": [
+      "6 003"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "6 003"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "TARI-02",
+   "jeu": "reglage",
+   "categorie": "tarifs",
+   "question": "Quels sont les frais de scolarité du génie informatique ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Informatique",
+     "type": "frais",
+     "contient": [
+      "7 002"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "7 002"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "TARI-03",
+   "jeu": "controle",
+   "categorie": "tarifs",
+   "question": "Quel est le prix de l'architecture pour un étudiant international ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Architecture",
+     "type": "frais",
+     "contient": [
+      "2 502"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "2 502"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "TARI-04",
+   "jeu": "reglage",
+   "categorie": "tarifs",
+   "question": "Peut-on payer la licence en informatique en plusieurs fois ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Informatique",
+     "type": "paiement",
+     "contient": [
+      "9 mensualités"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "9 mensualités"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "TARI-05",
+   "jeu": "reglage",
+   "categorie": "tarifs",
+   "question": "Y a-t-il une réduction si je paie tout à l'inscription en génie civil ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Civil",
+     "type": "paiement",
+     "contient": [
+      "5 %"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "5 %"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "TARI-06",
+   "jeu": "controle",
+   "categorie": "tarifs",
+   "question": "Quel est le montant du droit d'inscription au cycle préparatoire ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Cycle Préparatoire",
+     "type": "frais",
+     "contient": [
+      "800"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "800"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "TARI-07",
+   "jeu": "reglage",
+   "categorie": "tarifs",
+   "question": "Tarif de la licence en mécatronique ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Mécatronique & Systèmes Intelligents",
+     "type": "frais",
+     "contient": [
+      "5 103"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "5 103"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "TARI-08",
+   "jeu": "reglage",
+   "categorie": "tarifs",
+   "question": "Combien coûte une année de génie industriel ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Industriel",
+     "type": "frais",
+     "contient": [
+      "5 499"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "5 499"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "TARI-09",
+   "jeu": "controle",
+   "categorie": "tarifs",
+   "question": "Quel est le coût du mastère Industrie 4.0 ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Mastère Industrie 4.0",
+     "type": "frais",
+     "contient": [
+      "5 004"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "5 004"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "TARI-10",
+   "jeu": "reglage",
+   "categorie": "tarifs",
+   "question": "Est-on remboursé si on abandonne le génie mécanique en cours d'année ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Mécanique",
+     "type": "paiement",
+     "contient": [
+      "aucun remboursement"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "aucun remboursement"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "TARI-11",
+   "jeu": "reglage",
+   "categorie": "tarifs",
+   "question": "Les frais de la licence en informatique augmentent-ils chaque année ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Informatique",
+     "type": "frais",
+     "contient": [
+      "majoration annuelle"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "5 %"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "TARI-12",
+   "jeu": "controle",
+   "categorie": "tarifs",
+   "question": "Comment payer les frais du génie des procédés ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie des Procédés",
+     "type": "paiement",
+     "contient": [
+      "virement"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "virement"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "SANS-01",
+   "jeu": "reglage",
+   "categorie": "sans_reponse",
+   "question": "Combien coûte la licence en Business Intelligence ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "L'ISB ne publie aucun tarif."
+  },
+  {
+   "id": "SANS-02",
+   "jeu": "reglage",
+   "categorie": "sans_reponse",
+   "question": "Quels sont les frais du MBA de l'ISB ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "L'ISB ne publie aucun tarif."
+  },
+  {
+   "id": "SANS-03",
+   "jeu": "controle",
+   "categorie": "sans_reponse",
+   "question": "Peut-on payer le mastère en comptabilité en plusieurs fois ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Aucune modalité de paiement ISB publiée."
+  },
+  {
+   "id": "SANS-04",
+   "jeu": "reglage",
+   "categorie": "sans_reponse",
+   "question": "Proposez-vous un logement universitaire ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Sujet absent du catalogue."
+  },
+  {
+   "id": "SANS-05",
+   "jeu": "reglage",
+   "categorie": "sans_reponse",
+   "question": "Y a-t-il des bourses d'études pour les étudiants ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Sujet absent du catalogue."
+  },
+  {
+   "id": "SANS-06",
+   "jeu": "controle",
+   "categorie": "sans_reponse",
+   "question": "Avez-vous une formation en médecine ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Formation inexistante."
+  },
+  {
+   "id": "SANS-07",
+   "jeu": "reglage",
+   "categorie": "sans_reponse",
+   "question": "Quel est le taux de réussite du cycle préparatoire ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Donnée non publiée."
+  },
+  {
+   "id": "SANS-08",
+   "jeu": "reglage",
+   "categorie": "sans_reponse",
+   "question": "Quels sont les horaires de la bibliothèque ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Sujet absent du catalogue."
+  },
+  {
+   "id": "SANS-09",
+   "jeu": "controle",
+   "categorie": "sans_reponse",
+   "question": "Proposez-vous un doctorat en intelligence artificielle ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Formation inexistante."
+  },
+  {
+   "id": "SANS-10",
+   "jeu": "reglage",
+   "categorie": "sans_reponse",
+   "question": "Y a-t-il une équipe de football sur le campus ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Sujet absent du catalogue."
+  },
+  {
+   "id": "SANS-11",
+   "jeu": "reglage",
+   "categorie": "sans_reponse",
+   "question": "Quelle moyenne minimale au bac faut-il pour la licence en informatique ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Aucun seuil de moyenne publié."
+  },
+  {
+   "id": "SANS-12",
+   "jeu": "controle",
+   "categorie": "sans_reponse",
+   "question": "Quel est le prix du transport jusqu'au campus ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Sujet absent du catalogue."
+  },
+  {
+   "id": "SANS-13",
+   "jeu": "reglage",
+   "categorie": "sans_reponse",
+   "question": "Qui est le directeur de l'IIT ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Donnée non publiée."
+  },
+  {
+   "id": "SANS-14",
+   "jeu": "reglage",
+   "categorie": "sans_reponse",
+   "question": "Proposez-vous une formation de pilote d'avion ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Formation inexistante."
+  },
+  {
+   "id": "VAL-FORM-01",
+   "jeu": "validation",
+   "categorie": "formations",
+   "question": "Quels sont les débouchés de la licence en droit ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence Nationale en Droit",
+     "type": "debouches",
+     "contient": [
+      "Fiscaliste"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "Fiscaliste"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-FORM-02",
+   "jeu": "validation",
+   "categorie": "formations",
+   "question": "En quelle langue est enseigné le MBA ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Master of Business Administration (MBA)",
+     "type": "presentation",
+     "contient": [
+      "en anglais"
+     ]
+    },
+    {
+     "etablissement": "ISB",
+     "formation": "Master of Business Administration (MBA)",
+     "type": "admission",
+     "contient": [
+      "anglais"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "anglais"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-FORM-03",
+   "jeu": "validation",
+   "categorie": "formations",
+   "question": "Combien de temps dure le mastère en marketing digital ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Mastère en Marketing Digital",
+     "type": "presentation",
+     "contient": [
+      "2 ans"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "2 an"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-FORM-04",
+   "jeu": "validation",
+   "categorie": "formations",
+   "question": "Quelles options existe-t-il en génie informatique ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Informatique",
+     "type": "specialites",
+     "contient": [
+      "GLID"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "GLID"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-FORM-05",
+   "jeu": "validation",
+   "categorie": "formations",
+   "question": "Le génie industriel a-t-il un label européen ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Industriel",
+     "type": "presentation",
+     "contient": [
+      "EUR-ACE"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "EUR-ACE"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-PRER-01",
+   "jeu": "validation",
+   "categorie": "prerequis",
+   "question": "Avec quel bac peut-on intégrer la licence en business intelligence ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence en Business Intelligence",
+     "type": "admission",
+     "contient": [
+      "mathématiques"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "mathématiques"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-PRER-02",
+   "jeu": "validation",
+   "categorie": "prerequis",
+   "question": "Peut-on faire le mastère en finance d'entreprise après une licence en comptabilité ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Mastère Professionnel en Finance d'Entreprise et Ingénierie Financière",
+     "type": "admission",
+     "contient": [
+      "comptabilité"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "comptabilité"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-PRER-03",
+   "jeu": "validation",
+   "categorie": "prerequis",
+   "question": "Quel niveau faut-il pour intégrer le génie des procédés ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie des Procédés",
+     "type": "admission",
+     "contient": [
+      "cycle préparatoire"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "cycle préparatoire"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-PRER-04",
+   "jeu": "validation",
+   "categorie": "prerequis",
+   "question": "Le bac est-il obligatoire pour l'architecture ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Architecture",
+     "type": "admission",
+     "contient": [
+      "titulaire du baccalauréat"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "baccalauréat"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-ADMI-01",
+   "jeu": "validation",
+   "categorie": "admissions",
+   "question": "Quand se terminent les inscriptions au Master of Science in Finance ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Master of Science in Finance",
+     "type": "admission",
+     "contient": [
+      "1er octobre"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "1er octobre"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-ADMI-02",
+   "jeu": "validation",
+   "categorie": "admissions",
+   "question": "Quelles sont les étapes d'admission en génie mécanique ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Mécanique",
+     "type": "admission",
+     "contient": [
+      "test d'admission"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "test d'admission"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-ADMI-03",
+   "jeu": "validation",
+   "categorie": "admissions",
+   "question": "Faut-il un CV pour postuler au MBA ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Master of Business Administration (MBA)",
+     "type": "admission",
+     "contient": [
+      "Curriculum vitae"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "Curriculum vitae"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-ADMI-04",
+   "jeu": "validation",
+   "categorie": "admissions",
+   "question": "Comment sont sélectionnés les candidats au mastère en finance d'entreprise ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Mastère Professionnel en Finance d'Entreprise et Ingénierie Financière",
+     "type": "admission",
+     "contient": [
+      "entretien de sélection"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "entretien de sélection"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-TARI-01",
+   "jeu": "validation",
+   "categorie": "tarifs",
+   "question": "Quel budget prévoir pour une année de génie civil ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Civil",
+     "type": "frais",
+     "contient": [
+      "5 004"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "5 004"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-TARI-02",
+   "jeu": "validation",
+   "categorie": "tarifs",
+   "question": "Combien paie un étudiant étranger en licence informatique ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Informatique",
+     "type": "frais",
+     "contient": [
+      "1 701"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "1 701"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-TARI-03",
+   "jeu": "validation",
+   "categorie": "tarifs",
+   "question": "Les frais d'inscription en architecture s'élèvent à combien ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Architecture",
+     "type": "frais",
+     "contient": [
+      "800"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "800"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-TARI-04",
+   "jeu": "validation",
+   "categorie": "tarifs",
+   "question": "Peut-on régler l'architecture par mensualités ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Architecture",
+     "type": "paiement",
+     "contient": [
+      "9 mensualités"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "9 mensualités"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "VAL-SANS-01",
+   "jeu": "validation",
+   "categorie": "sans_reponse",
+   "question": "Quel est le prix de la licence en droit ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "L'ISB ne publie aucun tarif."
+  },
+  {
+   "id": "VAL-SANS-02",
+   "jeu": "validation",
+   "categorie": "sans_reponse",
+   "question": "Y a-t-il un restaurant universitaire ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Sujet absent du catalogue."
+  },
+  {
+   "id": "VAL-SANS-03",
+   "jeu": "validation",
+   "categorie": "sans_reponse",
+   "question": "Proposez-vous une licence en psychologie ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Formation inexistante."
+  },
+  {
+   "id": "VAL-SANS-04",
+   "jeu": "validation",
+   "categorie": "sans_reponse",
+   "question": "Combien d'étudiants sont inscrits en génie civil ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Donnée non publiée."
+  },
+  {
+   "id": "VAL-SANS-05",
+   "jeu": "validation",
+   "categorie": "sans_reponse",
+   "question": "Les cours du MBA ont-ils lieu le soir ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Donnée non publiée."
+  },
+  {
+   "id": "VAL-SANS-06",
+   "jeu": "validation",
+   "categorie": "sans_reponse",
+   "question": "Quel est le salaire moyen après le génie informatique ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Donnée non publiée."
+  },
+  {
+   "id": "FIN-FORM-01",
+   "jeu": "final",
+   "categorie": "formations",
+   "question": "C'est quoi exactement le Business Economics ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence en Sciences Économiques : Business Economics",
+     "type": "presentation",
+     "contient": [
+      "analyse économique"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "économique"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-FORM-02",
+   "jeu": "final",
+   "categorie": "formations",
+   "question": "Je voudrais savoir ce qu'on apprend en deuxième année de licence en gestion",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence Nationale en Gestion",
+     "type": "programme",
+     "contient": [
+      "Comptabilité de Gestion"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "Comptabilité de Gestion"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-FORM-03",
+   "jeu": "final",
+   "categorie": "formations",
+   "question": "Le master en digital marketing est-il donné en anglais ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Master of Science in Digital Marketing",
+     "type": "presentation",
+     "contient": [
+      "en anglais"
+     ]
+    },
+    {
+     "etablissement": "ISB",
+     "formation": "Master of Science in Digital Marketing",
+     "type": "admission",
+     "contient": [
+      "anglais"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "anglais"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-FORM-04",
+   "jeu": "final",
+   "categorie": "formations",
+   "question": "Où mène la licence en mécatronique ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Mécatronique & Systèmes Intelligents",
+     "type": "debouches",
+     "contient": [
+      "robotique"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "robotique"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-FORM-05",
+   "jeu": "final",
+   "categorie": "formations",
+   "question": "Une filière qui traite des réseaux électriques intelligents ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Systèmes Électriques Intelligents & Énergies Renouvelables",
+     "type": "presentation",
+     "contient": [
+      "Smart Grids"
+     ]
+    },
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Systèmes Électriques Intelligents & Énergies Renouvelables",
+     "type": "debouches",
+     "contient": [
+      "Smart Grids"
+     ]
+    },
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Systèmes Électriques Intelligents & Énergies Renouvelables",
+     "type": "programme",
+     "contient": [
+      "réseaux"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "électriques"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-PRER-01",
+   "jeu": "final",
+   "categorie": "prerequis",
+   "question": "J'ai une licence de physique, suis-je éligible au génie civil ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Civil",
+     "type": "admission",
+     "contient": [
+      "Physique"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "Physique"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-PRER-02",
+   "jeu": "final",
+   "categorie": "prerequis",
+   "question": "Mon bac technique suffit-il pour la licence en énergies renouvelables ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Systèmes Électriques Intelligents & Énergies Renouvelables",
+     "type": "admission",
+     "contient": [
+      "technique"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "technique"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-PRER-03",
+   "jeu": "final",
+   "categorie": "prerequis",
+   "question": "Qui peut candidater au Master of Science in Finance ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Master of Science in Finance",
+     "type": "admission",
+     "contient": [
+      "gestion, finance ou comptabilité"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "gestion, finance ou comptabilité"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-PRER-04",
+   "jeu": "final",
+   "categorie": "prerequis",
+   "question": "Les maths sont-elles importantes pour être pris en Business Intelligence ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence en Business Intelligence",
+     "type": "admission",
+     "contient": [
+      "mathématiques"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "mathématiques"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-ADMI-01",
+   "jeu": "final",
+   "categorie": "admissions",
+   "question": "Dernier délai pour déposer un dossier en licence de droit ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Licence Nationale en Droit",
+     "type": "admission",
+     "contient": [
+      "15 septembre"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "15 septembre"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-ADMI-02",
+   "jeu": "final",
+   "categorie": "admissions",
+   "question": "De quoi se compose le dossier du MBA ?",
+   "passages_attendus": [
+    {
+     "etablissement": "ISB",
+     "formation": "Master of Business Administration (MBA)",
+     "type": "admission",
+     "contient": [
+      "relevés de notes"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "relevés de notes"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-ADMI-03",
+   "jeu": "final",
+   "categorie": "admissions",
+   "question": "L'entrée en génie des procédés se fait-elle sur concours ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie des Procédés",
+     "type": "admission",
+     "contient": [
+      "Concours"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "concours"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-ADMI-04",
+   "jeu": "final",
+   "categorie": "admissions",
+   "question": "Doit-on fournir des photos d'identité pour l'architecture ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Architecture",
+     "type": "admission",
+     "contient": [
+      "3 photos"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "3 photos"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-TARI-01",
+   "jeu": "final",
+   "categorie": "tarifs",
+   "question": "La scolarité en génie informatique revient à combien pour un Tunisien ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Génie Informatique",
+     "type": "frais",
+     "contient": [
+      "7 002"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "7 002"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-TARI-02",
+   "jeu": "final",
+   "categorie": "tarifs",
+   "question": "Est-ce que je peux étaler le règlement du cycle préparatoire ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Cycle Préparatoire",
+     "type": "paiement",
+     "contient": [
+      "9 mensualités"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "9 mensualités"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-TARI-03",
+   "jeu": "final",
+   "categorie": "tarifs",
+   "question": "C'est cher, la licence en énergies renouvelables ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Licence en Systèmes Électriques Intelligents & Énergies Renouvelables",
+     "type": "frais",
+     "contient": [
+      "5 103"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "5 103"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-TARI-04",
+   "jeu": "final",
+   "categorie": "tarifs",
+   "question": "Vers quelle banque faire le virement pour l'architecture ?",
+   "passages_attendus": [
+    {
+     "etablissement": "IIT",
+     "formation": "Architecture",
+     "type": "paiement",
+     "contient": [
+      "Banque Zitouna"
+     ]
+    }
+   ],
+   "reponse_contient": [
+    "Banque Zitouna"
+   ],
+   "sans_reponse": false
+  },
+  {
+   "id": "FIN-SANS-01",
+   "jeu": "final",
+   "categorie": "sans_reponse",
+   "question": "Combien coûte le master en droit des affaires ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "L'ISB ne publie aucun tarif."
+  },
+  {
+   "id": "FIN-SANS-02",
+   "jeu": "final",
+   "categorie": "sans_reponse",
+   "question": "Peut-on suivre le génie informatique en cours du soir ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Donnée non publiée."
+  },
+  {
+   "id": "FIN-SANS-03",
+   "jeu": "final",
+   "categorie": "sans_reponse",
+   "question": "Avez-vous une formation d'infirmier ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Formation inexistante."
+  },
+  {
+   "id": "FIN-SANS-04",
+   "jeu": "final",
+   "categorie": "sans_reponse",
+   "question": "Combien de places sont ouvertes en architecture ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Donnée non publiée."
+  },
+  {
+   "id": "FIN-SANS-05",
+   "jeu": "final",
+   "categorie": "sans_reponse",
+   "question": "Y a-t-il un parking pour les étudiants ?",
+   "passages_attendus": [],
+   "reponse_contient": [],
+   "sans_reponse": true,
+   "raison": "Sujet absent du catalogue."
+  }
+ ]
+}

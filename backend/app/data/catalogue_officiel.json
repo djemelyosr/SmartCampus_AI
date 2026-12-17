@@ -1,0 +1,6312 @@
+{
+ "academic_year": "2026-2027",
+ "source": "Exports des sites officiels iit.tn et isb.tn (contenu des pages, novembre-décembre 2026).",
+ "programs": [
+  {
+   "institution": "IIT",
+   "level": "prepa",
+   "name": "Cycle Préparatoire",
+   "duration": 2,
+   "source": "https://iit.tn/prepa/",
+   "description": "Cycle préparatoire aux grandes écoles d'ingénieurs : formation scientifique solide et encadrement rigoureux. Contact : ameni.trigui@iit.ens.tn.",
+   "admission": "Baccalauréat scientifique : mathématiques, sciences expérimentales, informatique ou technique.",
+   "outcomes": [
+    "Accès au cycle ingénieur"
+   ],
+   "specialties": [],
+   "curricula": [
+    {
+     "name": "MP1 – 1re année",
+     "specialty": null,
+     "description": "Matières publiées sur iit.tn pour la 1re année (MP1).",
+     "subjects": [
+      {
+       "code": "IIT-PREPA-1-01",
+       "name": "Physique 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-PREPA-1-02",
+       "name": "Analyse",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-PREPA-1-03",
+       "name": "Algèbre",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-PREPA-1-04",
+       "name": "Chimie",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-PREPA-1-05",
+       "name": "Informatique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-PREPA-1-06",
+       "name": "S.T.A",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-PREPA-1-07",
+       "name": "Anglais",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-PREPA-1-08",
+       "name": "Francais",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "MP2 – 2e année",
+     "specialty": null,
+     "description": "Matières publiées sur iit.tn pour la 2e année (MP2).",
+     "subjects": [
+      {
+       "code": "IIT-PREPA-2-01",
+       "name": "Physique 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-PREPA-2-02",
+       "name": "Analyse",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-PREPA-2-03",
+       "name": "Algèbre",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-PREPA-2-04",
+       "name": "Chimie",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-PREPA-2-05",
+       "name": "Informatique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-PREPA-2-06",
+       "name": "S.T.A",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-PREPA-2-07",
+       "name": "Anglais",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-PREPA-2-08",
+       "name": "Francais",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Baccalauréat scientifique",
+     "description": "Baccalauréat mathématiques, sciences expérimentales, informatique ou technique.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [
+    {
+     "label": "Frais de scolarité (étudiants tunisiens)",
+     "amount": 5004,
+     "currency": "TND",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 556 DT/9 mois » : enregistré ici comme 9 mensualités de 556 DT."
+    },
+    {
+     "label": "Frais de scolarité (étudiants internationaux)",
+     "amount": 2106,
+     "currency": "EUR",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 234 €/9 mois » : enregistré ici comme 9 mensualités de 234 €. Taux de change du 01/10 de l'année en cours."
+    },
+    {
+     "label": "Droit d'inscription (étudiants tunisiens)",
+     "amount": 800,
+     "currency": "TND",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    },
+    {
+     "label": "Droit d'inscription (étudiants internationaux)",
+     "amount": 800,
+     "currency": "EUR",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    }
+   ],
+   "payments": [
+    {
+     "method": "bank_transfer",
+     "title": "Paiement intégral à l'inscription (réduction de 5 %)",
+     "installments": 1,
+     "down_payment_percent": 100.0,
+     "description": "Réduction de 5 % accordée aux étudiants qui paient la totalité des frais de scolarité dès l'inscription. Virement bancaire au compte de l'IIT (Banque Zitouna, agence Majida Boulila, Sfax)."
+    },
+    {
+     "method": "bank_transfer",
+     "title": "Paiement en 9 mensualités",
+     "installments": 9,
+     "down_payment_percent": null,
+     "description": "Frais de scolarité affichés sur 9 mois, réglés par virement bancaire au compte de l'IIT (Banque Zitouna). Toute inscription est ferme et définitive : aucun remboursement en cas d'abandon, la totalité de l'année reste due."
+    }
+   ],
+   "code": "IIT-PREPA"
+  },
+  {
+   "institution": "IIT",
+   "level": "licence",
+   "name": "Licence en Informatique",
+   "duration": 3,
+   "source": "https://iit.tn/licences/",
+   "description": "Licence intégrant l'intelligence artificielle et l'apprentissage par projets, en quatre parcours de spécialisation dispensés en français ou en anglais ; passerelle vers le cycle ingénieur de l'IIT (accrédité EURO-INF Master). Contact : Omar.Khrouf@iit.ens.tn.",
+   "admission": "Baccalauréat scientifique : mathématiques, sciences expérimentales, économie & gestion, informatique ou technique.",
+   "outcomes": [
+    "Data Scientist",
+    "Data Analyst",
+    "AI Engineer",
+    "Machine Learning Engineer",
+    "Data Engineer",
+    "Business Intelligence Developer",
+    "Computer Vision Engineer",
+    "Consultant en Intelligence Artificielle",
+    "Software Engineer",
+    "Full Stack Developer",
+    "Développeur Web",
+    "Développeur Mobile",
+    "Ingénieur DevOps",
+    "Analyste fonctionnel",
+    "Chef de projet informatique",
+    "Consultant en transformation digitale",
+    "Embedded Systems Engineer",
+    "IoT Engineer",
+    "Firmware Developer",
+    "Ingénieur Electronique Embarquée",
+    "Automaticien",
+    "Ingénieur Industrie 4.0",
+    "Edge AI Engineer",
+    "Consultant IoT",
+    "Cybersecurity Analyst",
+    "Administrateur Réseaux",
+    "Administrateur Systèmes",
+    "Security Engineer",
+    "Consultant Cybersécurité",
+    "Auditeur Sécurité",
+    "Cloud Security Engineer",
+    "DevSecOps Engineer"
+   ],
+   "specialties": [
+    {
+     "name": "Big Data et Analyse de données",
+     "description": "La Licence Big Data & Intelligence Artificielle forme des spécialistes capables de collecter, analyser et valoriser les données afin de développer des solutions d’intelligence artificielle répondant aux besoins des entreprises. La formation combine programmation, data science, machine learning, cloud computing et intelligence artificielle appliquée pour préparer les étudiants aux métiers de la transformation numérique."
+    },
+    {
+     "name": "Génie Logiciel & Systèmes Intelligents",
+     "description": "Cette licence prépare les étudiants à concevoir, développer, tester et déployer des applications logicielles modernes répondant aux besoins des entreprises. Elle couvre l’ensemble du cycle de développement logiciel en intégrant les technologies web, mobiles, cloud et les approches de développement intelligent."
+    },
+    {
+     "name": "Systèmes Embarqués & Internet des Objets (IoT)",
+     "description": "Cette licence forme des ingénieurs techniciens spécialisés dans la conception de systèmes embarqués et d’objets connectés. Les étudiants acquièrent des compétences en électronique, programmation embarquée, Internet des Objets, systèmes temps réel et intelligence artificielle embarquée pour répondre aux besoins de l’Industrie 4.0."
+    },
+    {
+     "name": "Réseaux et Cybersécurité",
+     "description": "La Licence Réseaux & Cybersécurité forme des experts capables de concevoir, administrer et sécuriser les infrastructures informatiques modernes. Les étudiants développent des compétences avancées en réseaux, cybersécurité, cloud computing et protection des systèmes d’information face aux cybermenaces"
+    }
+   ],
+   "curricula": [
+    {
+     "name": "Parcours Big Data et Analyse de données",
+     "specialty": "Big Data et Analyse de données",
+     "description": "Principaux modules publiés sur iit.tn.",
+     "subjects": [
+      {
+       "code": "IIT-LINFO-1-01",
+       "name": "Algorithmique & Programmation",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-1-02",
+       "name": "Python",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-1-03",
+       "name": "Bases de données",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-1-04",
+       "name": "Data Engineering",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-1-05",
+       "name": "Data Mining",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-1-06",
+       "name": "Machine Learning",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-1-07",
+       "name": "Deep Learning",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-1-08",
+       "name": "Computer Vision",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-1-09",
+       "name": "Big Data Technologies",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-1-10",
+       "name": "Business Intelligence",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-1-11",
+       "name": "Virtualisation & Cloud",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-1-12",
+       "name": "MLOps",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-1-13",
+       "name": "Architectures modernes de l’IA",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "Parcours Génie Logiciel & Systèmes Intelligents",
+     "specialty": "Génie Logiciel & Systèmes Intelligents",
+     "description": "Principaux modules publiés sur iit.tn.",
+     "subjects": [
+      {
+       "code": "IIT-LINFO-2-01",
+       "name": "Programmation Orientée Objet",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-2-02",
+       "name": "Génie Logiciel",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-2-03",
+       "name": "Développement Web",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-2-04",
+       "name": "Développement Mobile",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-2-05",
+       "name": "Bases de données",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-2-06",
+       "name": "Tests logiciels",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-2-07",
+       "name": "Services Réseaux",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-2-08",
+       "name": "Big Data",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-2-09",
+       "name": "Business Intelligence",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-2-10",
+       "name": "Virtualisation & Cloud",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-2-11",
+       "name": "DevOps",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-2-12",
+       "name": "Développement d’applications intelligentes",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "Parcours Systèmes Embarqués & Internet des Objets (IoT)",
+     "specialty": "Systèmes Embarqués & Internet des Objets (IoT)",
+     "description": "Principaux modules publiés sur iit.tn.",
+     "subjects": [
+      {
+       "code": "IIT-LINFO-3-01",
+       "name": "Électronique numérique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-3-02",
+       "name": "Traitement du signal",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-3-03",
+       "name": "Réseaux industriels",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-3-04",
+       "name": "Architecture IoT",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-3-05",
+       "name": "Systèmes embarqués",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-3-06",
+       "name": "Systèmes Temps Réel (RTOS)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-3-07",
+       "name": "Système sur Puce (SoC)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-3-08",
+       "name": "Réseaux sans fil",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-3-09",
+       "name": "Sécurité IoT",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-3-10",
+       "name": "Virtualisation & Cloud",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-3-11",
+       "name": "Big Data",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-3-12",
+       "name": "Architectures modernes de l’IA",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "Parcours Réseaux et Cybersécurité",
+     "specialty": "Réseaux et Cybersécurité",
+     "description": "Principaux modules publiés sur iit.tn.",
+     "subjects": [
+      {
+       "code": "IIT-LINFO-4-01",
+       "name": "Réseaux informatiques",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-4-02",
+       "name": "Administration systèmes",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-4-03",
+       "name": "Sécurité informatique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-4-04",
+       "name": "Audit des réseaux",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-4-05",
+       "name": "Sécurité des données",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-4-06",
+       "name": "Cyber Sécurité",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-4-07",
+       "name": "Sécurité des réseaux",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-4-08",
+       "name": "Virtualisation & Cloud",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-4-09",
+       "name": "DevSecOps",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-4-10",
+       "name": "Sécurité IoT",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "IIT-LINFO-4-11",
+       "name": "Architectures modernes de l’IA",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Baccalauréat",
+     "description": "Baccalauréat mathématiques, sciences expérimentales, économie & gestion, informatique ou technique.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "language",
+     "title": "Langue d'enseignement",
+     "description": "Parcours dispensés en français ou en anglais.",
+     "required": false,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [
+    {
+     "label": "Frais de scolarité (étudiants tunisiens)",
+     "amount": 6003,
+     "currency": "TND",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 667 DT/9 mois » : enregistré ici comme 9 mensualités de 667 DT."
+    },
+    {
+     "label": "Frais de scolarité (étudiants internationaux)",
+     "amount": 1701,
+     "currency": "EUR",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 189 €/9 mois » : enregistré ici comme 9 mensualités de 189 €. Taux de change du 01/10 de l'année en cours."
+    },
+    {
+     "label": "Droit d'inscription (étudiants tunisiens)",
+     "amount": 800,
+     "currency": "TND",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    },
+    {
+     "label": "Droit d'inscription (étudiants internationaux)",
+     "amount": 800,
+     "currency": "EUR",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    }
+   ],
+   "payments": [
+    {
+     "method": "bank_transfer",
+     "title": "Paiement intégral à l'inscription (réduction de 5 %)",
+     "installments": 1,
+     "down_payment_percent": 100.0,
+     "description": "Réduction de 5 % accordée aux étudiants qui paient la totalité des frais de scolarité dès l'inscription. Virement bancaire au compte de l'IIT (Banque Zitouna, agence Majida Boulila, Sfax)."
+    },
+    {
+     "method": "bank_transfer",
+     "title": "Paiement en 9 mensualités",
+     "installments": 9,
+     "down_payment_percent": null,
+     "description": "Frais de scolarité affichés sur 9 mois, réglés par virement bancaire au compte de l'IIT (Banque Zitouna). Toute inscription est ferme et définitive : aucun remboursement en cas d'abandon, la totalité de l'année reste due."
+    }
+   ],
+   "code": "IIT-LINFO"
+  },
+  {
+   "institution": "IIT",
+   "level": "licence",
+   "name": "Licence en Mécatronique & Systèmes Intelligents",
+   "duration": 3,
+   "source": "https://iit.tn/licence-en-mecatronique-systemes-intelligents/",
+   "description": "La Licence en Mécatronique & Systèmes Intelligents forme des spécialistes capables de concevoir, programmer, intégrer et maintenir des systèmes intelligents combinant mécanique, électronique, informatique industrielle et intelligence artificielle.La formation prépare les étudiants à répondre aux défis de l’Industrie 4.0 grâce à une pédagogie basée sur les projets, les travaux pratiques, les stages en entreprise et l’utilisation des technologies de pointe.Les diplômés développent des compétences recherchées pour intégrer rapidement le monde professionnel ou poursuivre leurs études en cycle ingénieur. Enseignement en français et en anglais. Contact : amira.bouaziz@iit.ens.tn.",
+   "admission": "Baccalauréat scientifique : mathématiques, sciences expérimentales, informatique ou technique.",
+   "outcomes": [
+    "Ingénieur en mécatronique",
+    "Ingénieur robotique",
+    "Ingénieur en automatisme et contrôle",
+    "Ingénieur systèmes embarqués",
+    "Ingénieur IoT industriel",
+    "Ingénieur en vision industrielle",
+    "Ingénieur en Intelligence Artificielle appliquée à l’industrie",
+    "Ingénieur maintenance 4.0",
+    "Chef de projet en automatisation industrielle",
+    "Consultant en transformation digitale industrielle",
+    "Ingénieur R&D",
+    "Entrepreneur dans les technologies innovantes"
+   ],
+   "specialties": [],
+   "curricula": [
+    {
+     "name": "Plan d'études – principaux modules",
+     "specialty": null,
+     "description": "Principaux modules publiés sur iit.tn, par thème.",
+     "subjects": [
+      {
+       "code": "IIT-LMSI-1-01",
+       "name": "Mathématiques",
+       "semester": null,
+       "description": "Fondamentaux scientifiques"
+      },
+      {
+       "code": "IIT-LMSI-1-02",
+       "name": "Physique",
+       "semester": null,
+       "description": "Fondamentaux scientifiques"
+      },
+      {
+       "code": "IIT-LMSI-1-03",
+       "name": "Électronique analogique et numérique",
+       "semester": null,
+       "description": "Fondamentaux scientifiques"
+      },
+      {
+       "code": "IIT-LMSI-1-04",
+       "name": "Circuits électriques",
+       "semester": null,
+       "description": "Fondamentaux scientifiques"
+      },
+      {
+       "code": "IIT-LMSI-1-05",
+       "name": "Matériaux pour l’ingénieur",
+       "semester": null,
+       "description": "Fondamentaux scientifiques"
+      },
+      {
+       "code": "IIT-LMSI-1-06",
+       "name": "Algorithmique et programmation Python",
+       "semester": null,
+       "description": "Informatique & Intelligence Artificielle"
+      },
+      {
+       "code": "IIT-LMSI-1-07",
+       "name": "Programmation orientée objet",
+       "semester": null,
+       "description": "Informatique & Intelligence Artificielle"
+      },
+      {
+       "code": "IIT-LMSI-1-08",
+       "name": "Intelligence Artificielle",
+       "semester": null,
+       "description": "Informatique & Intelligence Artificielle"
+      },
+      {
+       "code": "IIT-LMSI-1-09",
+       "name": "Vision industrielle et traitement d’images",
+       "semester": null,
+       "description": "Informatique & Intelligence Artificielle"
+      },
+      {
+       "code": "IIT-LMSI-1-10",
+       "name": "Introduction à la robotique",
+       "semester": null,
+       "description": "Mécatronique & Robotique"
+      },
+      {
+       "code": "IIT-LMSI-1-11",
+       "name": "Robotique mobile et drones",
+       "semester": null,
+       "description": "Mécatronique & Robotique"
+      },
+      {
+       "code": "IIT-LMSI-1-12",
+       "name": "Cinématique et dynamique des robots",
+       "semester": null,
+       "description": "Mécatronique & Robotique"
+      },
+      {
+       "code": "IIT-LMSI-1-13",
+       "name": "Systèmes mécatroniques",
+       "semester": null,
+       "description": "Mécatronique & Robotique"
+      },
+      {
+       "code": "IIT-LMSI-1-14",
+       "name": "Microcontrôleurs",
+       "semester": null,
+       "description": "Automatisation & Systèmes embarqués"
+      },
+      {
+       "code": "IIT-LMSI-1-15",
+       "name": "Architecture et programmation embarquée",
+       "semester": null,
+       "description": "Automatisation & Systèmes embarqués"
+      },
+      {
+       "code": "IIT-LMSI-1-16",
+       "name": "Systèmes temps réel",
+       "semester": null,
+       "description": "Automatisation & Systèmes embarqués"
+      },
+      {
+       "code": "IIT-LMSI-1-17",
+       "name": "IoT industriel & Edge Computing",
+       "semester": null,
+       "description": "Automatisation & Systèmes embarqués"
+      },
+      {
+       "code": "IIT-LMSI-1-18",
+       "name": "Automatique et régulation",
+       "semester": null,
+       "description": "Automatisation & Systèmes embarqués"
+      },
+      {
+       "code": "IIT-LMSI-1-19",
+       "name": "Commande numérique",
+       "semester": null,
+       "description": "Automatisation & Systèmes embarqués"
+      },
+      {
+       "code": "IIT-LMSI-1-20",
+       "name": "Fabrication additive (Impression 3D)",
+       "semester": null,
+       "description": "Industrie 4.0"
+      },
+      {
+       "code": "IIT-LMSI-1-21",
+       "name": "Simulation industrielle",
+       "semester": null,
+       "description": "Industrie 4.0"
+      },
+      {
+       "code": "IIT-LMSI-1-22",
+       "name": "Maintenance prédictive 4.0",
+       "semester": null,
+       "description": "Industrie 4.0"
+      },
+      {
+       "code": "IIT-LMSI-1-23",
+       "name": "Cybersécurité des systèmes industriels",
+       "semester": null,
+       "description": "Industrie 4.0"
+      },
+      {
+       "code": "IIT-LMSI-1-24",
+       "name": "Développement personnel et professionnel",
+       "semester": null,
+       "description": "Professionnalisation"
+      },
+      {
+       "code": "IIT-LMSI-1-25",
+       "name": "Entrepreneuriat et innovation",
+       "semester": null,
+       "description": "Professionnalisation"
+      },
+      {
+       "code": "IIT-LMSI-1-26",
+       "name": "Stages en entreprise",
+       "semester": null,
+       "description": "Professionnalisation"
+      },
+      {
+       "code": "IIT-LMSI-1-27",
+       "name": "Projet de Fin d’Études (PFE)",
+       "semester": null,
+       "description": "Professionnalisation"
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Baccalauréat",
+     "description": "Baccalauréat mathématiques, sciences, informatique ou technique.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [
+    {
+     "label": "Frais de scolarité (étudiants tunisiens)",
+     "amount": 5103,
+     "currency": "TND",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 567 DT/9 mois » : enregistré ici comme 9 mensualités de 567 DT."
+    },
+    {
+     "label": "Frais de scolarité (étudiants internationaux)",
+     "amount": 1503,
+     "currency": "EUR",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 167 €/9 mois » : enregistré ici comme 9 mensualités de 167 €. Taux de change du 01/10 de l'année en cours."
+    },
+    {
+     "label": "Droit d'inscription (étudiants tunisiens)",
+     "amount": 800,
+     "currency": "TND",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    },
+    {
+     "label": "Droit d'inscription (étudiants internationaux)",
+     "amount": 800,
+     "currency": "EUR",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    }
+   ],
+   "payments": [
+    {
+     "method": "bank_transfer",
+     "title": "Paiement intégral à l'inscription (réduction de 5 %)",
+     "installments": 1,
+     "down_payment_percent": 100.0,
+     "description": "Réduction de 5 % accordée aux étudiants qui paient la totalité des frais de scolarité dès l'inscription. Virement bancaire au compte de l'IIT (Banque Zitouna, agence Majida Boulila, Sfax)."
+    },
+    {
+     "method": "bank_transfer",
+     "title": "Paiement en 9 mensualités",
+     "installments": 9,
+     "down_payment_percent": null,
+     "description": "Frais de scolarité affichés sur 9 mois, réglés par virement bancaire au compte de l'IIT (Banque Zitouna). Toute inscription est ferme et définitive : aucun remboursement en cas d'abandon, la totalité de l'année reste due."
+    }
+   ],
+   "code": "IIT-LMSI"
+  },
+  {
+   "institution": "IIT",
+   "level": "licence",
+   "name": "Licence en Systèmes Électriques Intelligents & Énergies Renouvelables",
+   "duration": 3,
+   "source": "https://iit.tn/licence-en-systemes-electriques-intelligents-energies-renouvelables/",
+   "description": "La Licence en Systèmes Électriques Intelligents & Énergies Renouvelables forme des diplômés capables de concevoir, exploiter et maintenir les systèmes électriques modernes intégrant les technologies numériques et les énergies renouvelables. Cette formation répond aux besoins de la transition énergétique en développant des compétences en Smart Grids, automatisation, intelligence artificielle appliquée à l’énergie, Internet des Objets (IoT) et efficacité énergétique. Grâce à une approche fortement orientée vers la pratique (travaux de laboratoire, projets, stages et études de cas), les étudiants acquièrent les compétences recherchées par les entreprises industrielles, les bureaux d’études et les acteurs du secteur de l’énergie, en Tunisie comme à l’international. Enseignement en français et en anglais. Contact : amira.bouaziz@iit.ens.tn.",
+   "admission": "Baccalauréat scientifique : mathématiques, sciences expérimentales, informatique ou technique.",
+   "outcomes": [
+    "Ingénieur en systèmes électriques intelligents",
+    "Ingénieur en énergies renouvelables",
+    "Ingénieur Smart Grids et réseaux électriques",
+    "Ingénieur en automatisme et contrôle industriel",
+    "Responsable efficacité énergétique",
+    "Consultant en transition énergétique",
+    "Chef de projet en énergie",
+    "Ingénieur exploitation et maintenance des installations électriques",
+    "Chargé d’études en bureaux d’ingénierie",
+    "Expert en gestion énergétique des bâtiments et des industries"
+   ],
+   "specialties": [],
+   "curricula": [
+    {
+     "name": "Plan d'études – principaux modules",
+     "specialty": null,
+     "description": "Principaux modules publiés sur iit.tn, par thème.",
+     "subjects": [
+      {
+       "code": "IIT-LSEIER-1-01",
+       "name": "Mathématiques",
+       "semester": null,
+       "description": "Sciences fondamentales"
+      },
+      {
+       "code": "IIT-LSEIER-1-02",
+       "name": "Physique appliquée",
+       "semester": null,
+       "description": "Sciences fondamentales"
+      },
+      {
+       "code": "IIT-LSEIER-1-03",
+       "name": "Électrotechnique",
+       "semester": null,
+       "description": "Sciences fondamentales"
+      },
+      {
+       "code": "IIT-LSEIER-1-04",
+       "name": "Électronique de puissance",
+       "semester": null,
+       "description": "Sciences fondamentales"
+      },
+      {
+       "code": "IIT-LSEIER-1-05",
+       "name": "Réseaux électriques",
+       "semester": null,
+       "description": "Énergie et réseaux électriques"
+      },
+      {
+       "code": "IIT-LSEIER-1-06",
+       "name": "Smart Grids",
+       "semester": null,
+       "description": "Énergie et réseaux électriques"
+      },
+      {
+       "code": "IIT-LSEIER-1-07",
+       "name": "Production d’énergie électrique",
+       "semester": null,
+       "description": "Énergie et réseaux électriques"
+      },
+      {
+       "code": "IIT-LSEIER-1-08",
+       "name": "Distribution et qualité de l’énergie",
+       "semester": null,
+       "description": "Énergie et réseaux électriques"
+      },
+      {
+       "code": "IIT-LSEIER-1-09",
+       "name": "Énergie solaire photovoltaïque",
+       "semester": null,
+       "description": "Énergies renouvelables"
+      },
+      {
+       "code": "IIT-LSEIER-1-10",
+       "name": "Énergie éolienne",
+       "semester": null,
+       "description": "Énergies renouvelables"
+      },
+      {
+       "code": "IIT-LSEIER-1-11",
+       "name": "Stockage de l’énergie",
+       "semester": null,
+       "description": "Énergies renouvelables"
+      },
+      {
+       "code": "IIT-LSEIER-1-12",
+       "name": "Gestion énergétique",
+       "semester": null,
+       "description": "Énergies renouvelables"
+      },
+      {
+       "code": "IIT-LSEIER-1-13",
+       "name": "Automatique",
+       "semester": null,
+       "description": "Automatisation et numérique"
+      },
+      {
+       "code": "IIT-LSEIER-1-14",
+       "name": "Automates programmables industriels (API/PLC)",
+       "semester": null,
+       "description": "Automatisation et numérique"
+      },
+      {
+       "code": "IIT-LSEIER-1-15",
+       "name": "Supervision industrielle (SCADA)",
+       "semester": null,
+       "description": "Automatisation et numérique"
+      },
+      {
+       "code": "IIT-LSEIER-1-16",
+       "name": "Internet des Objets (IoT)",
+       "semester": null,
+       "description": "Automatisation et numérique"
+      },
+      {
+       "code": "IIT-LSEIER-1-17",
+       "name": "Intelligence Artificielle appliquée à l’énergie",
+       "semester": null,
+       "description": "Automatisation et numérique"
+      },
+      {
+       "code": "IIT-LSEIER-1-18",
+       "name": "Projets tutorés",
+       "semester": null,
+       "description": "Professionnalisation"
+      },
+      {
+       "code": "IIT-LSEIER-1-19",
+       "name": "Travaux pratiques en laboratoire",
+       "semester": null,
+       "description": "Professionnalisation"
+      },
+      {
+       "code": "IIT-LSEIER-1-20",
+       "name": "Stage en entreprise",
+       "semester": null,
+       "description": "Professionnalisation"
+      },
+      {
+       "code": "IIT-LSEIER-1-21",
+       "name": "Projet de fin d’études (PFE)",
+       "semester": null,
+       "description": "Professionnalisation"
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Baccalauréat",
+     "description": "Baccalauréat mathématiques, sciences, informatique ou technique.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [
+    {
+     "label": "Frais de scolarité (étudiants tunisiens)",
+     "amount": 5103,
+     "currency": "TND",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 567 DT/9 mois » : enregistré ici comme 9 mensualités de 567 DT."
+    },
+    {
+     "label": "Frais de scolarité (étudiants internationaux)",
+     "amount": 1503,
+     "currency": "EUR",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 167 €/9 mois » : enregistré ici comme 9 mensualités de 167 €. Taux de change du 01/10 de l'année en cours."
+    },
+    {
+     "label": "Droit d'inscription (étudiants tunisiens)",
+     "amount": 800,
+     "currency": "TND",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    },
+    {
+     "label": "Droit d'inscription (étudiants internationaux)",
+     "amount": 800,
+     "currency": "EUR",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    }
+   ],
+   "payments": [
+    {
+     "method": "bank_transfer",
+     "title": "Paiement intégral à l'inscription (réduction de 5 %)",
+     "installments": 1,
+     "down_payment_percent": 100.0,
+     "description": "Réduction de 5 % accordée aux étudiants qui paient la totalité des frais de scolarité dès l'inscription. Virement bancaire au compte de l'IIT (Banque Zitouna, agence Majida Boulila, Sfax)."
+    },
+    {
+     "method": "bank_transfer",
+     "title": "Paiement en 9 mensualités",
+     "installments": 9,
+     "down_payment_percent": null,
+     "description": "Frais de scolarité affichés sur 9 mois, réglés par virement bancaire au compte de l'IIT (Banque Zitouna). Toute inscription est ferme et définitive : aucun remboursement en cas d'abandon, la totalité de l'année reste due."
+    }
+   ],
+   "code": "IIT-LSEIER"
+  },
+  {
+   "institution": "IIT",
+   "level": "ingenierie",
+   "name": "Génie Informatique",
+   "duration": 3,
+   "source": "https://iit.tn/filieres-ingenieur/genie-informatique-2/",
+   "description": "Diplôme d'ingénieur habilité depuis 2012, accrédité depuis 2020 par l'ASIIN (label Euro-Inf, niveau Master). Formation dispensée en français et en anglais. Contact : dep.tic@iit.ens.tn.",
+   "admission": "Cycle préparatoire ou licence compatible ; concours sur dossier, entretien de validation et test d'admission.",
+   "specialties": [
+    {
+     "name": "GLID – Génie Logiciel et Informatique Décisionnelle",
+     "description": "Conception et développement de logiciels, architecture logicielle, gestion des données, informatique décisionnelle et systèmes d'aide à la décision."
+    },
+    {
+     "name": "ARSI – Administration Réseau et Sécurité Informatique",
+     "description": "Réseaux informatiques, administration des systèmes, infrastructures Cloud, cybersécurité et protection des systèmes d'information."
+    },
+    {
+     "name": "SDIA – Science des Données et Intelligence Artificielle",
+     "description": "Analyse des données, apprentissage automatique (Machine Learning), apprentissage profond (Deep Learning) et développement de solutions intelligentes."
+    }
+   ],
+   "curricula": [],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Cycle préparatoire ou licence",
+     "description": "Diplôme du cycle préparatoire, ou licence dans l'une des spécialités suivantes : sciences de l’information, ingénierie des systèmes d’information, technologies de l’information, Automatisation et informatique industrielle, Systèmes automatisés et réseaux industriels, ingénierie de l’information, informatique de gestion, mathématiques, mathématiques appliquées, sciences et technologies de l’information et de la communication, électronique et électrotechnique, Informatique de précision et appareils mobiles, Informatique et multimédia, Ingénierie logicielle et systèmes d’information, Ingénierie des réseaux et des systèmes, Systèmes mobiles et Internet des objets, Développement des systèmes d’information, Systèmes portables et mobiles, Réseaux et services informatiques, Multimédia et développement web, Intelligence d’affaires, Services électroniques dans le monde des affaires, Systèmes d’information dans le monde des affaires, Mathématiques et informatique, Informatique et multimédia.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "exam",
+     "title": "Concours sur dossier, entretien et test d'admission",
+     "description": "Admission par concours sur dossier (préinscription en ligne), suivie d'un entretien de validation et d'un test d'admission. Une commission d'au moins trois enseignants permanents effectue le tri ; les candidats sont déclarés acceptés, refusés ou placés sur liste d'attente.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "document",
+     "title": "Dossier pour l'entretien",
+     "description": "Pour l'entretien : copies certifiées conformes des diplômes (bac, diplômes obtenus), des relevés de notes de chaque année d'études et des attestations de réussite.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [
+    {
+     "label": "Frais de scolarité (étudiants tunisiens)",
+     "amount": 7002,
+     "currency": "TND",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 778 DT/9 mois » : enregistré ici comme 9 mensualités de 778 DT."
+    },
+    {
+     "label": "Frais de scolarité (étudiants internationaux)",
+     "amount": 2106,
+     "currency": "EUR",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 234 €/9 mois » : enregistré ici comme 9 mensualités de 234 €. Taux de change du 01/10 de l'année en cours."
+    },
+    {
+     "label": "Droit d'inscription (étudiants tunisiens)",
+     "amount": 800,
+     "currency": "TND",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    },
+    {
+     "label": "Droit d'inscription (étudiants internationaux)",
+     "amount": 800,
+     "currency": "EUR",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    }
+   ],
+   "payments": [
+    {
+     "method": "bank_transfer",
+     "title": "Paiement intégral à l'inscription (réduction de 5 %)",
+     "installments": 1,
+     "down_payment_percent": 100.0,
+     "description": "Réduction de 5 % accordée aux étudiants qui paient la totalité des frais de scolarité dès l'inscription. Virement bancaire au compte de l'IIT (Banque Zitouna, agence Majida Boulila, Sfax)."
+    },
+    {
+     "method": "bank_transfer",
+     "title": "Paiement en 9 mensualités",
+     "installments": 9,
+     "down_payment_percent": null,
+     "description": "Frais de scolarité affichés sur 9 mois, réglés par virement bancaire au compte de l'IIT (Banque Zitouna). Toute inscription est ferme et définitive : aucun remboursement en cas d'abandon, la totalité de l'année reste due."
+    }
+   ],
+   "outcomes": [
+    "Développeur logiciel",
+    "Architecte logiciel",
+    "Ingénieur DevOps",
+    "Administrateur systèmes et réseaux",
+    "Ingénieur en cybersécurité",
+    "Ingénieur Cloud",
+    "Scientifique des données",
+    "Ingénieur en apprentissage automatique",
+    "Ingénieur MLOps"
+   ],
+   "code": "IIT-GINFO"
+  },
+  {
+   "institution": "IIT",
+   "level": "ingenierie",
+   "name": "Génie Civil",
+   "duration": 3,
+   "source": "https://iit.tn/filieres-ingenieur/genie-civil/",
+   "description": "Conception, construction, gestion, entretien et réparation des ouvrages de bâtiments et travaux publics (BTP). Langue de formation : français. Taux d'embauche annoncé : 100 %. Contact : dept.genie-civil@iit.ens.tn.",
+   "admission": "Cycle préparatoire ou licence compatible ; concours sur dossier, entretien de validation et test d'admission.",
+   "specialties": [],
+   "curricula": [],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Cycle préparatoire ou licence",
+     "description": "Diplôme du cycle préparatoire (MP/PC/PT), ou licence dans l'une des spécialités suivantes : Maintenance industrielle, Gestion des systèmes industriels, Logistique industrielle, mathématiques, mathématiques appliquées, physique et chimie, Physique, Logistique des opérations internationales, Logistique de la distribution, Maîtrise et gestion de la qualité, Optimisation et recherche opérationnelle, Mathématiques et informatique, Industries des plastiques, Conception et fabrication mécaniques, Mécanique et informatique industrielle, Énergie et environnement.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "exam",
+     "title": "Concours sur dossier, entretien et test d'admission",
+     "description": "Admission par concours sur dossier (préinscription en ligne), suivie d'un entretien de validation et d'un test d'admission. Une commission d'au moins trois enseignants permanents effectue le tri ; les candidats sont déclarés acceptés, refusés ou placés sur liste d'attente.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "document",
+     "title": "Dossier pour l'entretien",
+     "description": "Pour l'entretien : copies certifiées conformes des diplômes (bac, diplômes obtenus), des relevés de notes de chaque année d'études et des attestations de réussite.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [
+    {
+     "label": "Frais de scolarité (étudiants tunisiens)",
+     "amount": 5004,
+     "currency": "TND",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 556 DT/9 mois » : enregistré ici comme 9 mensualités de 556 DT."
+    },
+    {
+     "label": "Frais de scolarité (étudiants internationaux)",
+     "amount": 2106,
+     "currency": "EUR",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 234 €/9 mois » : enregistré ici comme 9 mensualités de 234 €. Taux de change du 01/10 de l'année en cours."
+    },
+    {
+     "label": "Droit d'inscription (étudiants tunisiens)",
+     "amount": 800,
+     "currency": "TND",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    },
+    {
+     "label": "Droit d'inscription (étudiants internationaux)",
+     "amount": 800,
+     "currency": "EUR",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    }
+   ],
+   "payments": [
+    {
+     "method": "bank_transfer",
+     "title": "Paiement intégral à l'inscription (réduction de 5 %)",
+     "installments": 1,
+     "down_payment_percent": 100.0,
+     "description": "Réduction de 5 % accordée aux étudiants qui paient la totalité des frais de scolarité dès l'inscription. Virement bancaire au compte de l'IIT (Banque Zitouna, agence Majida Boulila, Sfax)."
+    },
+    {
+     "method": "bank_transfer",
+     "title": "Paiement en 9 mensualités",
+     "installments": 9,
+     "down_payment_percent": null,
+     "description": "Frais de scolarité affichés sur 9 mois, réglés par virement bancaire au compte de l'IIT (Banque Zitouna). Toute inscription est ferme et définitive : aucun remboursement en cas d'abandon, la totalité de l'année reste due."
+    }
+   ],
+   "outcomes": [
+    "Gestion de la construction et de projets",
+    "Génie des structures",
+    "Génie de l'environnement",
+    "Urbanisme et infrastructures",
+    "Génie des transports",
+    "Hydraulique et ressources en eau",
+    "Génie géotechnique",
+    "Bureaux d'études et de conseil"
+   ],
+   "code": "IIT-GCIV"
+  },
+  {
+   "institution": "IIT",
+   "level": "ingenierie",
+   "name": "Génie Mécanique",
+   "duration": 3,
+   "source": "https://iit.tn/filieres-ingenieur/genie-mecanique-2/",
+   "description": "Étude des systèmes mécaniques (mouvement, déformation, équilibre, métallurgie) pour concevoir, dimensionner, modéliser, optimiser et entretenir produits et systèmes mécaniques. Contact : Dep.mecanique@iit.ens.tn.",
+   "admission": "Cycle préparatoire ou licence compatible ; concours sur dossier, entretien de validation et test d'admission.",
+   "specialties": [],
+   "curricula": [],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Cycle préparatoire ou licence",
+     "description": "Diplôme du cycle préparatoire (MP/PC/PT), ou licence dans l'une des spécialités suivantes : Maintenance industrielle, électromécanique, Conception et fabrication mécaniques, Conception et production intégrées, Construction mécanique et fabrication, Industrie des plastiques, Mécatronique, Conception et production intégrées, Construction métallique, Sciences et ingénierie des matériaux, Hydroélectromécanique, Structures métalliques et forge, Énergie, Entretien automobile, Mécanique industrielle.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "exam",
+     "title": "Concours sur dossier, entretien et test d'admission",
+     "description": "Admission par concours sur dossier (préinscription en ligne), suivie d'un entretien de validation et d'un test d'admission. Une commission d'au moins trois enseignants permanents effectue le tri ; les candidats sont déclarés acceptés, refusés ou placés sur liste d'attente.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "document",
+     "title": "Dossier pour l'entretien",
+     "description": "Pour l'entretien : copies certifiées conformes des diplômes (bac, diplômes obtenus), des relevés de notes de chaque année d'études et des attestations de réussite.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [
+    {
+     "label": "Frais de scolarité (étudiants tunisiens)",
+     "amount": 5499,
+     "currency": "TND",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 611 DT/9 mois » : enregistré ici comme 9 mensualités de 611 DT."
+    },
+    {
+     "label": "Frais de scolarité (étudiants internationaux)",
+     "amount": 2106,
+     "currency": "EUR",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 234 €/9 mois » : enregistré ici comme 9 mensualités de 234 €. Taux de change du 01/10 de l'année en cours."
+    },
+    {
+     "label": "Droit d'inscription (étudiants tunisiens)",
+     "amount": 800,
+     "currency": "TND",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    },
+    {
+     "label": "Droit d'inscription (étudiants internationaux)",
+     "amount": 800,
+     "currency": "EUR",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    }
+   ],
+   "payments": [
+    {
+     "method": "bank_transfer",
+     "title": "Paiement intégral à l'inscription (réduction de 5 %)",
+     "installments": 1,
+     "down_payment_percent": 100.0,
+     "description": "Réduction de 5 % accordée aux étudiants qui paient la totalité des frais de scolarité dès l'inscription. Virement bancaire au compte de l'IIT (Banque Zitouna, agence Majida Boulila, Sfax)."
+    },
+    {
+     "method": "bank_transfer",
+     "title": "Paiement en 9 mensualités",
+     "installments": 9,
+     "down_payment_percent": null,
+     "description": "Frais de scolarité affichés sur 9 mois, réglés par virement bancaire au compte de l'IIT (Banque Zitouna). Toute inscription est ferme et définitive : aucun remboursement en cas d'abandon, la totalité de l'année reste due."
+    }
+   ],
+   "outcomes": [
+    "Ingénieur en maintenance",
+    "Ingénieur de production",
+    "Ingénieur bureau d'études ou contrôle",
+    "Ingénieur des matériaux",
+    "Ingénieur en mécatronique",
+    "Ingénieur R&D",
+    "Ingénieur en construction métallique",
+    "Ingénieur énergie"
+   ],
+   "code": "IIT-GMEC"
+  },
+  {
+   "institution": "IIT",
+   "level": "ingenierie",
+   "name": "Génie des Procédés",
+   "duration": 3,
+   "source": "https://iit.tn/genie-des-procedes/",
+   "description": "Transformation industrielle des matières premières en produits par des opérations unitaires, gestion de l'énergie et limitation des risques environnementaux et de sécurité. Contact : dep.procedes@iit.ens.tn.",
+   "admission": "Cycle préparatoire ou licence compatible ; concours sur dossier, entretien de validation et test d'admission.",
+   "specialties": [],
+   "curricula": [],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Cycle préparatoire ou licence",
+     "description": "Diplôme du cycle préparatoire (MP/PC/PT), ou licence dans l'une des spécialités suivantes : génie des procédés industriels, Génie chimique, Procédés biotechnologiques, Chimie industrielle, génie des procédés chimiques, génie des procédés alimentaires.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "exam",
+     "title": "Concours sur dossier, entretien et test d'admission",
+     "description": "Admission par concours sur dossier (préinscription en ligne), suivie d'un entretien de validation et d'un test d'admission. Une commission d'au moins trois enseignants permanents effectue le tri ; les candidats sont déclarés acceptés, refusés ou placés sur liste d'attente.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "document",
+     "title": "Dossier pour l'entretien",
+     "description": "Pour l'entretien : copies certifiées conformes des diplômes (bac, diplômes obtenus), des relevés de notes de chaque année d'études et des attestations de réussite.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [
+    {
+     "label": "Frais de scolarité (étudiants tunisiens)",
+     "amount": 5499,
+     "currency": "TND",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 611 DT/9 mois » : enregistré ici comme 9 mensualités de 611 DT."
+    },
+    {
+     "label": "Frais de scolarité (étudiants internationaux)",
+     "amount": 2106,
+     "currency": "EUR",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 234 €/9 mois » : enregistré ici comme 9 mensualités de 234 €. Taux de change du 01/10 de l'année en cours."
+    },
+    {
+     "label": "Droit d'inscription (étudiants tunisiens)",
+     "amount": 800,
+     "currency": "TND",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    },
+    {
+     "label": "Droit d'inscription (étudiants internationaux)",
+     "amount": 800,
+     "currency": "EUR",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    }
+   ],
+   "payments": [
+    {
+     "method": "bank_transfer",
+     "title": "Paiement intégral à l'inscription (réduction de 5 %)",
+     "installments": 1,
+     "down_payment_percent": 100.0,
+     "description": "Réduction de 5 % accordée aux étudiants qui paient la totalité des frais de scolarité dès l'inscription. Virement bancaire au compte de l'IIT (Banque Zitouna, agence Majida Boulila, Sfax)."
+    },
+    {
+     "method": "bank_transfer",
+     "title": "Paiement en 9 mensualités",
+     "installments": 9,
+     "down_payment_percent": null,
+     "description": "Frais de scolarité affichés sur 9 mois, réglés par virement bancaire au compte de l'IIT (Banque Zitouna). Toute inscription est ferme et définitive : aucun remboursement en cas d'abandon, la totalité de l'année reste due."
+    }
+   ],
+   "outcomes": [
+    "Chimie et pharmaceutique",
+    "Industrie électrique",
+    "Industrie alimentaire",
+    "Plastiques",
+    "Industrie pétrolière",
+    "Eau et assainissement",
+    "Énergie",
+    "Textiles",
+    "Valorisation des déchets"
+   ],
+   "code": "IIT-GPROC"
+  },
+  {
+   "institution": "IIT",
+   "level": "ingenierie",
+   "name": "Génie Industriel",
+   "duration": 3,
+   "source": "https://iit.tn/filieres-ingenieur/genie-industriel-2/",
+   "description": "Optimisation des processus et des systèmes industriels : production, chaîne d'approvisionnement, qualité, gestion de projet. Programme labellisé EUR-ACE®. Contact : Dep.industriel@iit.ens.tn.",
+   "admission": "Cycle préparatoire ou licence compatible ; concours sur dossier, entretien de validation et test d'admission.",
+   "specialties": [],
+   "curricula": [],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Cycle préparatoire ou licence",
+     "description": "Diplôme du cycle préparatoire, ou licence dans l'une des spécialités suivantes : compatible avec le génie industriel (pré-requis affichés : Prépa | Licence | Mastère).",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "exam",
+     "title": "Concours sur dossier, entretien et test d'admission",
+     "description": "Admission par concours sur dossier (préinscription en ligne), suivie d'un entretien de validation et d'un test d'admission. Une commission d'au moins trois enseignants permanents effectue le tri ; les candidats sont déclarés acceptés, refusés ou placés sur liste d'attente.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "document",
+     "title": "Dossier pour l'entretien",
+     "description": "Pour l'entretien : copies certifiées conformes des diplômes (bac, diplômes obtenus), des relevés de notes de chaque année d'études et des attestations de réussite.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [
+    {
+     "label": "Frais de scolarité (étudiants tunisiens)",
+     "amount": 5499,
+     "currency": "TND",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 611 DT/9 mois » : enregistré ici comme 9 mensualités de 611 DT."
+    },
+    {
+     "label": "Frais de scolarité (étudiants internationaux)",
+     "amount": 2106,
+     "currency": "EUR",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 234 €/9 mois » : enregistré ici comme 9 mensualités de 234 €. Taux de change du 01/10 de l'année en cours."
+    },
+    {
+     "label": "Droit d'inscription (étudiants tunisiens)",
+     "amount": 800,
+     "currency": "TND",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    },
+    {
+     "label": "Droit d'inscription (étudiants internationaux)",
+     "amount": 800,
+     "currency": "EUR",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    }
+   ],
+   "payments": [
+    {
+     "method": "bank_transfer",
+     "title": "Paiement intégral à l'inscription (réduction de 5 %)",
+     "installments": 1,
+     "down_payment_percent": 100.0,
+     "description": "Réduction de 5 % accordée aux étudiants qui paient la totalité des frais de scolarité dès l'inscription. Virement bancaire au compte de l'IIT (Banque Zitouna, agence Majida Boulila, Sfax)."
+    },
+    {
+     "method": "bank_transfer",
+     "title": "Paiement en 9 mensualités",
+     "installments": 9,
+     "down_payment_percent": null,
+     "description": "Frais de scolarité affichés sur 9 mois, réglés par virement bancaire au compte de l'IIT (Banque Zitouna). Toute inscription est ferme et définitive : aucun remboursement en cas d'abandon, la totalité de l'année reste due."
+    }
+   ],
+   "outcomes": [
+    "Ingénieur méthodes et procédés",
+    "Ingénieur qualité",
+    "Ingénieur production",
+    "Ingénieur logistique",
+    "Responsable supply chain",
+    "Consultant en organisation industrielle",
+    "Ingénieur optimisation énergétique"
+   ],
+   "code": "IIT-GIND"
+  },
+  {
+   "institution": "IIT",
+   "level": "other",
+   "name": "Architecture",
+   "duration": 6,
+   "source": "https://iit.tn/architecture-2/",
+   "description": "Formation de l'International School of Architecture (ISA), département de l'IIT, agréée par le ministère : six années en deux cycles (2 + 4 ans) menant au Diplôme National d'Architecte. Contact : hager.bejaoui@iit.ens.tn.",
+   "admission": "Baccalauréat obligatoire ; préinscription, entretien avec un responsable du département, puis dépôt du dossier.",
+   "outcomes": [],
+   "specialties": [],
+   "curricula": [],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Baccalauréat",
+     "description": "Être titulaire du baccalauréat (obligatoire pour la 1re année).",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "exam",
+     "title": "Entretien",
+     "description": "Entretien avec un responsable du département après la préinscription.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "document",
+     "title": "Dossier de candidature",
+     "description": "Copie de la CIN ou du passeport, copie du diplôme et du relevé de notes du baccalauréat, 3 enveloppes, 3 photos et le règlement intérieur signé (à demander au service scolarité).",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [
+    {
+     "label": "Frais de scolarité (étudiants tunisiens)",
+     "amount": 6984,
+     "currency": "TND",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 776 DT/9 mois » : enregistré ici comme 9 mensualités de 776 DT. Tarifs stables de la 4e à la 6e année (exception à la majoration de 5 %)."
+    },
+    {
+     "label": "Frais de scolarité (étudiants internationaux)",
+     "amount": 2502,
+     "currency": "EUR",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 278 €/9 mois » : enregistré ici comme 9 mensualités de 278 €. Taux de change du 01/10 de l'année en cours."
+    },
+    {
+     "label": "Droit d'inscription (étudiants tunisiens)",
+     "amount": 800,
+     "currency": "TND",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    },
+    {
+     "label": "Droit d'inscription (étudiants internationaux)",
+     "amount": 800,
+     "currency": "EUR",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    }
+   ],
+   "payments": [
+    {
+     "method": "bank_transfer",
+     "title": "Paiement intégral à l'inscription (réduction de 5 %)",
+     "installments": 1,
+     "down_payment_percent": 100.0,
+     "description": "Réduction de 5 % accordée aux étudiants qui paient la totalité des frais de scolarité dès l'inscription. Virement bancaire au compte de l'IIT (Banque Zitouna, agence Majida Boulila, Sfax)."
+    },
+    {
+     "method": "bank_transfer",
+     "title": "Paiement en 9 mensualités",
+     "installments": 9,
+     "down_payment_percent": null,
+     "description": "Frais de scolarité affichés sur 9 mois, réglés par virement bancaire au compte de l'IIT (Banque Zitouna). Toute inscription est ferme et définitive : aucun remboursement en cas d'abandon, la totalité de l'année reste due."
+    }
+   ],
+   "code": "IIT-ARCHI"
+  },
+  {
+   "institution": "IIT",
+   "level": "other",
+   "name": "Mastère Industrie 4.0",
+   "duration": null,
+   "source": "https://iit.tn/mastere/",
+   "description": "Former des experts en informatique et nouvelles technologies pour l'usine du futur : IoT, systèmes cyber-physiques, réalité virtuelle et augmentée, cloud, Big Data. Programme construit avec des industriels partenaires, FabLab équipé. Contact : wafa.benmesmia@iit.ens.tn.",
+   "admission": "Licence.",
+   "outcomes": [
+    "Responsable de la transformation digitale",
+    "Expert en sécurité des systèmes d’information",
+    "Designer industriel",
+    "Conducteur d’installation automatisée en fabrication mécanique",
+    "Conducteur d’installation robotisée",
+    "Facilitateur de FabLab – laboratoire de fabrication numérique",
+    "Développeur logiciel de réalité augmentée",
+    "Développeur de logiciel de simulation optique et réalité virtuelle"
+   ],
+   "specialties": [],
+   "curricula": [],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Licence",
+     "description": "Être titulaire d'une licence.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [
+    {
+     "label": "Frais de scolarité (étudiants tunisiens)",
+     "amount": 5004,
+     "currency": "TND",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 556 DT/9 mois » : enregistré ici comme 9 mensualités de 556 DT."
+    },
+    {
+     "label": "Frais de scolarité (étudiants internationaux)",
+     "amount": 2106,
+     "currency": "EUR",
+     "period": "annual",
+     "description": "Montant indicatif publié sur iit.tn pour la 1re année ; majoration annuelle de 5 % à partir de la 2e année. Le site affiche « 234 €/9 mois » : enregistré ici comme 9 mensualités de 234 €. Taux de change du 01/10 de l'année en cours."
+    },
+    {
+     "label": "Droit d'inscription (étudiants tunisiens)",
+     "amount": 800,
+     "currency": "TND",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    },
+    {
+     "label": "Droit d'inscription (étudiants internationaux)",
+     "amount": 800,
+     "currency": "EUR",
+     "period": "one_time",
+     "description": "Exigé en supplément des frais de scolarité (iit.tn)."
+    }
+   ],
+   "payments": [
+    {
+     "method": "bank_transfer",
+     "title": "Paiement intégral à l'inscription (réduction de 5 %)",
+     "installments": 1,
+     "down_payment_percent": 100.0,
+     "description": "Réduction de 5 % accordée aux étudiants qui paient la totalité des frais de scolarité dès l'inscription. Virement bancaire au compte de l'IIT (Banque Zitouna, agence Majida Boulila, Sfax)."
+    },
+    {
+     "method": "bank_transfer",
+     "title": "Paiement en 9 mensualités",
+     "installments": 9,
+     "down_payment_percent": null,
+     "description": "Frais de scolarité affichés sur 9 mois, réglés par virement bancaire au compte de l'IIT (Banque Zitouna). Toute inscription est ferme et définitive : aucun remboursement en cas d'abandon, la totalité de l'année reste due."
+    }
+   ],
+   "code": "IIT-MI40"
+  },
+  {
+   "institution": "ISB",
+   "level": "licence",
+   "name": "Licence in Business Administration",
+   "duration": 3,
+   "source": "https://isb.tn/program-lba/",
+   "description": "Licence en administration des affaires entièrement enseignée en anglais (180 crédits) : comptabilité, finance, marketing, systèmes d'information, ingénierie des affaires, gestion des risques, entrepreneuriat et e-business. Unité accréditée IACBE.",
+   "admission": "Baccalauréat avec de bons résultats en anglais et en mathématiques ; approbation de la commission d'admission.",
+   "outcomes": [
+    "Chef d’entreprise (niveau local ou international)",
+    "Gestionnaire",
+    "Chef des opérations",
+    "Consultant en gestion",
+    "Gestionnaire de projet",
+    "Opérateur indépendant d’entreprise"
+   ],
+   "specialties": [],
+   "curricula": [
+    {
+     "name": "Plan d'études (3 ans, 6 semestres)",
+     "specialty": null,
+     "description": "51 cours, 180 crédits. Diplôme : GPA minimum de 2/4 par an. Répartition par semestre non détaillée dans l'export du site.",
+     "subjects": [
+      {
+       "code": "ISB-LBA-1-01",
+       "name": "Principles of Management I",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-02",
+       "name": "Financial Accounting I",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-03",
+       "name": "Microeconomics",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-04",
+       "name": "Mathematics I",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-05",
+       "name": "Introduction to law",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-06",
+       "name": "Financial mathematics",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-07",
+       "name": "Professional French I",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-08",
+       "name": "Study Skills",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-09",
+       "name": "Digital Skills I",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-10",
+       "name": "Principles of Management 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-11",
+       "name": "Financial Accounting 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-12",
+       "name": "Mathematics 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-13",
+       "name": "Descriptive Statistics and Probability",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-14",
+       "name": "Macroeconomics",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-15",
+       "name": "Business Law",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-16",
+       "name": "English",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-17",
+       "name": "Computer Science II",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-18",
+       "name": "Fundamentals of Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-19",
+       "name": "Managerial Accounting",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-20",
+       "name": "Fundamentals of Marketing",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-21",
+       "name": "Practical activities",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-22",
+       "name": "English",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-23",
+       "name": "Personal Development Planning",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-24",
+       "name": "Taxation",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-25",
+       "name": "Inductive Statistics",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-26",
+       "name": "Fundamentals of HRM",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-27",
+       "name": "Financial diagnosis",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-28",
+       "name": "Production Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-29",
+       "name": "Methodology of Elaboration of an Internship report",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-30",
+       "name": "English",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-31",
+       "name": "Professional Integration",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-32",
+       "name": "Operations research",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-33",
+       "name": "Business Economics",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-34",
+       "name": "Theory of organizations",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-35",
+       "name": "Quantitative and qualitative Analysis",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-36",
+       "name": "Project Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-37",
+       "name": "Quality Management and Certification",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-38",
+       "name": "Internship Defense",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-39",
+       "name": "English",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-40",
+       "name": "Leadership et Direction Skills",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-41",
+       "name": "Knowledge Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-42",
+       "name": "Work Law",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-43",
+       "name": "Innovation Management and Entrepreneurship",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-44",
+       "name": "Management of digital transformation and MIS",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-45",
+       "name": "Strategic Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-46",
+       "name": "Management Control",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-47",
+       "name": "Project",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-48",
+       "name": "English",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-49",
+       "name": "Management software packages",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-50",
+       "name": "Internationalization Strategic",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBA-1-51",
+       "name": "Business Strategy Games",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Baccalauréat",
+     "description": "Baccalauréat avec de bons résultats en anglais et en mathématiques (cours entièrement en anglais).",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "other",
+     "title": "Date limite d'inscription",
+     "description": "Inscriptions jusqu'au 15 septembre (rentrée en septembre).",
+     "required": false,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "language",
+     "title": "Anglais",
+     "description": "Bon niveau d'anglais : tous les cours sont enseignés en anglais.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [],
+   "payments": [],
+   "code": "ISB-LBA"
+  },
+  {
+   "institution": "ISB",
+   "level": "licence",
+   "name": "Licence en Business Intelligence",
+   "duration": 3,
+   "source": "https://isb.tn/business-intelligence/",
+   "description": "Licence bilingue (180 crédits) associant data, intelligence artificielle et gestion ; préparation aux certifications PCEP Python, NVIDIA Generative AI et Microsoft PL-300 (Power BI).",
+   "admission": "Baccalauréat avec un bon niveau en mathématiques et en anglais ; approbation de la commission d'admission.",
+   "outcomes": [
+    "Business Intelligence Analyst",
+    "Data Analyst",
+    "BI Consultant",
+    "AI & BI Specialist",
+    "Développeur",
+    "Administrateur de base de données"
+   ],
+   "specialties": [],
+   "curricula": [
+    {
+     "name": "Plan d'études (3 ans, 6 semestres)",
+     "specialty": null,
+     "description": "Répartition par semestre non détaillée dans l'export du site.",
+     "subjects": [
+      {
+       "code": "ISB-LBI-1-01",
+       "name": "Algorithmes et Structures de Données 1",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-02",
+       "name": "Systèmes Logiques et Architecture des Ordinateurs",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-03",
+       "name": "Systèmes d’Exploitation",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-04",
+       "name": "Analyse",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-05",
+       "name": "Statistiques et Probabilités",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-06",
+       "name": "Principes de gestion",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-07",
+       "name": "Comptabilité générale",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-08",
+       "name": "Français pro 1",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-09",
+       "name": "Etudier à l’université",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-10",
+       "name": "Entreprenariat (clé)1",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-11",
+       "name": "Préparation à la certification Python",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-12",
+       "name": "Travail Collaboratif",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-13",
+       "name": "Algorithmes et Structures de Données 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-14",
+       "name": "Fondamentaux des Réseaux",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-15",
+       "name": "Introduction aux Systèmes d’information",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-16",
+       "name": "Algèbre",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-17",
+       "name": "Logique Mathématique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-18",
+       "name": "Gestion Financière",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-19",
+       "name": "Systèmes d’Information comptable",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-20",
+       "name": "Apprendre à apprendre",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-21",
+       "name": "Français pro 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-22",
+       "name": "Anglais 1",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-23",
+       "name": "Stratégies de résolution de problèmes – Problem Solving",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-24",
+       "name": "Programmation évènementielle c#",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-25",
+       "name": "Programmation Orientée Objet",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-26",
+       "name": "Programmation Web 1",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-27",
+       "name": "Base de Données",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-28",
+       "name": "Conception OO des Systèmes d’Information (uml)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-29",
+       "name": "Statistiques Inférentielles",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-30",
+       "name": "Fondamentaux de l’Intelligence Artificielle",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-31",
+       "name": "Marketing Digital",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-32",
+       "name": "Économie Numérique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-33",
+       "name": "Français pro 3",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-34",
+       "name": "Anglais 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-35",
+       "name": "Projet professionnel personnalisé",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-36",
+       "name": "Software project management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-37",
+       "name": "IOT",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-38",
+       "name": "Analyse et fouille de données",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-39",
+       "name": "Programmation Web 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-40",
+       "name": "Théorie des Graphes et Recherche Opérationnelle",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-41",
+       "name": "Atelier d’Ingénierie Logicielle",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-42",
+       "name": "Architecture Logicielle",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-43",
+       "name": "Modélisation Multidimensionnelle et Entrepôt de Données",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-44",
+       "name": "SGBD",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-45",
+       "name": "Développement des compétences personnelles et professionnelles",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-46",
+       "name": "Anglais 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-47",
+       "name": "Digital 1",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-48",
+       "name": "Préparation à la certification Generative IA (NVIDIA)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-49",
+       "name": "Réseaux Informatiques",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-50",
+       "name": "Fondamentaux de la Théorie de la Décision",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-51",
+       "name": "Techniques de Prévision",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-52",
+       "name": "Introduction aux Big Data et au Cloud",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-53",
+       "name": "Développement mobile",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-54",
+       "name": "Fondamentaux de la Sécurité Informatique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-55",
+       "name": "Gestion des Technologies de l’Information (ERP…)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-56",
+       "name": "Les fondements de la sécurité IT",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-57",
+       "name": "Langages de Programmation BI Avancés",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-58",
+       "name": "Conception TB et scoring",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-59",
+       "name": "Préparation à la vie professionnelle et personal branding",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-60",
+       "name": "Digital 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-61",
+       "name": "Blockchain",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-62",
+       "name": "Préparation à la certification PL-300",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBI-1-63",
+       "name": "Séminaires de Méthodologie",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Baccalauréat",
+     "description": "Baccalauréat avec de bons résultats en mathématiques et en anglais.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "other",
+     "title": "Date limite d'inscription",
+     "description": "Inscriptions jusqu'au 15 septembre (rentrée en septembre).",
+     "required": false,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [],
+   "payments": [],
+   "code": "ISB-LBI"
+  },
+  {
+   "institution": "ISB",
+   "level": "licence",
+   "name": "Licence Nationale en Gestion",
+   "duration": 3,
+   "source": "https://isb.tn/lng/",
+   "description": "Licence enseignée en français (180 crédits) : 1re année commune, puis parcours Comptabilité dès la 2e année ou tronc commun en 2e année et spécialisation en 3e année. Compétences numériques : analyse de données, Power BI, Excel avancé, IA.",
+   "admission": "Baccalauréat.",
+   "outcomes": [
+    "Assistant(e) comptable",
+    "Contrôleur(se) de gestion junior",
+    "Analyste financier(ère) junior",
+    "Chargé(e) de clientèle bancaire",
+    "Chargé(e) de projet",
+    "Assistant(e) marketing",
+    "Community Manager",
+    "Assistant(e) RH",
+    "Chargé(e) de recrutement"
+   ],
+   "specialties": [
+    {
+     "name": "Comptabilité",
+     "description": "Parcours comptabilité dès la 2e année."
+    },
+    {
+     "name": "Finance",
+     "description": "Spécialisation en 3e année après un tronc commun de deux ans."
+    },
+    {
+     "name": "Management",
+     "description": "Spécialisation en 3e année après un tronc commun de deux ans."
+    },
+    {
+     "name": "Gestion des Ressources Humaines",
+     "description": "Spécialisation en 3e année après un tronc commun de deux ans."
+    },
+    {
+     "name": "Marketing",
+     "description": "Spécialisation en 3e année après un tronc commun de deux ans."
+    },
+    {
+     "name": "Supply Chain Management",
+     "description": "Spécialisation en 3e année après un tronc commun de deux ans."
+    }
+   ],
+   "curricula": [
+    {
+     "name": "1re année – tronc commun",
+     "specialty": null,
+     "description": "Semestres 1 et 2, communs à tous les parcours.",
+     "subjects": [
+      {
+       "code": "ISB-LNG-1-01",
+       "name": "Principes de Gestion 1",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-02",
+       "name": "Comptabilité Financière I",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-03",
+       "name": "Microéconomie",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-04",
+       "name": "Mathématique 1",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-05",
+       "name": "Introduction au Droit",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-06",
+       "name": "Mathématiques Financières",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-07",
+       "name": "Etudier à l’université",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-08",
+       "name": "Français Professionnel 1",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-09",
+       "name": "Digital Skills 1",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-10",
+       "name": "Principe de Gestion 2",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-11",
+       "name": "Comptabilité Financière II",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-12",
+       "name": "Mathématique 2",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-13",
+       "name": "Statistique Descriptive et Calculs de Probabilité",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-14",
+       "name": "Macroéconomie",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-15",
+       "name": "Droit des Sociétés Commerciales",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-16",
+       "name": "Anglais 1",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-17",
+       "name": "Français Professionnel 2",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-1-18",
+       "name": "Apprendre à apprendre",
+       "semester": 2,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "2e année – tronc commun",
+     "specialty": null,
+     "description": "Semestres 3 et 4 (parcours Finance, Management, GRH, Marketing, Supply Chain).",
+     "subjects": [
+      {
+       "code": "ISB-LNG-2-01",
+       "name": "Fondamentaux du Management",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-02",
+       "name": "Comptabilité de Gestion",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-03",
+       "name": "Fondamentaux du Marketing",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-04",
+       "name": "Activités Pratiques",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-05",
+       "name": "Anglais 2",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-06",
+       "name": "Développement Personnel",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-07",
+       "name": "Fiscalité",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-08",
+       "name": "Statistique Inférentielle",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-09",
+       "name": "Fondamentaux de la GRH",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-10",
+       "name": "Diagnostic Financier",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-11",
+       "name": "Gestion de la Production",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-12",
+       "name": "Méthodologie d’Elaboration d’un Rapport de Stage",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-13",
+       "name": "Anglais 3",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-14",
+       "name": "Insertion à la Vie Professionnelle",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-15",
+       "name": "Recherche Opérationnelle",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-2-16",
+       "name": "Économie des Affaires",
+       "semester": 4,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "2e année – Comptabilité",
+     "specialty": "Comptabilité",
+     "description": "Semestres 3 et 4 du parcours Comptabilité.",
+     "subjects": [
+      {
+       "code": "ISB-LNG-3-01",
+       "name": "Comptabilité intermédiaire 1",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-02",
+       "name": "Comptabilité de gestion",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-03",
+       "name": "Activités Pratiques",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-04",
+       "name": "IRPPIS",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-05",
+       "name": "Anglais 2",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-06",
+       "name": "Développement personnel",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-07",
+       "name": "Droit des sociétés commerciales2",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-08",
+       "name": "Statistique Inférentielle",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-09",
+       "name": "Comptabilité intermédiaire 2",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-10",
+       "name": "Contrôle interne",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-11",
+       "name": "TVA et droit de consommation",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-12",
+       "name": "Méthodologie d’Elaboration d’un Rapport de Stage",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-13",
+       "name": "Anglais 3",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-14",
+       "name": "Insertion à la Vie Professionnelle",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-15",
+       "name": "Diagnostic financier",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-3-16",
+       "name": "Droit des instruments de paiement et de crédit",
+       "semester": 4,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "3e année – Comptabilité",
+     "specialty": "Comptabilité",
+     "description": "Semestres 5 et 6 ; répartition par semestre non détaillée dans l'export du site.",
+     "subjects": [
+      {
+       "code": "ISB-LNG-4-01",
+       "name": "Comptabilité avancée",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-02",
+       "name": "Contrôle de gestion",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-03",
+       "name": "Cadre conceptuel de la comptabilité",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-04",
+       "name": "Etudes de cas en comptabilité",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-05",
+       "name": "Anglais 4",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-06",
+       "name": "Entrepreneuriat",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-07",
+       "name": "Gestion de portefeuille",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-08",
+       "name": "Evaluation et Fusion des sociétés",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-09",
+       "name": "Audit",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-10",
+       "name": "Comptabilité internationale",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-11",
+       "name": "Décisions financières",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-12",
+       "name": "Projet de fin d’étude",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-13",
+       "name": "Anglais 5",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-14",
+       "name": "Logiciels comptables",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-15",
+       "name": "Avantages fiscaux",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-4-16",
+       "name": "Comptabilité de groupe",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "3e année – Finance",
+     "specialty": "Finance",
+     "description": "Semestres 5 et 6 ; répartition par semestre non détaillée dans l'export du site.",
+     "subjects": [
+      {
+       "code": "ISB-LNG-5-01",
+       "name": "Gestion Financière Internationale",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-02",
+       "name": "Gestion des Institutions Financières",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-03",
+       "name": "Économétrie Appliquée à la Finance",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-04",
+       "name": "Gestion de Portefeuille",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-05",
+       "name": "Eudes de cas en finance",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-06",
+       "name": "Anglais 3",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-07",
+       "name": "Entrepreneuriat",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-08",
+       "name": "Produits Dérivés et Risques Financiers",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-09",
+       "name": "Analyse Quantitative et Qualitative",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-10",
+       "name": "Ingénierie Financière et Montages Financiers",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-11",
+       "name": "Politiques Financières de l’Entreprise",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-12",
+       "name": "Contrôle de Gestion",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-13",
+       "name": "Projet Tutoré",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-14",
+       "name": "Anglais 4",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-15",
+       "name": "Utilisation des Progiciels de Gestion",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-16",
+       "name": "Théories Financières",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-5-17",
+       "name": "Business Game",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "3e année – Management",
+     "specialty": "Management",
+     "description": "Semestres 5 et 6 ; répartition par semestre non détaillée dans l'export du site.",
+     "subjects": [
+      {
+       "code": "ISB-LNG-6-01",
+       "name": "Théorie des Organisations",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-02",
+       "name": "Analyses Quantitatives et Qualitatives",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-03",
+       "name": "Management de Projet",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-04",
+       "name": "Management de la Qualité et Certification",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-05",
+       "name": "Élaboration et Validation du Rapport de Stage",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-06",
+       "name": "Anglais 3",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-07",
+       "name": "Leadership et Habiletés de Direction",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-08",
+       "name": "Knowledge Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-09",
+       "name": "Droit du Travail",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-10",
+       "name": "Management de l’Innovation et Entrepreneuriat",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-11",
+       "name": "Management de la Transformation Digitale et Système d’Information",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-12",
+       "name": "Management Stratégique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-13",
+       "name": "Contrôle de Gestion",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-14",
+       "name": "Projet Tutoré",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-15",
+       "name": "Anglais 4",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-16",
+       "name": "Utilisation des Progiciels de Gestion",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-17",
+       "name": "Stratégie d’Internationalisation",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-6-18",
+       "name": "Jeux Interactifs pour Management d’Entreprises",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "3e année – Gestion des Ressources Humaines",
+     "specialty": "Gestion des Ressources Humaines",
+     "description": "Semestres 5 et 6 ; répartition par semestre non détaillée dans l'export du site.",
+     "subjects": [
+      {
+       "code": "ISB-LNG-7-01",
+       "name": "Théorie des Organisations",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-02",
+       "name": "Psychologie des Organisations",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-03",
+       "name": "Droit du Travail",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-04",
+       "name": "Management de la Qualité et Certification",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-05",
+       "name": "Élaboration et Validation du Rapport de Stage",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-06",
+       "name": "Anglais 3",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-07",
+       "name": "Entrepreneuriat",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-08",
+       "name": "Leadership et Habiletés de Direction",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-09",
+       "name": "Pratique de GRH des RH",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-10",
+       "name": "Management Stratégique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-11",
+       "name": "Droit de la Sécurité Sociale",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-12",
+       "name": "Système d’Information",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-13",
+       "name": "Projet Tutoré",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-14",
+       "name": "Anglais 4",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-15",
+       "name": "Utilisation de Progiciel de Gestion",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-16",
+       "name": "Audit Social",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-7-17",
+       "name": "Stratégie Jeux d’Entreprises",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "3e année – Marketing",
+     "specialty": "Marketing",
+     "description": "Semestres 5 et 6 ; répartition par semestre non détaillée dans l'export du site.",
+     "subjects": [
+      {
+       "code": "ISB-LNG-8-01",
+       "name": "Fondamentaux de la GRH",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-02",
+       "name": "Diagnostic Financier",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-03",
+       "name": "Gestion de la Production",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-04",
+       "name": "Eudes de cas en marketing",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-05",
+       "name": "Anglais 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-06",
+       "name": "Insertion à la Vie Professionnelle",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-07",
+       "name": "Recherche Opérationnelle",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-08",
+       "name": "Économie des Affaires",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-09",
+       "name": "Stratégies de Distribution",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-10",
+       "name": "Communication Marketing",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-11",
+       "name": "Analyse des Données Marketing",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-12",
+       "name": "Projet Tutoré",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-13",
+       "name": "Anglais 4",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-14",
+       "name": "Utilisation de Progiciel de Gestion Intégré",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-15",
+       "name": "Marketing International",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-8-16",
+       "name": "Thèmes Spéciaux en Marketing",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "3e année – Supply Chain Management",
+     "specialty": "Supply Chain Management",
+     "description": "Semestres 5 et 6 ; répartition par semestre non détaillée dans l'export du site.",
+     "subjects": [
+      {
+       "code": "ISB-LNG-9-01",
+       "name": "Supply Chain Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-02",
+       "name": "Qualité, Hygiène, Sécurité et Environnement",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-03",
+       "name": "Modélisation, Analyse et Optimisation",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-04",
+       "name": "Maîtrise Statistique des Procédés",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-05",
+       "name": "Élaboration et Validation du Rapport de Stage",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-06",
+       "name": "Anglais 3",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-07",
+       "name": "Entrepreneuriat",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-08",
+       "name": "Management de la Performance des Processus Logistiques",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-09",
+       "name": "Gestion des Transports et Logistique Durable",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-10",
+       "name": "Gestion des Opérations",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-11",
+       "name": "Optimisation des Réseaux Logistiques",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-12",
+       "name": "Management de Projet",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-13",
+       "name": "Contrôle de Gestion",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-14",
+       "name": "Projet Tutoré",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-15",
+       "name": "Anglais 4",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-16",
+       "name": "Utilisation des Progiciels de Gestion : G PAO",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-17",
+       "name": "Lean Manufacturing",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-LNG-9-18",
+       "name": "Business Game",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Baccalauréat",
+     "description": "Être titulaire du baccalauréat.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "other",
+     "title": "Date limite d'inscription",
+     "description": "Inscriptions jusqu'au 15 septembre (rentrée en septembre).",
+     "required": false,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [],
+   "payments": [],
+   "code": "ISB-LNG"
+  },
+  {
+   "institution": "ISB",
+   "level": "licence",
+   "name": "Licence en Sciences Économiques : Business Economics",
+   "duration": 3,
+   "source": "https://isb.tn/business-economics-2/",
+   "description": "Licence en français (180 crédits) associant analyse économique, stratégie d'entreprise et ouverture internationale : mondialisation, innovation, transitions écologiques et numériques, statistique et économétrie.",
+   "admission": "Baccalauréat économie & gestion, mathématiques ou sciences expérimentales.",
+   "outcomes": [
+    "Chargé d'études économiques",
+    "Analyste en intelligence économique",
+    "Responsable développement",
+    "Responsable RSE",
+    "Business Analyst",
+    "Consultant en stratégie & organisation",
+    "Développeur commercial"
+   ],
+   "specialties": [],
+   "curricula": [
+    {
+     "name": "Plan d'études (6 semestres)",
+     "specialty": null,
+     "description": "Plan d'études publié sur isb.tn.",
+     "subjects": [
+      {
+       "code": "ISB-LBE-1-01",
+       "name": "Principes d’économie",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-02",
+       "name": "Principes de gestion",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-03",
+       "name": "Comptabilité financière 1",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-04",
+       "name": "Analyse",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-05",
+       "name": "Statistique descriptive et Probabilités",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-06",
+       "name": "Anglais1",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-07",
+       "name": "Français1",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-08",
+       "name": "Introduction à l’informatique",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-09",
+       "name": "Microéconomie 1",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-10",
+       "name": "Macroéconomie 1",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-11",
+       "name": "Comptabilité financière 2",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-12",
+       "name": "Algèbre",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-13",
+       "name": "Principes de droit",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-14",
+       "name": "Anglais2",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-15",
+       "name": "Français2",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-16",
+       "name": "Certificat en Informatique et Internet (C2I)",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-17",
+       "name": "Microéconomie 2",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-18",
+       "name": "Macroéconomie 2",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-19",
+       "name": "Histoire des faits et de la pensée économique",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-20",
+       "name": "Conférences carrières",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-21",
+       "name": "Les métiers de l’économiste",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-22",
+       "name": "Anglais3",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-23",
+       "name": "Français3",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-24",
+       "name": "Culture entrepreneuriale",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-25",
+       "name": "Stratégies compétitives des entreprises",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-26",
+       "name": "Logistique industrielle",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-27",
+       "name": "Economie internationale",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-28",
+       "name": "Economie industrielle",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-29",
+       "name": "Economie monétaire",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-30",
+       "name": "Statistique inférentielle",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-31",
+       "name": "Communication skills",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-32",
+       "name": "Méthodologie de préparation de PFE",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-33",
+       "name": "Anglais4",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-34",
+       "name": "Business model",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-35",
+       "name": "Analyse des données",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-36",
+       "name": "Stratégies d’investissement sur les marchés financiers",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-37",
+       "name": "Initiation à l’économétrie",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-38",
+       "name": "Economie des connaissances",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-39",
+       "name": "Intelligence économique",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-40",
+       "name": "Innovation et compétitivité",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-41",
+       "name": "Soutenance du rapport de stage",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-42",
+       "name": "Gestion de carrière et technique de recherche d’emploi",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-43",
+       "name": "Business English",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-44",
+       "name": "Développement personnel",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-45",
+       "name": "Gestion des risques",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-46",
+       "name": "Franchise",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-47",
+       "name": "Enquête et sondage",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-48",
+       "name": "Stratégies et politique économiques",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-49",
+       "name": "Microéconomie3",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-50",
+       "name": "Projet de Fin d’Etudes",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-51",
+       "name": "Business English",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-52",
+       "name": "Analyse et évaluation des projets",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-53",
+       "name": "Economie des affaires",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LBE-1-54",
+       "name": "Veille commerciale et technologique",
+       "semester": 6,
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Baccalauréat",
+     "description": "Baccalauréat économie & gestion, mathématiques ou sciences expérimentales.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "other",
+     "title": "Date limite d'inscription",
+     "description": "Inscriptions jusqu'au 15 septembre (rentrée en septembre).",
+     "required": false,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [],
+   "payments": [],
+   "code": "ISB-LBE"
+  },
+  {
+   "institution": "ISB",
+   "level": "licence",
+   "name": "Licence Nationale en Droit",
+   "duration": 3,
+   "source": "https://isb.tn/licences-program/",
+   "description": "Licence en français (180 crédits), parcours Droit des affaires ou Droit privé : cas pratiques, ateliers animés par des professionnels, stages ; anglais juridique et préparation possible au TOLES.",
+   "admission": "Baccalauréat (sciences expérimentales, mathématiques, techniques, économie-gestion, lettres ou informatique).",
+   "outcomes": [
+    "Avocat, huissier ou notaire (selon conditions d'accès)",
+    "Juriste d'entreprise",
+    "Fiscaliste",
+    "Conseiller juridique",
+    "Cadre juridique en banque ou assurance",
+    "Magistrat (sur concours)",
+    "Assistant juridique"
+   ],
+   "specialties": [
+    {
+     "name": "Droit des affaires",
+     "description": "Droit commercial, fiscal, bancaire et droit des sociétés ; rédaction juridique et conseil aux entreprises."
+    },
+    {
+     "name": "Droit privé",
+     "description": "Droit civil, pénal et du travail ; procédures judiciaires et initiation au droit comparé."
+    }
+   ],
+   "curricula": [
+    {
+     "name": "Parcours Droit des affaires",
+     "specialty": "Droit des affaires",
+     "description": "Plan d'études publié sur isb.tn (6 semestres).",
+     "subjects": [
+      {
+       "code": "ISB-LND-1-01",
+       "name": "Droit constitutionnel : Théorie générale",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-02",
+       "name": "Introduction à l’étude du droit objectif",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-03",
+       "name": "Théorie générale du droit subjectif",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-04",
+       "name": "Français juridique",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-05",
+       "name": "Anglais juridique",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-06",
+       "name": "Informatique",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-07",
+       "name": "Méthodologie juridique",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-08",
+       "name": "Droits de l’homme",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-09",
+       "name": "Introduction au droit musulman",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-10",
+       "name": "Droit constitutionnel : systèmes politiques",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-11",
+       "name": "Organisation administrative",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-12",
+       "name": "Droit des biens",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-13",
+       "name": "Français juridique",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-14",
+       "name": "Anglais juridique",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-15",
+       "name": "Informatique",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-16",
+       "name": "Sociologie politique",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-17",
+       "name": "Droit pénal général",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-18",
+       "name": "Organisation juridictionnelle en Tunisie",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-19",
+       "name": "Finances publiques",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-20",
+       "name": "Activité administrative",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-21",
+       "name": "Théorie générale de l’obligation : le contrat",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-22",
+       "name": "Français juridique",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-23",
+       "name": "Anglais juridique",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-24",
+       "name": "Informatique",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-25",
+       "name": "Droit du développement durable",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-26",
+       "name": "Droit commercial",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-27",
+       "name": "Procédure pénale",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-28",
+       "name": "Contentieux administratif",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-29",
+       "name": "Théorie générale de l’obligation : la responsabilité",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-30",
+       "name": "Droit de la famille",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-31",
+       "name": "Français juridique",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-32",
+       "name": "Anglais juridique",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-33",
+       "name": "Informatique",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-34",
+       "name": "Droit parlementaire",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-35",
+       "name": "Procédure civile",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-36",
+       "name": "Introduction à la comptabilité générale",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-37",
+       "name": "Droit commercial",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-38",
+       "name": "Droit pénal spécial",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-39",
+       "name": "Droit du travail",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-40",
+       "name": "Droit international des affaires",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-41",
+       "name": "Contrats commerciaux",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-42",
+       "name": "Introduction au droit bancaire",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-43",
+       "name": "Français juridique",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-44",
+       "name": "Création d’entreprise",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-45",
+       "name": "Droit des sociétés",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-46",
+       "name": "Droit des procédures collectives",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-47",
+       "name": "Droit des effets de commerce et des instruments de paiement",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-48",
+       "name": "Techniques de communication et développement personnel",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-49",
+       "name": "Droit des marchés financiers",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-50",
+       "name": "Droit de la propriété intellectuelle",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-1-51",
+       "name": "Fiscalité de l’entreprise",
+       "semester": 6,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "Parcours Droit privé",
+     "specialty": "Droit privé",
+     "description": "Plan d'études publié sur isb.tn (6 semestres).",
+     "subjects": [
+      {
+       "code": "ISB-LND-2-01",
+       "name": "Droit constitutionnel : Théorie générale",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-02",
+       "name": "Introduction à l’étude du droit objectif",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-03",
+       "name": "Théorie générale du droit subjectif",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-04",
+       "name": "Français juridique",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-05",
+       "name": "Anglais juridique",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-06",
+       "name": "Informatique",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-07",
+       "name": "Méthodologie juridique",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-08",
+       "name": "Droits de l’homme",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-09",
+       "name": "Introduction au droit musulman",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-10",
+       "name": "Droit constitutionnel : systèmes politiques",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-11",
+       "name": "Organisation administrative",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-12",
+       "name": "Droit des biens",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-13",
+       "name": "Français juridique",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-14",
+       "name": "Anglais juridique",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-15",
+       "name": "Informatique",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-16",
+       "name": "Sociologie politique",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-17",
+       "name": "Droit pénal général",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-18",
+       "name": "Finances publiques",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-19",
+       "name": "Activité administrative",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-20",
+       "name": "Théorie générale de l’obligation : le contrat",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-21",
+       "name": "Français juridique",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-22",
+       "name": "Anglais juridique",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-23",
+       "name": "Informatique",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-24",
+       "name": "Droit du développement durable",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-25",
+       "name": "Droit commercial",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-26",
+       "name": "Contentieux administratif",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-27",
+       "name": "Théorie générale de l’obligation : la responsabilité",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-28",
+       "name": "Droit de la famille",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-29",
+       "name": "Français juridique",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-30",
+       "name": "Anglais juridique",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-31",
+       "name": "Informatique",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-32",
+       "name": "Droit parlementaire",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-33",
+       "name": "Procédure civile",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-34",
+       "name": "Introduction à la comptabilité générale",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-35",
+       "name": "Droit commercial",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-36",
+       "name": "Droit des contrats spéciaux",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-37",
+       "name": "Droit international privé",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-38",
+       "name": "Droit du travail",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-39",
+       "name": "Droit pénal spécial",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-40",
+       "name": "Voies d’exécution",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-41",
+       "name": "Français juridique",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-42",
+       "name": "Création d’entreprises",
+       "semester": 5,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-43",
+       "name": "Droit des suretés",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-44",
+       "name": "Droit des sociétés",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-45",
+       "name": "Droit des procédures collectives",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-46",
+       "name": "Français juridique",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-47",
+       "name": "Techniques de communication et développement personnel",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-48",
+       "name": "Effets de commerce et moyens de paiement",
+       "semester": 6,
+       "description": ""
+      },
+      {
+       "code": "ISB-LND-2-49",
+       "name": "Droit du transport et assurances",
+       "semester": 6,
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Baccalauréat",
+     "description": "Baccalauréat sciences expérimentales, mathématiques, techniques, économie-gestion, lettres ou informatique.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "other",
+     "title": "Date limite d'inscription",
+     "description": "Inscriptions jusqu'au 15 septembre (rentrée en septembre).",
+     "required": false,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [],
+   "payments": [],
+   "code": "ISB-LND"
+  },
+  {
+   "institution": "ISB",
+   "level": "other",
+   "name": "Mastère Professionnel en Comptabilité",
+   "duration": 2,
+   "source": "https://isb.tn/program-mpc/",
+   "description": "Mastère en français (120 crédits) : comptabilité approfondie et internationale, audit, fiscalité, finance et contrôle de gestion ; prépare au CES de révision comptable et à l'examen national d'expertise comptable.",
+   "admission": "Licence en comptabilité ; étude du dossier puis entretien de sélection.",
+   "outcomes": [
+    "Auditeur interne",
+    "Contrôleur de gestion",
+    "Conseiller fiscal",
+    "Consultant en comptabilité, audit ou fiscalité"
+   ],
+   "specialties": [],
+   "curricula": [
+    {
+     "name": "Plan d'études (4 semestres)",
+     "specialty": null,
+     "description": "Le 4e semestre est approfondi par des études de cas (comptabilité, audit, commissariat aux comptes, SI, droit, fiscalité, finance).",
+     "subjects": [
+      {
+       "code": "ISB-MPC-1-01",
+       "name": "Normes internationales d’information financière -1-",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-02",
+       "name": "Évaluation et regroupements d’entreprises",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-03",
+       "name": "Droit des sociétés commerciales approfondi",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-04",
+       "name": "Fiscalité approfondie",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-05",
+       "name": "Marchés financiers et évaluation des actifs",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-06",
+       "name": "Contrôle de gestion (approfondi et stratégique)",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-07",
+       "name": "Économie internationale",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-08",
+       "name": "Anglais des affaires",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-09",
+       "name": "Normes internationales d’information financière -2-",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-10",
+       "name": "Audit financier et éthique professionnelle -1-",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-11",
+       "name": "Droit des procédures collectives",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-12",
+       "name": "Expertise judiciaire et arbitrage",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-13",
+       "name": "Les avantages fiscaux",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-14",
+       "name": "Ingénierie financière",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-15",
+       "name": "Finance d’entreprise",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-16",
+       "name": "Consolidation des états financiers",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-17",
+       "name": "Audit financier et éthique professionnelle -2-",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-18",
+       "name": "Commissariat (aux comptes et aux apports)",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-19",
+       "name": "Droit pénal des affaires",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-20",
+       "name": "Fiscalité internationale",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-21",
+       "name": "Contrôle et contentieux en matière fiscale",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-22",
+       "name": "Finance internationale",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-23",
+       "name": "Stratégie de l’entreprise",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPC-1-24",
+       "name": "Soutenance de mémoire de stage, PFE, Rapport de stage",
+       "semester": 4,
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Diplôme d'accès",
+     "description": "Licence en comptabilité.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "exam",
+     "title": "Étude du dossier et entretien de sélection",
+     "description": "La commission examine le dossier puis convoque le candidat à un entretien de sélection.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "other",
+     "title": "Date limite d'inscription",
+     "description": "Inscriptions jusqu'au 16 septembre (rentrée en octobre).",
+     "required": false,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [],
+   "payments": [],
+   "code": "ISB-MPC"
+  },
+  {
+   "institution": "ISB",
+   "level": "other",
+   "name": "Master of Business Administration (MBA)",
+   "duration": 2,
+   "source": "https://isb.tn/program-mba/",
+   "description": "MBA en anglais (120 crédits), programme exécutif interactif intégrant l'intelligence artificielle dans les grandes fonctions de l'entreprise ; tutorat personnalisé et mentorat de projet.",
+   "admission": "Licence ou maîtrise en gestion ou en ingénierie (ou équivalent) ; français et anglais ; entretien de sélection.",
+   "outcomes": [
+    "Directeur général",
+    "Directeur administratif et financier",
+    "Cadre supérieur bancaire",
+    "Directeur des systèmes d'information",
+    "Contrôleur de gestion en chef",
+    "Directeur des ressources humaines"
+   ],
+   "specialties": [],
+   "curricula": [
+    {
+     "name": "Plan d'études (4 semestres)",
+     "specialty": null,
+     "description": "Répartition par semestre non détaillée dans l'export du site.",
+     "subjects": [
+      {
+       "code": "ISB-MBA-1-01",
+       "name": "Business Foundations",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-02",
+       "name": "Business English",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-03",
+       "name": "Business Economics",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-04",
+       "name": "Financial Accounting",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-05",
+       "name": "Financial Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-06",
+       "name": "Business Statistics",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-07",
+       "name": "Marketing Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-08",
+       "name": "Conflict Management and Negotiations",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-09",
+       "name": "Managerial Accounting",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-10",
+       "name": "Operations & Supply Chain Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-11",
+       "name": "Management Information Systems",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-12",
+       "name": "Project Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-13",
+       "name": "Human Resources Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-14",
+       "name": "Change Management & Leadership",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-15",
+       "name": "Crisis and Risk Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-16",
+       "name": "Marketing Communications",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-17",
+       "name": "Strategic Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-18",
+       "name": "Global Marketing",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-19",
+       "name": "Quality Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-20",
+       "name": "Organizational Behavior",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-21",
+       "name": "Multinational Business Finance",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-22",
+       "name": "Business Strategy Game",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-23",
+       "name": "Business Intelligence",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-24",
+       "name": "Research Methodology",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MBA-1-25",
+       "name": "Internship",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Diplôme d'accès",
+     "description": "Licence ou maîtrise en gestion ou en ingénierie, ou diplôme équivalent.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "exam",
+     "title": "Étude du dossier et entretien de sélection",
+     "description": "La commission examine le dossier puis convoque le candidat à un entretien de sélection.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "document",
+     "title": "Dossier de candidature",
+     "description": "Curriculum vitae détaillé, relevés de notes, diplômes obtenus, expériences, références et stages.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "other",
+     "title": "Date limite d'inscription",
+     "description": "Inscriptions jusqu'au 1er octobre (rentrée en octobre).",
+     "required": false,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "language",
+     "title": "Français et anglais",
+     "description": "Maîtrise du français et de l'anglais requise.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [],
+   "payments": [],
+   "code": "ISB-MBA"
+  },
+  {
+   "institution": "ISB",
+   "level": "other",
+   "name": "Mastère en Marketing Digital",
+   "duration": 2,
+   "source": "https://isb.tn/mmd/",
+   "description": "Master en français (120 crédits) orienté IA : création, data et marketing digital ; 70 % des enseignants sont des experts du digital.",
+   "admission": "Licence ou maîtrise en gestion ou en ingénierie (ou équivalent) ; français et anglais ; entretien de sélection.",
+   "outcomes": [
+    "Responsable marketing relationnel / CRM",
+    "Chef de projet e-commerce",
+    "Brand manager",
+    "Web traffic manager",
+    "SEO & SEA specialist",
+    "Marketing automation specialist",
+    "Social media manager"
+   ],
+   "specialties": [],
+   "curricula": [
+    {
+     "name": "Plan d'études (4 semestres)",
+     "specialty": null,
+     "description": "Répartition par semestre non détaillée dans l'export du site.",
+     "subjects": [
+      {
+       "code": "ISB-MMD-1-01",
+       "name": "Introduction au Marketing Digital",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-02",
+       "name": "Branding: Image de marque",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-03",
+       "name": "Anglais des affaires 1",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-04",
+       "name": "Création et animation graphique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-05",
+       "name": "E-CRM",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-06",
+       "name": "Media Planning Digital (Création publicitaire)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-07",
+       "name": "Marketing direct et e-mailing",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-08",
+       "name": "Analyse des outils quantitatifs en Marketing",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-09",
+       "name": "Marketing international",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-10",
+       "name": "Conception des systèmes d’information",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-11",
+       "name": "Algorithme et structure de données",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-12",
+       "name": "Tableau de bord",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-13",
+       "name": "Droit d’internet et de commerce électronique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-14",
+       "name": "Stratégie Marketing Digital",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-15",
+       "name": "Atelier Web Mastering I",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-16",
+       "name": "Analyse du comportement du consommateur digital (Marketing Automation)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-17",
+       "name": "Anglais des affaires 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-18",
+       "name": "Référencement et indexation des sites web",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-19",
+       "name": "Web Analytics et Traffic Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-20",
+       "name": "Marketing Mobile (UX / UI design)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-21",
+       "name": "Techniques Qualitatives en Marketing (Google Ads)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-22",
+       "name": "Data Mining et Big Data",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-23",
+       "name": "Marketing viral et Buzz Marketing",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-24",
+       "name": "Social Media Marketing",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-25",
+       "name": "E-commerce et paiement électronique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-26",
+       "name": "Atelier Web Mastering II (E-commerce)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-27",
+       "name": "Gestion des projets",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-28",
+       "name": "Business Games",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-29",
+       "name": "Anglais des affaires 3",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-30",
+       "name": "Mini Projet",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MMD-1-31",
+       "name": "Mémoire et soutenance de stage",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Diplôme d'accès",
+     "description": "Licence ou maîtrise en gestion ou en ingénierie, ou diplôme équivalent.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "exam",
+     "title": "Étude du dossier et entretien de sélection",
+     "description": "La commission examine le dossier puis convoque le candidat à un entretien de sélection.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "document",
+     "title": "Dossier de candidature",
+     "description": "Curriculum vitae détaillé, relevés de notes, diplômes obtenus, expériences, références et stages.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "other",
+     "title": "Date limite d'inscription",
+     "description": "Inscriptions jusqu'au 1er octobre (rentrée en octobre).",
+     "required": false,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "language",
+     "title": "Français et anglais",
+     "description": "Maîtrise du français et de l'anglais requise.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [],
+   "payments": [],
+   "code": "ISB-MMD"
+  },
+  {
+   "institution": "ISB",
+   "level": "other",
+   "name": "Master of Science in Digital Marketing",
+   "duration": 2,
+   "source": "https://isb.tn/mmd-en/",
+   "description": "Master en anglais (120 crédits) orienté IA : création, data et marketing digital ; 70 % des enseignants sont des experts du digital.",
+   "admission": "Licence ou maîtrise en gestion ou en ingénierie (ou équivalent) ; français et anglais ; entretien de sélection.",
+   "outcomes": [
+    "Responsable marketing relationnel / CRM",
+    "Chef de projet e-commerce",
+    "Brand manager",
+    "Web traffic manager",
+    "SEO & SEA specialist",
+    "Marketing automation specialist",
+    "Social media manager"
+   ],
+   "specialties": [],
+   "curricula": [
+    {
+     "name": "Plan d'études (4 semestres)",
+     "specialty": null,
+     "description": "Répartition par semestre non détaillée dans l'export du site.",
+     "subjects": [
+      {
+       "code": "ISB-MSDM-1-01",
+       "name": "Introduction au Marketing Digital",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-02",
+       "name": "Branding: Image de marque",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-03",
+       "name": "Anglais des affaires 1",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-04",
+       "name": "Création et animation graphique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-05",
+       "name": "E-CRM",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-06",
+       "name": "Media Planning Digital (Création publicitaire)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-07",
+       "name": "Marketing direct et e-mailing",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-08",
+       "name": "Analyse des outils quantitatifs en Marketing",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-09",
+       "name": "Marketing international",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-10",
+       "name": "Conception des systèmes d’information",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-11",
+       "name": "Algorithme et structure de données",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-12",
+       "name": "Tableau de bord",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-13",
+       "name": "Droit d’internet et de commerce électronique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-14",
+       "name": "Stratégie Marketing Digital",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-15",
+       "name": "Atelier Web Mastering I",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-16",
+       "name": "Analyse du comportement du consommateur digital (Marketing Automation)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-17",
+       "name": "Anglais des affaires 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-18",
+       "name": "Référencement et indexation des sites web",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-19",
+       "name": "Web Analytics et Traffic Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-20",
+       "name": "Marketing Mobile (UX / UI design)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-21",
+       "name": "Techniques Qualitatives en Marketing (Google Ads)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-22",
+       "name": "Data Mining et Big Data",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-23",
+       "name": "Marketing viral et Buzz Marketing",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-24",
+       "name": "Social Media Marketing",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-25",
+       "name": "E-commerce et paiement électronique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-26",
+       "name": "Atelier Web Mastering II (E-commerce)",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-27",
+       "name": "Gestion des projets",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-28",
+       "name": "Business Games",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-29",
+       "name": "Anglais des affaires 3",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-30",
+       "name": "Mini Projet",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSDM-1-31",
+       "name": "Mémoire et soutenance de stage",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Diplôme d'accès",
+     "description": "Licence ou maîtrise en gestion ou en ingénierie, ou diplôme équivalent.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "exam",
+     "title": "Étude du dossier et entretien de sélection",
+     "description": "La commission examine le dossier puis convoque le candidat à un entretien de sélection.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "document",
+     "title": "Dossier de candidature",
+     "description": "Curriculum vitae détaillé, relevés de notes, diplômes obtenus, expériences, références et stages.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "other",
+     "title": "Date limite d'inscription",
+     "description": "Inscriptions jusqu'au 1er octobre (rentrée en octobre).",
+     "required": false,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "language",
+     "title": "Français et anglais",
+     "description": "Maîtrise du français et de l'anglais requise.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [],
+   "payments": [],
+   "code": "ISB-MSDM"
+  },
+  {
+   "institution": "ISB",
+   "level": "other",
+   "name": "Mastère Professionnel en Finance d'Entreprise et Ingénierie Financière",
+   "duration": 2,
+   "source": "https://isb.tn/program-minf/",
+   "description": "Master en français (120 crédits), option finance digitale : finance d'entreprise et de marché, ingénierie financière, modélisation (VBA, Python) et FinTech. Mobilité possible vers des écoles partenaires en France.",
+   "admission": "Licence ou maîtrise en gestion, finance ou comptabilité (ou équivalent) ; étude du dossier et entretien de sélection.",
+   "outcomes": [
+    "Ingénieur financier",
+    "Auditeur financier",
+    "Risk manager",
+    "Analyste financier ou crédit",
+    "Gestionnaire de portefeuille",
+    "Inspecteur bancaire",
+    "Chargé de fusions-acquisitions"
+   ],
+   "specialties": [],
+   "curricula": [
+    {
+     "name": "Plan d'études (4 semestres)",
+     "specialty": null,
+     "description": "Répartition par semestre non détaillée dans l'export du site.",
+     "subjects": [
+      {
+       "code": "ISB-MFEIF-1-01",
+       "name": "Économie contemporaine",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-02",
+       "name": "Droit des affaires",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-03",
+       "name": "Fiscalité des instruments financiers",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-04",
+       "name": "Anglais des affaires 1",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-05",
+       "name": "Communication des affaires 1",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-06",
+       "name": "Décision d’investissement et de financement",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-07",
+       "name": "Diagnostic financier et Gestion de trésorerie",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-08",
+       "name": "Management et CG",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-09",
+       "name": "Microstructure et organisation des marchés financiers",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-10",
+       "name": "Financement des opérations du commerce international",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-11",
+       "name": "Finance internationale",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-12",
+       "name": "Gestion de portefeuille",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-13",
+       "name": "Analyse boursière",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-14",
+       "name": "Anglais des affaires 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-15",
+       "name": "Communication des affaires 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-16",
+       "name": "Simulation en salle de marché de change",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-17",
+       "name": "Modélisation financière : VBA Excel",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-18",
+       "name": "Progiciels statistiques appliqués à la finance",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-19",
+       "name": "Finance islamique",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-20",
+       "name": "Assurance",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-21",
+       "name": "Évaluation des entreprises",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-22",
+       "name": "Gestion des risques financiers",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-23",
+       "name": "Gestion des produits dérivés",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-24",
+       "name": "Ingénierie financière",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-25",
+       "name": "Gestion bancaire",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-26",
+       "name": "Modélisation financière : PYTHON pour finance",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-27",
+       "name": "FINTECH : Big data, Artificial Intelligence, Blockchain",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-28",
+       "name": "Leadership",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-29",
+       "name": "Méthodologie de recherche",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-30",
+       "name": "Financial Business Plan",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MFEIF-1-31",
+       "name": "M. Professionnel : Mémoire de Stage de fin d’études (ou projet professionnel tutoré, étude de cas et sa simulation ou plan d’affaires)",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Diplôme d'accès",
+     "description": "Licence ou maîtrise en gestion, finance ou comptabilité, ou diplôme jugé équivalent.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "exam",
+     "title": "Étude du dossier et entretien de sélection",
+     "description": "La commission examine le dossier puis convoque le candidat à un entretien de sélection.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "other",
+     "title": "Date limite d'inscription",
+     "description": "Inscriptions jusqu'au 16 septembre (rentrée en octobre).",
+     "required": false,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [],
+   "payments": [],
+   "code": "ISB-MFEIF"
+  },
+  {
+   "institution": "ISB",
+   "level": "other",
+   "name": "Master of Science in Finance",
+   "duration": 2,
+   "source": "https://isb.tn/program-msf/",
+   "description": "Master en anglais (120 crédits), option finance digitale : finance d'entreprise et de marché, ingénierie financière, modélisation (VBA, Python) et FinTech. Mobilité possible vers des écoles partenaires en France.",
+   "admission": "Licence ou maîtrise en gestion, finance ou comptabilité (ou équivalent) ; étude du dossier et entretien de sélection.",
+   "outcomes": [
+    "Ingénieur financier",
+    "Auditeur financier",
+    "Risk manager",
+    "Analyste financier ou crédit",
+    "Gestionnaire de portefeuille",
+    "Inspecteur bancaire",
+    "Chargé de fusions-acquisitions"
+   ],
+   "specialties": [],
+   "curricula": [
+    {
+     "name": "Plan d'études (4 semestres)",
+     "specialty": null,
+     "description": "Répartition par semestre non détaillée dans l'export du site.",
+     "subjects": [
+      {
+       "code": "ISB-MSF-1-01",
+       "name": "Contemporary Economy",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-02",
+       "name": "Business Law",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-03",
+       "name": "Taxation of Financial Instruments",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-04",
+       "name": "Business English 1",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-05",
+       "name": "Business Communication 1",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-06",
+       "name": "Investment And Financing Decision",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-07",
+       "name": "Financial Diagnosis and Cash Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-08",
+       "name": "Management Control",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-09",
+       "name": "Market Microstructure",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-10",
+       "name": "International Trade Finance",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-11",
+       "name": "International Finance",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-12",
+       "name": "Portfolio Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-13",
+       "name": "Stock Market Analysis",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-14",
+       "name": "Business English 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-15",
+       "name": "Business Communication 2",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-16",
+       "name": "Foreign Exchange Trading Room Simulation",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-17",
+       "name": "Financial Modeling: VBA Excel",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-18",
+       "name": "Applied Statistics in Finance",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-19",
+       "name": "Islamic Finance",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-20",
+       "name": "Insurance",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-21",
+       "name": "Company Evaluation",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-22",
+       "name": "Financial Risk Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-23",
+       "name": "Derivatives Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-24",
+       "name": "Financial Engineering",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-25",
+       "name": "Banking Management",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-26",
+       "name": "Financial Modeling: Python for Finance",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-27",
+       "name": "Fintech: Big Data, Artificial Intelligence, Blockchain",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-28",
+       "name": "Leadership",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-29",
+       "name": "Research Methodology",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-30",
+       "name": "Financial Business Plan",
+       "semester": null,
+       "description": ""
+      },
+      {
+       "code": "ISB-MSF-1-31",
+       "name": "End-of-study internship dissertation",
+       "semester": null,
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Diplôme d'accès",
+     "description": "Licence ou maîtrise en gestion, finance ou comptabilité, ou diplôme jugé équivalent.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "exam",
+     "title": "Étude du dossier et entretien de sélection",
+     "description": "La commission examine le dossier puis convoque le candidat à un entretien de sélection.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "other",
+     "title": "Date limite d'inscription",
+     "description": "Inscriptions jusqu'au 1er octobre (rentrée en octobre).",
+     "required": false,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [],
+   "payments": [],
+   "code": "ISB-MSF"
+  },
+  {
+   "institution": "ISB",
+   "level": "other",
+   "name": "Master Professionnel Co-construit en Droit des Affaires",
+   "duration": 2,
+   "source": "https://isb.tn/master-in-business-law-english/",
+   "description": "Mastère de l'International School of Law (section droit de l'ISB), co-construit avec avocats, juristes, experts-comptables et magistrats. Enseignement en français, avec arabe et anglais juridiques ; certifications possibles (compliance, DPO, LegalTech...).",
+   "admission": "Licence fondamentale ou appliquée (gestion, économie, droit privé ou public) ; critères pédagogiques et entretien de sélection.",
+   "outcomes": [
+    "Juriste d'entreprise",
+    "Conseiller juridique",
+    "Consultant en droit des affaires",
+    "Juriste bancaire ou fiscaliste",
+    "Compliance officer",
+    "Contract manager",
+    "Délégué à la protection des données (DPO)"
+   ],
+   "specialties": [],
+   "curricula": [
+    {
+     "name": "Plan d'études (4 semestres)",
+     "specialty": null,
+     "description": "Le 4e semestre est entièrement consacré à la professionnalisation.",
+     "subjects": [
+      {
+       "code": "ISB-MPDA-1-01",
+       "name": "Droit commercial I : Les règles communes des sociétés",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-02",
+       "name": "Fiscalité de l’entreprise individuelle",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-03",
+       "name": "Droit pénal des affaires",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-04",
+       "name": "Droit de l’investissement et incitations financières",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-05",
+       "name": "Droit de la propriété intellectuelle",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-06",
+       "name": "Contrôle et contentieux fiscaux",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-07",
+       "name": "Droit du travail",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-08",
+       "name": "Droit du commerce électronique",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-09",
+       "name": "Responsabilité professionnelle",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-10",
+       "name": "Anglais des affaires I",
+       "semester": 1,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-11",
+       "name": "Droit fiscal des sociétés",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-12",
+       "name": "Droit du marché financier I",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-13",
+       "name": "Droit bancaire I : Institutions bancaires et financières",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-14",
+       "name": "Droit commercial II : SA et SARL",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-15",
+       "name": "Arbitrage commercial",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-16",
+       "name": "Droit de la sécurité sociale",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-17",
+       "name": "Droit de la concurrence",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-18",
+       "name": "Droit du commerce maritime",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-19",
+       "name": "Création d’entreprise",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-20",
+       "name": "Anglais des affaires II",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-21",
+       "name": "Communication Interculturelle (C2I)",
+       "semester": 2,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-22",
+       "name": "Incitations fiscales à l’investissement",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-23",
+       "name": "Droit du marché financier II",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-24",
+       "name": "Contrats commerciaux spéciaux",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-25",
+       "name": "Droit bancaire II : Les opérations bancaires",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-26",
+       "name": "Droit des procédures collectives",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-27",
+       "name": "Droit des assurances",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-28",
+       "name": "Voies d’exécution",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-29",
+       "name": "Finance islamique",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-30",
+       "name": "Gestion des conflits",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-31",
+       "name": "Projet tutoré",
+       "semester": 3,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-32",
+       "name": "Stage professionnel",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-33",
+       "name": "Séminaires de méthodologie",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-34",
+       "name": "Mémoire professionnel",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-35",
+       "name": "Projet de Fin d’Études",
+       "semester": 4,
+       "description": ""
+      },
+      {
+       "code": "ISB-MPDA-1-36",
+       "name": "Soutenance devant un jury composé d’universitaires et de professionnels",
+       "semester": 4,
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "kind": "diploma",
+     "title": "Diplôme d'accès",
+     "description": "Licence fondamentale ou appliquée, notamment en gestion, économie, droit privé ou droit public. Accès en 2e année possible après validation de la 1re année d'un mastère équivalent.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "exam",
+     "title": "Étude du dossier et entretien de sélection",
+     "description": "La commission examine le dossier puis convoque le candidat à un entretien de sélection.",
+     "required": true,
+     "threshold": null,
+     "specialty": null
+    },
+    {
+     "kind": "other",
+     "title": "Date limite d'inscription",
+     "description": "Inscriptions jusqu'au 1er octobre (rentrée en octobre).",
+     "required": false,
+     "threshold": null,
+     "specialty": null
+    }
+   ],
+   "fees": [],
+   "payments": [],
+   "code": "ISB-MPDA"
+  }
+ ]
+}

@@ -399,3 +399,9 @@ html[dir="rtl"] .cnav .who .lbl { align-items: flex-start; }
 .conv-bot { align-self: flex-start; background: var(--panel); color: var(--navy); }
 .conv-bot small { color: var(--muted3); }
 @media (max-width: 760px) { .conv-hist { grid-template-columns: 1fr; } }
+/* SA-55: official document sources under a chat answer */
+.docsrc { margin-top: 8px; font-size: 12.5px; }
+.docsrc summary { cursor: pointer; color: var(--blue2); font-weight: 600; }
+.docsrc-item { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.docsrc-item .chip2 { white-space: normal; align-self: flex-start; }
+.docsrc-item q { color: #5b6478; font-style: italic; line-height: 1.4; }

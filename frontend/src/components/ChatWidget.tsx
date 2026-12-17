@@ -12,12 +12,27 @@ import { OPEN_CONVERSATION } from "../pages/espace/Conversations";
 import { arabiziToArabic, arabiziToLatinSpeech, looksArabizi } from "../lib/arabizi";
 
 type Lang = "Français" | "Tounsi" | "Arabizi";
+/** Passage of an official document an answer is built on (SA-55): its [n] is cited in the answer text. */
+interface DocSource { n: number; title: string; page: number | null; excerpt: string; label: string }
+
+function docSources(documents: unknown): DocSource[] | undefined {
+  const list = (documents as { sources?: unknown } | null)?.sources;
+  if (!Array.isArray(list) || !list.length) return undefined;
+  return list
+    .filter((x): x is Record<string, unknown> => !!x && typeof x === "object" && typeof (x as { title?: unknown }).title === "string")
+    .map((x) => {
+      const page = typeof x.page === "number" ? x.page : null;
+      const title = String(x.title);
+      return { n: Number(x.n) || 0, title, page, excerpt: typeof x.excerpt === "string" ? x.excerpt : "", label: page ? `${title} · p. ${page}` : title };
+    });
+}
 interface Turn {
   from: "me" | "bot";
   text: string;
   time: string;
   expl?: { title: string; bullets: string[] };
   sources?: string[];
+  docs?: DocSource[];
   question?: string;
   replies?: string[];
 }
@@ -224,9 +239,12 @@ export default function ChatWidget() {
         const shown: Turn[] = [...(same ? prev.turns : [WELCOME]), { from: "me", text: content, time: now() }, { from: "bot", time: now(), text: g.content }];
         saveGuest({ state: g.state, exchanges, turns: shown });
       }
-      const meta = (reply.meta ?? {}) as { sources?: unknown; replies?: unknown; handoff?: unknown };
+      const meta = (reply.meta ?? {}) as { sources?: unknown; replies?: unknown; handoff?: unknown; documents?: unknown };
       const strs = (v: unknown): string[] | undefined => (Array.isArray(v) && v.length ? v.filter((x): x is string => typeof x === "string") : undefined);
-      const turn: Turn = { from: "bot", time: now(), text: reply.content, sources: strs(meta.sources), replies: strs(meta.replies) };
+      const docs = docSources(meta.documents);
+      // Document passages get their own block below the answer; the remaining labels (formations) stay as chips.
+      const labels = strs(meta.sources)?.filter((s) => !docs?.some((d) => d.label === s));
+      const turn: Turn = { from: "bot", time: now(), text: reply.content, sources: labels?.length ? labels : undefined, docs, replies: strs(meta.replies) };
       if (meta.handoff) turn.expl = { title: "Un conseiller humain prend le relais", bullets: ["Votre demande est transmise à l’équipe habilitée.", "Aucune décision d’admission n’est prise par l’assistant."] };
       setTurns((t) => [...t, turn]);
       // After a voice message, answer aloud too (index of the bot turn = current length + 1).
@@ -357,6 +375,17 @@ export default function ChatWidget() {
                   </div>
                 )}
                 {t.sources && <div className="rowg">{t.sources.map((s) => <span className="chip2" key={s}>{s}</span>)}</div>}
+                {t.docs && (
+                  <details className="docsrc">
+                    <summary>Sources : {t.docs.length} document{t.docs.length > 1 ? "s" : ""} officiel{t.docs.length > 1 ? "s" : ""}</summary>
+                    {t.docs.map((d) => (
+                      <div key={`${d.n}-${d.label}`} className="docsrc-item">
+                        <span className="chip2">[{d.n}] {d.label}</span>
+                        {d.excerpt && <q>{d.excerpt}</q>}
+                      </div>
+                    ))}
+                  </details>
+                )}
                 {t.question && <b>{t.question}</b>}
                 {t.replies && i === turns.length - 1 && (
                   <div className="reps">{t.replies.map((r) => <button key={r} onClick={() => send(r)}>{r}</button>)}</div>

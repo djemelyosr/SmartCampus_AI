@@ -24,7 +24,8 @@ from app.core.config import settings
 log = logging.getLogger("smartcampus.llm")
 
 # Official / legal wording stays exactly as written by the team.
-SKIP_ACTIONS = {"human_handoff", "no_source_handoff", "need_consent", "preinscription_created"}
+SKIP_ACTIONS = {"human_handoff", "no_source_handoff", "need_consent", "preinscription_created", "confirm_preinscription",
+                "confirmation_cancelled", "confirmation_expired", "tool_refused", "tool_error", "rag_partial"}
 DIALECT = {
     "tn": "le dialecte tunisien (derja) écrit en lettres arabes",
     "arabizi": "le dialecte tunisien (derja) en Arabizi : lettres latines et chiffres (3=ع, 7=ح, 9=ق, 5=خ, 2=ء)",

@@ -182,6 +182,56 @@ T: dict[str, dict[str, str]] = {
         "tn": "مازلت ما قلتلي حتى شي عليك في المحادثة هاذي: قلي على المواد اللي تحبها ولا مشروعك.",
         "arabizi": "Mazelt ma 9oltli 7atta chay 3lik fil discussion hedhi : 9olli 3al mawed elli t7ebhom walla el projet mta3ek.",
     },
+    "preinsc_confirm": {
+        "fr": "Je peux créer votre préinscription en brouillon à « {name} » ({inst}). Rien n’est encore enregistré : confirmez-vous ?",
+        "tn": "نجم نعمللك ترشح مبدئي كمسودة لـ «{name}» ({inst}). مازال ما تسجّل شي: تأكّد؟",
+        "arabizi": "Nnajem na3mellek préinscription brouillon l « {name} » ({inst}). Mazel ma tsajjel chay : t2akked ?",
+    },
+    "confirm_cancelled": {
+        "fr": "D’accord, je n’ai rien enregistré. Que souhaitez-vous faire ?",
+        "tn": "باهي، ما سجّلت شي. شنوة تحب تعمل؟",
+        "arabizi": "Behi, ma sajjelt chay. Chnowa t7eb ta3mel ?",
+    },
+    "confirm_expired": {
+        "fr": "Votre confirmation arrive trop tard : par sécurité, je n’ai rien enregistré. Redites-moi la formation pour recommencer.",
+        "tn": "التأكيد وصل متأخر: للأمان ما سجّلت شي. عاود قلي التكوين باش نبداو من جديد.",
+        "arabizi": "Etta2kid wsel m2akher : lel amen ma sajjelt chay. 3awed 9olli el formation bech nebdew men jdid.",
+    },
+    "tool_off": {
+        "fr": "Je ne peux pas vous répondre sur ce point ici : cette fonction est désactivée par l’établissement. Un conseiller de l’IIT/ISB peut vous renseigner.",
+        "tn": "ما نجمش نجاوبك على النقطة هاذي هوني: الخدمة هاذي موقّفة من المؤسسة. مستشار من IIT/ISB ينجم يعاونك.",
+        "arabizi": "Ma nnajemch njawbek 3al no9ta hethi houni : el khedma hethi mwa9fa men el établissement. Conseiller men IIT/ISB ynajem y3awnek.",
+    },
+    "tool_limit": {
+        "fr": "Vous avez fait beaucoup de demandes en peu de temps. Attendez un peu avant de recommencer, ou demandez un conseiller.",
+        "tn": "عملت برشة طلبات في وقت قصير. استنى شوية وعاود، ولا اطلب مستشار.",
+        "arabizi": "3malt barcha talabet fi wa9t 9sir. Estanna chwaya w 3awed, walla otlob conseiller.",
+    },
+    "tool_role": {
+        "fr": "Cette opération est réservée aux comptes candidats.",
+        "tn": "العملية هاذي للمترشحين فقط.",
+        "arabizi": "El opération hethi lel candidats kahaw.",
+    },
+    "tool_error": {
+        "fr": "Une erreur m’a empêché de terminer cette opération ; rien n’a été enregistré. Réessayez dans un instant.",
+        "tn": "صارت غلطة وما نجمتش نكمل العملية؛ ما تسجّل شي. عاود بعد شوية.",
+        "arabizi": "Saret ghalta w ma nnajamtech nkammel el opération ; ma tsajjel chay. 3awed baed chwaya.",
+    },
+    "rag_intro": {
+        "fr": "Voici ce que disent les sources officielles :",
+        "tn": "هذا اللي تقولو المصادر الرسمية:",
+        "arabizi": "Hedha elli y9oulouh el masader errasmiya :",
+    },
+    "rag_partial": {
+        "fr": "Je n’ai pas trouvé de réponse précise à cette question dans les sources officielles. Voici ce qui s’en rapproche ; un conseiller peut vous renseigner si vous le demandez.",
+        "tn": "ما لقيتش جواب دقيق على السؤال هذا في المصادر الرسمية. هذا أقرب شي؛ وإذا تحب، اطلب مستشار.",
+        "arabizi": "Ma l9itech jaweb d9i9 3al so2al hedha fil masader errasmiya. Hedha a9reb chay ; w ken t7eb, otlob conseiller.",
+    },
+    "no_threshold": {
+        "fr": "Aucune moyenne minimale officielle n’est publiée pour cette formation.",
+        "tn": "ما فما حتى معدل أدنى رسمي منشور للتكوين هذا.",
+        "arabizi": "Ma famma 7atta moyenne minimale rasmiya manchoura lel formation hedhi.",
+    },
     "fallback": {
         "fr": "Je veux bien vous aider. Parlez-moi de vos matières préférées, de votre projet ou posez une question sur un parcours (conditions, durée, débouchés).",
         "tn": "يعطيك الصحة، نعاونك. قلي على المواد اللي تحبها ولا مشروعك، ولا اسأل على أي مسار (الشروط، المدة، الآفاق).",
@@ -190,6 +240,11 @@ T: dict[str, dict[str, str]] = {
 }
 
 QUICK: dict[str, dict[str, list[str]]] = {
+    "confirm": {
+        "fr": ["Oui, je confirme", "Non, annuler"],
+        "tn": ["نعم، نأكد", "لا، بطّل"],
+        "arabizi": ["Ey, n2akked", "Le, batel"],
+    },
     "shortlist": {
         "fr": ["Comparer ces parcours", "Conditions d’accès", "Lancer la préinscription"],
         "tn": ["قارن بين المسارات", "شروط القبول", "ابدا الترشح المبدئي"],

@@ -143,6 +143,7 @@ def claim_guest(body: GuestClaimIn, user: User = Depends(require_roles(Role.cand
     if keep:  # the browser's copy is untrusted: only known keys with the expected types are carried over
         try:
             clean = session_memory.bound({k: memory[k] for k in session_memory.empty() if k in memory})
+            clean["pending"] = None  # never an open confirmation coming from the browser (see agent_tools.confirm)
             json.dumps(clean)
         except Exception:
             keep = False

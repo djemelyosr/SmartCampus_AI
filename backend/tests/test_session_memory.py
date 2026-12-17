@@ -76,7 +76,8 @@ def test_bare_answer_resumes_the_interrupted_request(client, auth):
     assert m["meta"]["action"] == "need_consent" and m["meta"]["memory"]["resumed"] == "preinscription"
     client.put("/api/auth/me/profile", json={"consent_given": True}, headers=auth)
     m = _chat(client, auth, cid, "c’est fait")  # nothing named: the pending formation is used
-    assert m["meta"]["action"] == "preinscription_created"
+    assert m["meta"]["action"] == "confirm_preinscription"
+    assert _chat(client, auth, cid, "oui")["meta"]["action"] == "preinscription_created"
     assert len(client.get("/api/preinscriptions", headers=auth).json()) == 1
 
 

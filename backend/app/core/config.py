@@ -56,6 +56,20 @@ class Settings(BaseSettings):
     llm_eval_max_tokens: int = 900
     llm_eval_temperature: float = 0.0  # same answers -> same evaluation (stability)
     evaluation_log_path: str = "logs/evaluations.log"  # readable history of the evaluations; empty = disabled
+    # RAG (values chosen with evaluation/evaluer_rag.py, see docs/evaluation_rag.md)
+    rag_chunk_words: int = 80  # maximum size of a passage
+    rag_chunk_overlap: int = 0  # words repeated between two passages cut from the same long text
+    rag_top_k: int = 3  # passages retrieved for a question
+    rag_min_coverage: float = 0.6  # under this share of the question found in the passages, the agent says it does not know
+    rag_topic_boost: float = 4.0  # bonus of the passages on the topic of the question (fees, admission...)
+    rag_llm_answer: bool = False  # True: the LLM words the answer from the passages (checked); False: the passages are quoted
+    # Agent: tool selection and limits (see app/services/agent_tools.py and docs/architecture_agentique.md)
+    agent_llm_selection: bool = True  # the LLM chooses the tool when the rules do not recognise the request (needs LLM_ENABLED)
+    agent_llm_timeout_seconds: float = 12.0  # after that, the rules decide
+    agent_max_calls_per_turn: int = 4  # tool calls for one message
+    agent_max_calls_per_minute: int = 20  # per account, all conversations
+    agent_max_writes_per_hour: int = 3  # per account: operations that change data
+    agent_confirm_ttl_minutes: int = 10  # a confirmation asked earlier than that is void
 
     @property
     def cors_list(self) -> list[str]:

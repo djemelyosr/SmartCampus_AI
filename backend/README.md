@@ -31,12 +31,12 @@ python -m venv .venv
 
 - `app/api/routes` : auth, programmes, conversations, préinscriptions
 - `app/models` : SQLAlchemy (users, profils, programmes, RAG chunks pgvector, conversations, QCM, rendez-vous)
-- `app/services/orchestrator.py` : point d'entrée de l'agent (stub, à remplacer par LangGraph)
+- `app/services/orchestrator.py` : point d'entrée de l'agent (choix de l'outil, réponse)
 - `app/agents` : futurs agents (profil, RAG, orientation, QCM, relance)
 
 ## Prochaines étapes
 
-STT Whisper, ingestion RAG, graphe LangGraph, QCM, emails/calendrier, migrations Alembic.
+STT Whisper, recherche par embeddings, QCM, emails/calendrier, migrations Alembic.
 
 ## Routes ajoutées
 
@@ -193,3 +193,13 @@ Chacune propose `GET` (liste filtrable + `X-Total-Count`), `GET /{id}`, `POST`, 
 **Agent IA** : il lit uniquement `services/official_info.py`. Nouvelles intentions *frais* et *paiement* (français, dérija, Arabizi) ; « frais d'inscription » n'est pas une demande d'inscription. Sans élément officiel valide, l'agent le dit et propose un conseiller (`no_source_handoff`) au lieu d'inventer. Chaque réponse expose `meta.official` (`as_of`, `kinds`, `complete`).
 
 **Migration** : au démarrage, les tarifs et conditions déjà saisis sont conservés et passent en `published` ; les nouveaux démarrent en brouillon. Tests : `tests/test_official_info.py`.
+
+
+## Agent : outils, sécurité et RAG
+
+- **Architecture et sécurité** : [docs/architecture_agentique.md](docs/architecture_agentique.md). Les outils sont dans `app/services/agent_tools.py`, le choix de l'outil dans `app/services/tool_selection.py`.
+- **Configuration par les responsables** : `GET` et `PATCH /api/agent/config/{IIT|ISB}` (sources et outils autorisés).
+- **Préinscription par le chat** : l'agent demande une confirmation explicite ; rien n'est créé avant « Oui, je confirme ».
+- **RAG** : [docs/evaluation_rag.md](docs/evaluation_rag.md). Passages dans `app/agents/passages.py`, recherche dans `app/agents/rag.py`, mesure avec `python -m evaluation.evaluer_rag`.
+- **Nouvelle table** : `agent_tool_calls`, créée au démarrage (`ENV=dev`) sans toucher aux données existantes.
+- Tests : `tests/test_agent_tools.py`, `tests/test_rag.py`.

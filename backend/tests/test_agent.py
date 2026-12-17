@@ -57,5 +57,8 @@ def test_preinscription_requires_consent(client, auth):
     assert client.get("/api/preinscriptions", headers=auth).json() == []
     client.put("/api/auth/me/profile", json={"consent_given": True}, headers=auth)
     m = _chat(client, auth, cid, "Je veux faire la préinscription à la licence en informatique")
+    assert m["meta"]["action"] == "confirm_preinscription"
+    assert client.get("/api/preinscriptions", headers=auth).json() == []  # nothing is written before the explicit "yes"
+    m = _chat(client, auth, cid, "Oui, je confirme")
     assert m["meta"]["action"] == "preinscription_created"
     assert len(client.get("/api/preinscriptions", headers=auth).json()) == 1

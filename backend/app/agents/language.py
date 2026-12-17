@@ -75,8 +75,8 @@ INTENTS: dict[str, tuple[str, ...]] = {
     "conditions": ("condition", "admission", "prerequis", "pre-requis", "dossier", "moyenne", "chrouta", "shorout", "شروط", "قبول"),
     "debouches": ("debouche", "metier", "carriere", "emploi", "travail", "salaire", "khedma", "5edma", "khidma", "خدمة", "شغل", "وظيفة"),
     "duree": ("duree", "combien d'annee", "combien dannee", "annees", "9adech", "9addech", "كم سنة", "مدة"),
-    "frais": (" frais", "tarif", "scolarite", " cout", " prix", "ma3alim", "m3alim", "mesrouf", "msarif", "masarif", "flous", "floss", "floos", "معاليم", "مصاريف", "فلوس", "تكلفة", "سعر", "معلوم"),
-    "paiement": ("paiement", "payement", "payer", "tranche", "virement", "cheque", "echelonn", "mensualite", "versement", "n5alles", "nkhalles", "5alles", "khalles", "نخلص", "الدفع", "دفع", "تقسيط", "نقسط"),
+    "frais": (" frais", "tarif", "scolarite", " cout", " prix", "ma3alim", "m3alim", "mesrouf", "msarif", "masarif", "montant", "droit dinscription", "droits dinscription", "droit d inscription", "flous", "floss", "floos", "معاليم", "مصاريف", "فلوس", "تكلفة", "سعر", "معلوم"),
+    "paiement": ("paiement", "payement", "payer", "tranche", "virement", "cheque", "echelonn", "mensualite", "versement", "je paie", "rembours", "reduction", "n5alles", "nkhalles", "5alles", "khalles", "نخلص", "الدفع", "دفع", "تقسيط", "نقسط"),
     "greeting": ("bonjour", "salut", "bonsoir", "hello", "hi ", "salam", "aslema", "aslama", "3aslema", "عسلامة", "مرحبا", "السلام", "صباح الخير"),
     "thanks": ("merci", "thanks", "barakallah", "yaatik", "ya3tik", "عيشك", "يعطيك", "شكرا"),
     # The candidate asks back what they said earlier ("chno esmi ?", "tu te souviens de ma moyenne ?").

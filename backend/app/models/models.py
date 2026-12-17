@@ -175,6 +175,24 @@ class AuditLog(Base):
     detail: Mapped[dict] = mapped_column(JSON, default=dict)
 
 
+class AgentToolCall(Base):
+    """Every tool call of the agent for a signed-in user: what was asked, who chose it, what happened. Also used for the limits.
+    Visitors are not recorded (nothing is stored for them). See app/services/agent_tools.py."""
+
+    __tablename__ = "agent_tool_calls"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    conversation_id: Mapped[int | None] = mapped_column(ForeignKey("conversations.id", ondelete="CASCADE"), index=True)
+    tool: Mapped[str] = mapped_column(String(64), index=True)
+    args: Mapped[dict] = mapped_column(JSON, default=dict)  # formation ids and topics; a free question is redacted and clipped
+    decided_by: Mapped[str] = mapped_column(String(16))  # rule | llm | candidate (confirmation)
+    status: Mapped[str] = mapped_column(String(16))  # ok | empty | refused | to_confirm | error
+    reason: Mapped[str | None] = mapped_column(String(64))
+    writes: Mapped[bool] = mapped_column(Boolean, default=False)
+    duration_ms: Mapped[int] = mapped_column(Integer, default=0)
+
+
 class AppSetting(Base):
     """Settings edited in the admin console (campaign, assistant). One JSON document per key."""
 

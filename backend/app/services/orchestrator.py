@@ -1,22 +1,22 @@
-"""Supervisor of the agentic layer (language -> memory -> intent -> planning -> tools -> reply).
+"""Supervisor of the agentic layer: language -> memory -> intent -> choice of a tool -> execution by the backend -> reply.
 
-run_agent() keeps its original signature, so the routes are unchanged. Steps are traced in meta["trace"].
-Every tool is deterministic and sourced (Program catalogue / DocumentChunk). An optional LLM can later
-rephrase the reply in `llm.polish()` (existing Derja model, no fine-tuning) without changing planning, tools or the human-in-the-loop rules.
+One bounded agent (docs/architecture_agentique.md). The rules choose the tool when the request is clear; the LLM is asked only when
+they do not recognise it (app/services/tool_selection.py). Whoever chooses, the tools run through `agent_tools.run()`, which checks
+the permissions, the configuration of the institution and the limits, and asks for an explicit confirmation before changing data.
+Replies are sourced texts; an optional LLM rephrases them in Derja (`llm.polish()`) without changing facts.
+run_agent() keeps its original signature. Steps are traced in meta["trace"], tool calls in meta["tools"].
 """
 
 import re
 
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.agents import llm, orientation, profile as prof, rag
 from app.agents.language import detect_language, intents_in, norm, tokens
-from app.agents.replies import METHOD, PERIOD, QUICK, RECALL_LABELS, label, tr
+from app.agents.replies import QUICK, RECALL_LABELS, label, tr
 from app.core.dates import tn_today
-from app.models.models import Conversation, PreRegistration, Program, User
-from app.services import session_memory as sm
-from app.services.official_info import official_info
+from app.models.models import Conversation, Program, User
+from app.services import agent_config, agent_tools, session_memory as sm, tool_selection as pick
 
 DECISION_TOKENS = {"admis", "admise", "accepte", "acceptee", "maqboul", "مقبول", "مقبولة"}
 RESUMABLE = {"preinscription", "compare"}  # requests the agent interrupted by asking a question
@@ -121,24 +121,13 @@ def _programs(db: Session, ids: list[int]) -> list[Program]:
     return [p for p in (db.get(Program, i) for i in ids) if p]
 
 
-def _named(db: Session, text: str, narrow: bool = True) -> list[Program]:
-    """Formations mentioned in a message. With `narrow`, a clearly more specific match wins ("licence en informatique"
-    is not every licence-level formation): at least 2 significant name words and strictly more than the next one."""
-    named = rag.find_programs_named(db, text)
-    if not narrow or len(named) < 2:
-        return named
-    words = {t for t in tokens(text) if len(t) > 2 and t not in rag.STOP}
-    scored = sorted(((len(words & {t for t in tokens(p.name) if len(t) > 2}), i) for i, p in enumerate(named)), reverse=True)
-    return [named[scored[0][1]]] if scored[0][0] >= 2 and scored[0][0] > scored[1][0] else named
-
-
 def _resume(db: Session, user: User, text: str, intents: list[str], mem: dict) -> str | None:
     """A short bare answer ("la licence en informatique", "c'est fait") continues the request the agent interrupted."""
     pending = mem.get("pending") or {}
     intent = pending.get("intent")
     if intent not in RESUMABLE or intents or len(tokens(text)) > MAX_FOLLOWUP_TOKENS:
         return None
-    if rag.find_programs_named(db, text):
+    if pick.named_programs(db, text):
         return intent
     if pending.get("program") and user is not None and user.profile and user.profile.consent_given:  # consent was the missing piece
         return intent
@@ -146,7 +135,7 @@ def _resume(db: Session, user: User, text: str, intents: list[str], mem: dict) -
 
 
 def _resolve_program(db: Session, text: str, profile: dict, mem: dict) -> Program | None:
-    named = _named(db, text)
+    named = pick.named_programs(db, text)
     if len(named) == 1:
         return named[0]
     if named:
@@ -160,7 +149,7 @@ def _resolve_program(db: Session, text: str, profile: dict, mem: dict) -> Progra
 
 def _info_programs(db: Session, text: str, profile: dict, mem: dict) -> list[Program]:
     """Formations an information question is about: named in the message, else just discussed, else the shortlist, else RAG."""
-    progs = _named(db, text)[:2]
+    progs = pick.named_programs(db, text)[:2]
     if not progs:
         progs = _programs(db, mem["last_programs"])[:2]  # follow-up: "et les frais ?"
     if not progs and profile["shortlist"]:
@@ -171,82 +160,43 @@ def _info_programs(db: Session, text: str, profile: dict, mem: dict) -> list[Pro
     return [p for p in progs if p.active][:2]
 
 
-def _amount(value: float) -> str:
-    s = f"{value:,.2f}".replace(",", " ")
-    return s[:-3] if s.endswith(".00") else s
+def _compare_programs(db: Session, text: str, profile: dict, mem: dict) -> list[Program]:
+    progs = rag.find_programs_named(db, text)
+    if len(progs) < 2:  # "et la prépa ?" = compare with the formation just discussed, then with the shortlist
+        progs += [p for p in _programs(db, mem["last_programs"]) if p not in progs]
+    if len(progs) < 2 and profile["shortlist"]:
+        progs = _programs(db, profile["shortlist"])
+    return progs[:3]
 
 
-def _until(lang: str, d) -> str:
-    return tr("valid_until", lang, date=d.strftime("%d/%m/%Y")) if d else ""
+THRESHOLD = re.compile(r"\b(?:moyenne|note|score|seuil)\b.*\b(?:minimal|minimum|minimale|mini|faut|requis|requise|exige|exigee|demande|demandee)|"
+                       r"\b(?:quelle|combien de) (?:moyenne|note)\b")
 
 
-def _scope(item) -> str:
-    return f" [{item.specialty.name}]" if item.specialty is not None else ""
+def _has_threshold(db: Session, progs: list[Program]) -> bool:
+    from app.services.official_info import official_info
+
+    return any(c.threshold is not None for p in progs for c in official_info(db, p)["admission_conditions"])
 
 
-def _condition_line(lang: str, c) -> str:
-    desc = c.description.strip()
-    return tr(
-        "cond_line", lang, title=c.title + _scope(c),
-        optional="" if c.required else tr("cond_optional", lang),
-        threshold=tr("cond_threshold", lang, t=f"{c.threshold:g}") if c.threshold is not None else "",
-        desc=f" : {desc[:200]}" if desc else "",
-    ) + _until(lang, c.valid_until)
-
-
-def _payment_line(lang: str, t) -> str:
-    details = tr("pay_installments", lang, n=t.installments) if t.installments > 1 else ""
-    if t.down_payment_percent is not None:
-        details += tr("pay_down", lang, p=f"{t.down_payment_percent:g}")
-    if t.due_date:
-        details += tr("pay_due", lang, date=t.due_date.strftime("%d/%m/%Y"))
-    if t.description.strip():
-        details += f" — {t.description.strip()[:200]}"
-    return tr("pay_line", lang, title=t.title + _scope(t), method=label(METHOD, t.method.value, lang), details=details + _until(lang, t.valid_until))
-
-
-def _section(db: Session, lang: str, kind: str, p: Program, today) -> tuple[str, bool]:
-    """One block of the answer about one formation. Returns (text, found).
-
-    Fees, payment terms and admission conditions come ONLY from official items (published, active, valid on `today`): a
-    draft, an archived or an expired tariff is never quoted. When nothing official exists the agent says so instead of
-    guessing. (Admission conditions fall back to the formation's own summary text, which the academic heads maintain.)"""
-    name, inst = p.name, p.institution.value
-    if kind in ("frais", "paiement", "conditions"):
-        info = official_info(db, p, on=today)
-        if kind == "frais":
-            rows = info["fees"]
-            if not rows:
-                return tr("fees_none", lang, name=name, inst=inst), False
-            lines = [tr("fee_line", lang, label=f.label + _scope(f), amount=_amount(f.amount), currency=f.currency,
-                        period=label(PERIOD, f.period.value, lang), valid=_until(lang, f.valid_until)) for f in rows]
-            return tr("info_fees", lang, name=name, inst=inst, text="\n" + "\n".join(lines)), True
-        if kind == "paiement":
-            rows = info["payment_terms"]
-            if not rows:
-                return tr("payment_none", lang, name=name, inst=inst), False
-            return tr("info_payment", lang, name=name, inst=inst, text="\n" + "\n".join(_payment_line(lang, t) for t in rows)), True
-        if info["admission_conditions"]:
-            return tr("info_conditions", lang, name=name, inst=inst, text="\n" + "\n".join(_condition_line(lang, c) for c in info["admission_conditions"])), True
-    passages = rag.program_passages(p)
-    field = {"conditions": "admission_requirements", "debouches": "careers", "duree": "duration"}[kind]
-    return tr({"conditions": "info_conditions", "debouches": "info_debouches", "duree": "info_duree"}[kind], lang, name=name, inst=inst, text=passages[field]), True
-
-
-def _answer_info(db: Session, lang: str, text: str, kinds: list[str], profile: dict, mem: dict, today) -> tuple[str, list[str], list[int], dict]:
-    progs = _info_programs(db, text, profile, mem)
-    if not progs:
-        return "", [], [], {}
-    blocks, complete, found_any = [], {}, False
-    for kind in kinds:
-        results = [_section(db, lang, kind, p, today) for p in progs]
-        blocks.append("\n".join(t for t, _ in results))
-        complete[kind] = all(ok for _, ok in results)
-        found_any = found_any or any(ok for _, ok in results)
-    reply = "\n\n".join(blocks)
-    if found_any and {"frais", "paiement"} & set(kinds):
-        reply += "\n\n" + tr("official_note", lang)
-    return reply, [rag.source_label(p) for p in progs], [p.id for p in progs], {"as_of": today.isoformat(), "kinds": kinds, "complete": complete, "found": found_any}
+def _open_message(ctx, text: str, question: bool, changed: dict, use, call) -> None:
+    """A message the rules do not recognise: a free question goes to the sources; the LLM, when it is on, may choose another tool."""
+    if pick.wants_advice(text):
+        return  # "que me conseillez-vous ?": the orientation questions, then the proposal
+    result = None
+    if question:
+        result = call("rechercher_information", {"question": text[:2000]})
+        if result.status != "empty":
+            return use(result)
+    elif changed:
+        return  # the candidate talks about themself: the profile is being completed
+    choice = pick.choose_with_llm(ctx, text)
+    if choice and not (result and choice.tool == "rechercher_information"):  # that search has just found nothing
+        second = call(choice.tool, choice.args, choice.decided_by)
+        if second.reply:
+            return use(second)
+    if result and ctx.lang == "fr" and not (changed and pick.talks_about_self(text)):
+        use(result)  # nothing official on this: say so and offer an adviser rather than change the subject
 
 
 def run_agent(db: Session, conv: Conversation, user: User | None, text: str) -> dict:
@@ -275,10 +225,37 @@ def run_agent(db: Session, conv: Conversation, user: User | None, text: str) -> 
     reply, sources, replies, action = "", [], [], "fallback"
     focus: list[int] = []  # formations this answer is about -> what "it / this one" means next turn
     pending: dict | None = None  # question asked back to the candidate, to resume once answered
+    ctx = agent_tools.Context(db=db, user=user, lang=lang, profile=profile, mem=mem, today=tn_today(), config=agent_config.load(db),
+                              conversation_id=conv.id)
 
-    if set(tokens(text)) & DECISION_TOKENS or "human" in intents:
-        reply, action = tr("handoff", lang), "human_handoff"
-        meta["handoff"] = True
+    def use(result: agent_tools.Result) -> None:
+        """The result of a tool becomes the answer of this message."""
+        nonlocal reply, sources, action, focus, pending, replies
+        reply, sources, action, pending = result.reply, result.sources, result.action, result.pending
+        focus = result.programs or focus
+        meta.update(result.data)
+        if result.handoff:
+            meta["handoff"] = True
+        if result.status == "to_confirm":
+            replies = QUICK["confirm"][lang]
+        if result.action == "shortlist":
+            profile["shortlist"], replies = result.programs, QUICK["shortlist"][lang]
+
+    def call(tool: str, args: dict | None = None, by: str = "rule") -> agent_tools.Result:
+        return agent_tools.run(ctx, tool, args or {}, decided_by=by)
+
+    asked = (mem.get("pending") or {}).get("confirm")
+    confirmed = agent_tools.confirm(ctx, asked, text) if isinstance(asked, dict) else None
+    if asked:
+        trace.append(f"confirmation={confirmed.status if confirmed else 'dropped'}")
+    intents = meta["intents"] = pick.refine(text, intents, lang)
+    info_kinds = [k for k in ("conditions", "frais", "paiement", "debouches", "duree") if k in intents][:3]
+    question = pick.is_question(text)
+
+    if confirmed:
+        use(confirmed)
+    elif set(tokens(text)) & DECISION_TOKENS or "human" in intents:
+        use(call("transferer_conseiller"))
     elif "recall" in intents and any(norm(w) in norm(text) for w in RECALL_NAME_WORDS):
         reply, action = _recall(db, lang, text, profile, mem), "recall"
     elif said := _said_before(text, mem):
@@ -290,82 +267,54 @@ def run_agent(db: Session, conv: Conversation, user: User | None, text: str) -> 
     elif "preinscription" in intents:
         prog = _resolve_program(db, text, profile, mem)
         if prog is None:
-            reply, action = tr("preinsc_which", lang), "ask_program"
-            pending = {"intent": "preinscription"}
+            reply, action, pending = tr("preinsc_which", lang), "ask_program", {"intent": "preinscription"}
         else:
             profile["chosen_program"] = prog.id
-            focus = [prog.id]
-            existing = db.scalar(select(PreRegistration).where(PreRegistration.user_id == user.id, PreRegistration.program_id == prog.id))
-            if existing:
-                reply, action = tr("preinsc_exists", lang, name=prog.name), "preinscription_exists"
-            elif not (user.profile and user.profile.consent_given):
-                reply, action = tr("preinsc_consent", lang), "need_consent"
-                pending = {"intent": "preinscription", "program": prog.id}
-            else:
-                pre = PreRegistration(user_id=user.id, program_id=prog.id, summary=f"Créée par l’assistant ({lang}).")
-                db.add(pre)
-                db.flush()
-                meta["preinscription_id"] = pre.id
-                reply, action = tr("preinsc_created", lang, name=prog.name, inst=prog.institution.value), "preinscription_created"
-            sources = [rag.source_label(prog)]
+            use(call("creer_preinscription", {"program": prog.id}))  # never creates here: it asks for the confirmation
     elif "rdv" in intents:
         reply, action = tr("rdv", lang), "explain_rdv"
     elif "qcm" in intents:
         reply, action = tr("qcm", lang), "explain_qcm"
     elif "compare" in intents:
-        progs = rag.find_programs_named(db, text)
-        if len(progs) < 2:  # "et la prépa ?" = compare with the formation just discussed, then with the shortlist
-            progs += [p for p in _programs(db, mem["last_programs"]) if p not in progs]
-        if len(progs) < 2 and profile["shortlist"]:
-            progs = _programs(db, profile["shortlist"])
-        progs = progs[:3]
+        progs = _compare_programs(db, text, profile, mem)
         if len(progs) < 2:
-            reply, action = tr("compare_need", lang), "ask_compare"
-            pending = {"intent": "compare"}
+            reply, action, pending = tr("compare_need", lang), "ask_compare", {"intent": "compare"}
         else:
-            rows = orientation.compare(progs)
-            reply = tr("compare_intro", lang) + "".join(
-                tr("compare_line", lang, name=r["name"], inst=r["institution"], duration=r["duration"], careers=r["careers"], requirements=r["requirements"]) for r in rows
-            )
-            sources, action, focus = [r["source"] for r in rows], "compare", [p.id for p in progs]
-    elif {"conditions", "frais", "paiement", "debouches", "duree"} & set(intents):
-        kinds = [k for k in ("conditions", "frais", "paiement", "debouches", "duree") if k in intents][:3]
-        reply, sources, focus, official = _answer_info(db, lang, text, kinds, profile, mem, tn_today())
-        action = "rag_" + "_".join(kinds)
-        meta["official"] = official  # which day the validity periods were checked, and which topics have official data
-        if not reply:
+            use(call("comparer_formations", {"programs": [p.id for p in progs]}))
+    elif info_kinds:
+        progs = _info_programs(db, text, profile, mem)
+        if not progs:
             reply, action, meta["handoff"] = tr("no_source", lang), "no_source_handoff", True
-        elif not official["found"]:  # the formation is known but nothing official is published on this topic
-            reply += "\n" + tr("no_source", lang)
-            action, meta["handoff"] = "no_source_handoff", True
-    elif ("greeting" in intents or "thanks" in intents) and not changed:
+        else:
+            use(call("consulter_fiche", {"programs": [p.id for p in progs], "kinds": info_kinds}))
+            if THRESHOLD.search(norm(text)) and "conditions" in info_kinds and not _has_threshold(db, progs):
+                reply = tr("no_threshold", lang) + "\n" + reply + "\n\n" + tr("no_source", lang)
+                action, meta["handoff"] = "no_source_handoff", True
+    elif ("greeting" in intents or "thanks" in intents) and not changed and not question:
         action = "greeting" if "greeting" in intents else "thanks"
         reply = tr(action, lang)
         replies = QUICK["greeting"][lang] if action == "greeting" else []
     else:
-        question, slot = _ask(lang, profile)
-        if prof.completeness(profile) >= 3 or (not question and orientation.profile_concepts(profile)):
-            top = orientation.shortlist(db, profile)
-            if top:
-                profile["shortlist"] = [r["program_id"] for r in top]
-                reply = tr("short_intro", lang, n=len(top)) + "".join(
-                    tr("short_line", lang, name=r["name"], inst=r["institution"], score=r["score"], matched=", ".join(r["matched"])) for r in top
-                ) + tr("short_outro", lang)
-                sources, action, replies = [r["source"] for r in top], "shortlist", QUICK["shortlist"][lang]
-                focus = [r["program_id"] for r in top]
-                meta["shortlist"] = top
-        if not reply and (changed or question):
-            noted = ", ".join(NOTED[k] for k in changed if k in NOTED)
-            reply = (tr("ack_ask", lang, noted=noted) if noted else "") + question
-            action = f"ask_{slot}" if slot else "ack"
-            if slot:
-                pending = {"slot": slot}
+        _open_message(ctx, text, question, changed, use, call)
+        if not reply:  # nothing to look up: get to know the candidate, then propose formations
+            ask, slot = _ask(lang, profile)
+            if prof.completeness(profile) >= 3 or (not ask and orientation.profile_concepts(profile)):
+                result = call("recommander_formations")
+                if result.reply:
+                    use(result)
+            if not reply and (changed or ask):
+                noted = ", ".join(NOTED[k] for k in changed if k in NOTED)
+                reply = (tr("ack_ask", lang, noted=noted) if noted else "") + ask
+                action = f"ask_{slot}" if slot else "ack"
+                if slot:
+                    pending = {"slot": slot}
         if not reply.strip():
             reply = tr("fallback", lang)
 
     if changed.get("name") and action not in llm.SKIP_ACTIONS and action != "recall":
         reply = tr("hello_name", lang, name=changed["name"]) + reply  # the candidate just introduced themself
-    trace.append(f"action={action}")
+    trace += [f"tool={c['tool']}:{c['status']}" + (f"({c['reason']})" if c["reason"] else "") for c in ctx.calls] + [f"action={action}"]
+    meta["tools"] = [{k: c[k] for k in ("tool", "decided_by", "status", "reason", "ms")} for c in ctx.calls]
     meta.update({"action": action, "sources": sources, "trace": trace, "profile_completeness": prof.completeness(profile)})
     if replies:
         meta["replies"] = replies

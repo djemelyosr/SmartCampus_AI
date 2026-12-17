@@ -7,6 +7,7 @@ Replies are sourced texts; an optional LLM rephrases them in Derja (`llm.polish(
 run_agent() keeps its original signature. Steps are traced in meta["trace"], tool calls in meta["tools"].
 """
 
+import logging
 import re
 
 from sqlalchemy.orm import Session
@@ -16,7 +17,8 @@ from app.agents.language import detect_language, intents_in, norm, tokens
 from app.agents.replies import QUICK, RECALL_LABELS, label, tr
 from app.core.dates import tn_today
 from app.models.models import Conversation, Program, User
-from app.services import agent_config, agent_tools, session_memory as sm, tool_selection as pick
+from app.models.rag import Audience
+from app.services import agent_config, agent_tools, document_answer, session_memory as sm, tool_selection as pick, vector_store
 
 DECISION_TOKENS = {"admis", "admise", "accepte", "acceptee", "maqboul", "مقبول", "مقبولة"}
 RESUMABLE = {"preinscription", "compare"}  # requests the agent interrupted by asking a question
@@ -199,6 +201,19 @@ def _open_message(ctx, text: str, question: bool, changed: dict, use, call) -> N
         use(result)  # nothing official on this: say so and offer an adviser rather than change the subject
 
 
+def _document_answer(db: Session, lang: str, text: str, mem: dict) -> dict | None:
+    """SA-54 / SA-55: answer from the uploaded official documents (vector database, published public ones only).
+    None when no passage fits, so the agent goes on as before (handoff, profile question...)."""
+    if not vector_store.is_available(db):
+        return None
+    try:
+        res = document_answer.answer(db, text, lang=lang, audiences={Audience.public}, history=mem.get("turns"))
+    except Exception:  # the document search must never break the conversation
+        logging.getLogger("smartcampus.agent").exception("document answer failed")
+        return None
+    return res if res["found"] else None
+
+
 def run_agent(db: Session, conv: Conversation, user: User | None, text: str) -> dict:
     state = dict(conv.state or {})
     profile = state.get("profile") or prof.empty()
@@ -283,7 +298,11 @@ def run_agent(db: Session, conv: Conversation, user: User | None, text: str) -> 
             use(call("comparer_formations", {"programs": [p.id for p in progs]}))
     elif info_kinds:
         progs = _info_programs(db, text, profile, mem)
-        if not progs:
+        doc = None if progs else _document_answer(db, lang, text, mem)  # official documents before a human
+        if doc:
+            reply, action, meta["documents"] = doc["answer"], "rag_documents", doc
+            sources = [document_answer.source_label(x) for x in doc["sources"]]
+        elif not progs:
             reply, action, meta["handoff"] = tr("no_source", lang), "no_source_handoff", True
         else:
             use(call("consulter_fiche", {"programs": [p.id for p in progs], "kinds": info_kinds}))
@@ -296,6 +315,12 @@ def run_agent(db: Session, conv: Conversation, user: User | None, text: str) -> 
         replies = QUICK["greeting"][lang] if action == "greeting" else []
     else:
         _open_message(ctx, text, question, changed, use, call)
+        if question and (not reply or action in ("no_source_handoff", "rag_partial")):
+            doc = _document_answer(db, lang, text, mem)  # the uploaded documents before a handoff or a profile question
+            if doc:
+                reply, action, meta["documents"] = doc["answer"], "rag_documents", doc
+                sources, pending = [document_answer.source_label(x) for x in doc["sources"]], None
+                meta.pop("handoff", None)
         if not reply:  # nothing to look up: get to know the candidate, then propose formations
             ask, slot = _ask(lang, profile)
             if prof.completeness(profile) >= 3 or (not ask and orientation.profile_concepts(profile)):
@@ -329,10 +354,14 @@ def run_agent(db: Session, conv: Conversation, user: User | None, text: str) -> 
     mem["last_intent"] = intents[0] if intents else mem.get("last_intent")
     mem["last_action"], mem["pending"] = action, pending
     # Optional existing Derja LLM (no fine-tuning): rephrases the sourced reply, falls back to it when unfaithful.
-    names = [s.split(" · ", 1)[-1] for s in sources]
+    doc_labels = {document_answer.source_label(x) for x in meta.get("documents", {}).get("sources", [])}
+    names = [s.split(" · ", 1)[-1] for s in sources if s not in doc_labels]  # document titles are not formation names
     if profile.get("name") and profile["name"] in reply:
         names.append(profile["name"])  # the LLM rewrite must keep the candidate's name unchanged
-    reply, meta["llm"] = llm.polish(reply, lang, action=action, history=mem["turns"], names=names)
+    if meta.get("documents", {}).get("used_llm"):  # already generated from the passages in the right language (SA-54)
+        meta["llm"] = {"used": False, "skipped": "document_answer_generated"}
+    else:
+        reply, meta["llm"] = llm.polish(reply, lang, action=action, history=mem["turns"], names=names)
     sm.record_turn(mem, "assistant", reply, action)
     if row is None:  # visitor: the bounded, stamped memory goes back to the client with the state
         state["memory"] = sm.guest_stamp(sm.bound(mem))

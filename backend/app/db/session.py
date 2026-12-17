@@ -109,6 +109,27 @@ def _migrate(bind: Engine) -> None:
                               "(scheduled_at, COALESCE(interviewer_id, 0)) WHERE status IN ('proposed', 'confirmed')"))
     except Exception:
         logging.getLogger("smartcampus").warning("uq_appointments_active_slot not created: two active appointments share a slot")
+    # SA-49 / SA-50: processing state of the official documents. Documents indexed before this existed are "indexed".
+    with bind.begin() as conn:
+        if conn.execute(text("SELECT to_regclass('rag_documents')")).scalar():
+            for col, typ in (("file_path", "VARCHAR(512)"), ("original_filename", "VARCHAR(255)"),
+                             ("index_status", "VARCHAR(16) NOT NULL DEFAULT 'indexed'"), ("index_error", "TEXT"),
+                             ("indexed_at", "TIMESTAMPTZ"), ("created_by_id", "INTEGER REFERENCES users(id) ON DELETE SET NULL")):
+                conn.execute(text(f"ALTER TABLE rag_documents ADD COLUMN IF NOT EXISTS {col} {typ}"))
+            conn.execute(text("ALTER TABLE rag_documents ALTER COLUMN index_status DROP DEFAULT"))
+            conn.execute(text("CREATE INDEX IF NOT EXISTS ix_rag_documents_index_status ON rag_documents (index_status)"))
+    # SA-46: a document_chunks table created by an older version (no link to its document). Its old rows have no document,
+    # so the search (joined on published documents) never returns them.
+    with bind.begin() as conn:
+        if conn.execute(text("SELECT to_regclass('document_chunks')")).scalar():
+            conn.execute(text("ALTER TABLE document_chunks ADD COLUMN IF NOT EXISTS document_id INTEGER "
+                              "REFERENCES rag_documents(id) ON DELETE CASCADE"))
+            conn.execute(text("ALTER TABLE document_chunks ADD COLUMN IF NOT EXISTS chunk_index INTEGER NOT NULL DEFAULT 0"))
+            conn.execute(text("ALTER TABLE document_chunks ADD COLUMN IF NOT EXISTS page INTEGER"))
+            conn.execute(text("ALTER TABLE document_chunks ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT now()"))
+            conn.execute(text("CREATE INDEX IF NOT EXISTS ix_document_chunks_document_id ON document_chunks (document_id)"))
+            conn.execute(text("CREATE INDEX IF NOT EXISTS ix_document_chunks_embedding_hnsw ON document_chunks "
+                              "USING hnsw (embedding vector_cosine_ops) WITH (m = 16, ef_construction = 64)"))
 
 
 def init_db() -> None:
@@ -126,3 +147,7 @@ def init_db() -> None:
             seed_catalog(db)
         set_demo_programs_active(db, settings.seed_demo_catalog)
         seed_team_accounts(db)
+        if settings.seed_rag_test_documents:
+            from app.seed_rag import seed_rag_test_documents
+
+            seed_rag_test_documents(db)

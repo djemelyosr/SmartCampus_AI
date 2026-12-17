@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     # Catalogue inserted at start-up: the official IIT/ISB formations (app/seed_official.py) are always seeded; the old
     # fictional demonstration formations (app/seed.py, app/seed_catalog.py) only when this is true, and hidden otherwise.
     seed_demo_catalog: bool = False
+    # Vector database (SA-46): fictitious test documents (app/seed_rag.py) inserted at start-up, for development only.
+    seed_rag_test_documents: bool = False
     upload_dir: str = "uploads"
     max_upload_bytes: int = 10 * 1024 * 1024
     # Session memory (temporary working memory of a conversation, see app/services/session_memory.py)
@@ -70,6 +72,17 @@ class Settings(BaseSettings):
     agent_max_calls_per_minute: int = 20  # per account, all conversations
     agent_max_writes_per_hour: int = 3  # per account: operations that change data
     agent_confirm_ttl_minutes: int = 10  # a confirmation asked earlier than that is void
+    # RAG over the uploaded official documents, vector database (SA-46, SA-49, SA-50, SA-54, SA-55)
+    embedding_provider: str = "hashing"  # "hashing" (built-in, no model) or "openai" (any OpenAI-compatible /embeddings API)
+    embedding_base_url: str = "http://localhost:11434/v1"  # e.g. Ollama
+    embedding_model: str = "nomic-embed-text"  # must produce EMBEDDING_DIM values
+    embedding_api_key: str = ""
+    embedding_timeout_seconds: float = 30.0
+    rag_doc_chunk_chars: int = 800  # target passage size when a document is split
+    rag_doc_chunk_overlap: int = 120  # characters repeated between two passages of a long paragraph
+    rag_doc_top_k: int = 4  # passages given to the LLM
+    rag_doc_min_score: float = 0.15  # passages less similar than this are ignored (no answer rather than a wrong one)
+    rag_doc_llm_answers: bool = True  # generate document answers with the LLM when LLM_ENABLED (otherwise extractive answer)
 
     @property
     def cors_list(self) -> list[str]:

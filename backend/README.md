@@ -203,3 +203,19 @@ Chacune propose `GET` (liste filtrable + `X-Total-Count`), `GET /{id}`, `POST`, 
 - **RAG** : [docs/evaluation_rag.md](docs/evaluation_rag.md). Passages dans `app/agents/passages.py`, recherche dans `app/agents/rag.py`, mesure avec `python -m evaluation.evaluer_rag`.
 - **Nouvelle table** : `agent_tool_calls`, créée au démarrage (`ENV=dev`) sans toucher aux données existantes.
 - Tests : `tests/test_agent_tools.py`, `tests/test_rag.py`.
+
+## Base de données vectorielle (SA-46)
+
+Les documents officiels du RAG sont stockés dans PostgreSQL avec l'extension **pgvector** (image Docker `pgvector/pgvector:pg17`).
+
+| Table | Contenu |
+|---|---|
+| `rag_documents` | Un document officiel : titre, source, établissement, formation, **statut** (`draft` / `published` / `archived`), **audience** (`public` / `staff`), actif, période de validité, empreinte du texte |
+| `document_chunks` | Ses passages : texte, page, ordre, **embedding** (vecteur, index HNSW cosinus), avec la source, l'établissement et la formation |
+
+**Règle de sécurité** (`app/services/vector_store.py`) : une recherche ne renvoie que les passages de documents **publiés, actifs, valides aujourd'hui** (date de Tunis) **et autorisés** pour le lecteur. Visiteurs et candidats : documents `public` ; membres de l'équipe : `public` + `staff`. Les brouillons, archivés, désactivés et expirés ne sont jamais renvoyés, ni par l'API ni à l'agent (`app/agents/rag.py`).
+
+- Recherche : `GET /api/rag/search?q=...&k=5[&institution=IIT|ISB&program_id=]` (sans compte, ou avec un jeton pour voir les documents internes). 503 si pgvector est absent.
+- Embeddings : `app/services/embeddings.py`. Le `HashingEmbedder` par défaut est provisoire (sans modèle) ; le vrai modèle (SA-45) se branche avec `set_embedder()`, même dimension que `EMBEDDING_DIM`.
+- Documents de test (fictifs, un par cas : publié public, interne, brouillon, archivé, expiré) : `SEED_RAG_TEST_DOCUMENTS=true` dans `.env`, ou `python -m app.seed_rag`.
+- Tests : `tests/test_vector_store.py`, sur une base PostgreSQL + pgvector **dédiée** désignée par `TEST_PGVECTOR_URL` (ses tables sont supprimées) ; sans cette variable ces tests sont ignorés.

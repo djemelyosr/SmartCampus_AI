@@ -14,13 +14,15 @@ from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date
 
-from sqlalchemy import inspect, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.dates import tn_today
 from app.models.catalog import Curriculum, Specialty, Subject
-from app.models.models import DocumentChunk, Program
+from app.models.models import Program
+from app.models.rag import Audience
+from app.services import vector_store
 from app.services.official_info import official_info
 
 # kind of passage -> source a head can switch off (app/services/agent_config.py)
@@ -138,10 +140,10 @@ def build(db: Session, on: date | None = None, allowed: dict[str, set[str]] | No
                          for f in info["fees"]])
         add(p, "paiement", [f"{t.title}{_scope(t)} : {t.description.strip()}" for t in info["payment_terms"]])
 
-    if inspect(db.connection()).has_table(DocumentChunk.__tablename__):  # needs pgvector: absent with the current image
-        for c in db.scalars(select(DocumentChunk)).all():
-            inst = c.institution.value if c.institution else None
-            ok = allowed is None or ("documents" in allowed.get(inst, set()) if inst else all("documents" in s for s in allowed.values()))
-            if ok:
-                out.extend(Passage("document", t, c.program_id, c.source, inst) for t in split(c.content, max_words, overlap))
+    # Uploaded documents (needs pgvector): only passages of published, active, valid, public documents (SA-46).
+    for c in vector_store.visible_chunks(db, {Audience.public}, on):
+        inst = c.institution.value if c.institution else None
+        ok = allowed is None or ("documents" in allowed.get(inst, set()) if inst else all("documents" in s for s in allowed.values()))
+        if ok:
+            out.extend(Passage("document", t, c.program_id, c.source, inst) for t in split(c.content, max_words, overlap))
     return out

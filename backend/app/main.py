@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import (
     admin_ops, admin_users, agent_config, admission_conditions, ai_interview, appointments, auth, conversations, curricula, dossier, documents, fees, health, interview_bank, interviews, planning,
-    official_info, payment_terms, preinscriptions, programs, qcm, specialties, stats, subjects,
+    official_info, payment_terms, preinscriptions, programs, qcm, rag, specialties, stats, subjects,
 )
 from app.core.config import settings
 from app.db.session import SessionLocal, init_db
@@ -62,6 +62,6 @@ app.include_router(health.router)
 for r in (
     auth.router, admin_users.router, admin_ops.router, admin_ops.public_router, programs.router, specialties.router, curricula.router, subjects.router,
     admission_conditions.router, fees.router, payment_terms.router, official_info.router, conversations.router,
-    preinscriptions.router, qcm.router, appointments.router, documents.router, stats.router, interview_bank.router, ai_interview.router, interviews.router, planning.router, dossier.router, agent_config.router,
+    preinscriptions.router, qcm.router, appointments.router, documents.router, stats.router, interview_bank.router, ai_interview.router, interviews.router, planning.router, dossier.router, agent_config.router, rag.router,
 ):
     app.include_router(r, prefix="/api")

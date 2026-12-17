@@ -112,15 +112,33 @@ class Program(Base):
 
 
 class DocumentChunk(Base):
-    """RAG corpus chunk (official IIT/ISB sources)."""
+    """One passage of an official document (RagDocument) with its embedding: the unit stored in the vector database (SA-46).
+
+    Passage format shared by the RAG chain: text (`content`), source, page and embedding. `source`, `institution` and
+    `program_id` are copied from the document so a search can filter without a join; visibility (publication status,
+    audience, validity) is always read from the document itself.
+    """
 
     __tablename__ = "document_chunks"
+    __table_args__ = (
+        # Approximate nearest-neighbour index on the cosine distance (pgvector HNSW).
+        Index(
+            "ix_document_chunks_embedding_hnsw", "embedding",
+            postgresql_using="hnsw", postgresql_with={"m": 16, "ef_construction": 64},
+            postgresql_ops={"embedding": "vector_cosine_ops"},
+        ),
+    )
     id: Mapped[int] = mapped_column(primary_key=True)
+    document_id: Mapped[int] = mapped_column(ForeignKey("rag_documents.id", ondelete="CASCADE"), index=True)
+    chunk_index: Mapped[int] = mapped_column(Integer, default=0)  # order of the passage in its document
+    page: Mapped[int | None] = mapped_column(Integer)  # page of the source document, when known
     source: Mapped[str] = mapped_column(String(512))
     institution: Mapped[Institution | None] = mapped_column(Enum(Institution))
-    program_id: Mapped[int | None] = mapped_column(ForeignKey("programs.id"))
+    program_id: Mapped[int | None] = mapped_column(ForeignKey("programs.id", ondelete="SET NULL"))
     content: Mapped[str] = mapped_column(Text)
-    embedding = mapped_column(Vector(settings.embedding_dim))
+    embedding = mapped_column(Vector(settings.embedding_dim), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    document: Mapped["RagDocument"] = relationship(back_populates="chunks")
 
 
 class Conversation(Base, TimestampMixin):

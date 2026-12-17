@@ -33,3 +33,4 @@ from app.models.catalog import (  # noqa: F401  (after models: Program reference
     Specialty,
     Subject,
 )
+from app.models.rag import Audience, IndexStatus, RagDocument  # noqa: F401  (official documents of the vector database)

@@ -13,13 +13,15 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 
-from sqlalchemy import inspect, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.agents.language import concepts_in, norm, tokens
 from app.agents.passages import Passage, build
 from app.core.config import settings
-from app.models.models import DocumentChunk, Program
+from app.models.models import Program
+from app.models.rag import Audience
+from app.services import vector_store
 
 STOP = {"le", "la", "les", "de", "des", "du", "un", "une", "et", "en", "pour", "je", "tu", "est", "ce", "que", "qui", "quoi", "dans", "sur", "au", "aux", "a", "d", "l", "el", "w", "fi", "mta3"}
 FIELDS = ("description", "admission_requirements", "duration", "careers")
@@ -62,11 +64,13 @@ def retrieve(db: Session, query: str, limit: int = 3) -> list[dict]:
         score = len(q & hay) + (3 if any(t in set(tokens(p.name)) for t in q) else 0)
         if score:
             out.append({"source": source_label(p), "program_id": p.id, "name": p.name, "text": p.description, "score": score})
-    if inspect(db.connection()).has_table(DocumentChunk.__tablename__):
-        for c in db.scalars(select(DocumentChunk).limit(500)).all():
-            hits = len(q & set(tokens(c.content)))
+    if vector_store.is_available(db):
+        # Only passages of published, valid, public documents (SA-46): the agent answers visitors and candidates.
+        for c in vector_store.search(db, query, audiences={Audience.public}, k=10):
+            hits = len(q & set(tokens(c["text"])))
             if hits:
-                out.append({"source": c.source, "program_id": c.program_id, "name": c.source, "text": c.content[:400], "score": hits})
+                out.append({"source": c["source"], "program_id": c["program_id"], "name": c["title"], "text": c["text"][:400],
+                            "score": hits, "page": c["page"]})
     out.sort(key=lambda r: r["score"], reverse=True)
     return out[:limit]
 

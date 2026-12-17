@@ -6,12 +6,14 @@ import Planning from "./pages/equipe/Planning";
 import Entretien from "./pages/equipe/Entretien";
 import Statistiques from "./pages/equipe/Statistiques";
 import Catalogue from "./pages/equipe/Catalogue";
+import Agent from "./pages/equipe/Agent";
 import Direction from "./pages/Direction";
 import Rag from "./pages/admin/Rag";
 import Users from "./pages/admin/Users";
 import Programmes from "./pages/admin/Programmes";
 import Campagnes from "./pages/admin/Campagnes";
 import IA from "./pages/admin/IA";
+import Outils from "./pages/admin/Outils";
 import Journal from "./pages/admin/Journal";
 import CandidateLayout from "./components/CandidateLayout";
 import ChatWidget from "./components/ChatWidget";
@@ -101,6 +103,7 @@ export default function App() {
             <Route path="examen" element={<Examen />} />
             <Route path="statistiques" element={<RequireAuth roles={["iit_head", "isb_head"]}><Statistiques /></RequireAuth>} />
             <Route path="catalogue" element={<RequireAuth roles={["iit_head", "isb_head"]}><Catalogue /></RequireAuth>} />
+            <Route path="agent" element={<RequireAuth roles={["iit_head", "isb_head"]}><Agent /></RequireAuth>} />
             <Route path="planning" element={<RequireAuth roles={["interviewer"]}><Planning /></RequireAuth>} />
             <Route path="entretien" element={<RequireAuth roles={["interviewer"]}><Entretien /></RequireAuth>} />
           </Route>
@@ -113,6 +116,7 @@ export default function App() {
             <Route path="formations" element={<Programmes />} />
             <Route path="campagnes" element={<Campagnes />} />
             <Route path="ia" element={<IA />} />
+            <Route path="outils" element={<Outils />} />
             <Route path="journal" element={<Journal />} />
           </Route>
         </Routes>

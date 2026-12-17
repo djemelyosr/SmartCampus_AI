@@ -234,6 +234,10 @@ export interface AssistantState {
   languages: Record<string, number>; top_actions: [string, number][];
   recent_handoffs: { at: string; summary: string; actor: string }[];
 }
+/** Assistant permissions of one institution. `requires_one_of`: sources a tool needs to be useful. */
+export interface AgentEntry { key: string; label: string; description: string; enabled: boolean; locked: boolean;
+  writes?: boolean; requires_confirmation?: boolean; requires_one_of?: string[]; usable?: boolean }
+export interface AgentConfig { institution: string; sources: AgentEntry[]; tools: AgentEntry[]; updated_at: string | null; updated_by: string | null }
 export interface SourceRow { id: number; name: string; institution: string; level: string; active: boolean; has_description: boolean;
   has_admission_text: boolean; items: Record<string, { total: number; official: number; draft: number; expired: number }> }
 
@@ -305,6 +309,9 @@ export const api = {
   },
   getSetting: <T,>(key: string) => request<SettingDoc<T>>(`/admin/settings/${key}`),
   putSetting: <T,>(key: string, value: T) => request<SettingDoc<T>>(`/admin/settings/${key}`, json("PUT", { value })),
+  agentConfigs: () => request<AgentConfig[]>("/agent/config"),
+  saveAgentConfig: (institution: string, body: { sources: Record<string, boolean>; tools: Record<string, boolean> }) =>
+    request<AgentConfig>(`/agent/config/${institution}`, json("PATCH", body)),
   assistantState: () => request<AssistantState>("/admin/assistant"),
   sources: () => request<{ programs: SourceRow[]; as_of: string }>("/admin/sources"),
 

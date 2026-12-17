@@ -30,6 +30,7 @@ export const DICT: Record<string, Tr> = {
   "MA CANDIDATURE": { en: "MY APPLICATION", ar: "ترشحي" },
   "MES RENDEZ-VOUS": { en: "MY APPOINTMENTS", ar: "مواعيدي" },
   "DOSSIERS CANDIDATS": { en: "APPLICANT FILES", ar: "ملفات المترشحين" },
+  "ASSISTANT IA": { en: "AI ASSISTANT", ar: "المساعد الذكي" },
   "ENTRETIENS": { en: "INTERVIEWS", ar: "المقابلات" },
   "PILOTAGE": { en: "DASHBOARD", ar: "القيادة والمتابعة" },
   "ADMINISTRATION": { en: "ADMINISTRATION", ar: "الإدارة" },

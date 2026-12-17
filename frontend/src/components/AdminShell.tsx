@@ -14,6 +14,7 @@ const MENU: [string, string, IconName][] = [
   ["/admin/campagnes#qcm", "Modèles QCM", "list"],
   ["/admin/campagnes#emails", "E-mails & rappels", "mail"],
   ["/admin/ia", "Agents IA", "bot"],
+  ["/admin/outils", "Outils de l’assistant", "plug"],
   ["/admin/ia#audio", "Audio & langues", "mic"],
   ["/admin/ia#integrations", "Intégrations", "plug"],
   ["/admin/journal", "Journal d’activité", "clock"],
